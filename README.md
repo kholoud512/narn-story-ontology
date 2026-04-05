@@ -198,7 +198,7 @@ Event
 
 ---
 
-### 👥 `social.ttl` — Social Relations Module
+### `social.ttl` — Social Relations Module
 **IRI:** `http://emse.fr/narn/social`
 **Imports:** places module
 
