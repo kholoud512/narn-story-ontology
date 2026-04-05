@@ -1,0 +1,708 @@
+@prefix :      <http://emse.fr/narn/ontology#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology Declaration
+<http://emse.fr/narn/instances>
+    rdf:type owl:Ontology ;
+    rdfs:label "Narn Instances File"@en ;
+    rdfs:comment """
+        Concrete instances from the Narn i Chin Hurin
+        illustrating all classes and properties defined
+        in the ontology modules.
+    """@en ;
+    owl:imports <http://emse.fr/narn/places> ;
+    owl:imports <http://emse.fr/narn/events> ;
+    owl:imports <http://emse.fr/narn/social> ;
+    owl:imports <http://emse.fr/narn/plot> ;
+    owl:imports <http://emse.fr/narn/actions> .
+
+
+# SECTION 1 — PLACES
+
+# Settlements 
+:Doriath
+    rdf:type :HiddenRealm ;
+    :hasPlaceName "Doriath"^^xsd:string ;
+    :hasDescription """
+        The hidden kingdom of King Thingol and
+        Queen Melian, protected by the Girdle of Melian.
+        Turin lived here as a ward of Thingol.
+    """^^xsd:string ;
+    :isRuined "false"^^xsd:boolean .
+
+:Nargothrond
+    rdf:type :Fortress ;
+    rdf:type :Underground ;
+    :hasPlaceName "Nargothrond"^^xsd:string ;
+    :hasDescription """
+        The great underground fortress of the Elves,
+        built by Finrod Felagund beside the river Narog.
+        Turin came here and changed its strategy,
+        leading to its destruction by Glaurung.
+    """^^xsd:string ;
+    :isRuined "true"^^xsd:boolean ;
+    :NTPP :Beleriand .
+
+:Angband
+    rdf:type :Fortress ;
+    rdf:type :Underground ;
+    :hasPlaceName "Angband"^^xsd:string ;
+    :hasDescription """
+        The underground fortress of Morgoth,
+        the dark enemy of the world.
+        Hurin was imprisoned here for 28 years.
+    """^^xsd:string ;
+    :isRuined "false"^^xsd:boolean .
+
+:Brethil
+    rdf:type :Forest ;
+    :hasPlaceName "Forest of Brethil"^^xsd:string ;
+    :hasDescription """
+        A forest inhabited by the Haladin people.
+        Turin came here at the end of his life
+        and lived as Turambar.
+    """^^xsd:string ;
+    :NTPP :Beleriand .
+
+:Beleriand
+    rdf:type :Place ;
+    :hasPlaceName "Beleriand"^^xsd:string ;
+    :hasDescription """
+        The great land of the First Age where
+        the Narn takes place. Contains Doriath,
+        Nargothrond, Brethil and many other regions.
+    """^^xsd:string .
+
+:Anfauglith
+    rdf:type :Plain ;
+    :hasPlaceName "Anfauglith"^^xsd:string ;
+    :hasDescription """
+        The plain of ash, formerly Ard-galen,
+        burned by Morgoth. Site of the Battle
+        of Unnumbered Tears.
+    """^^xsd:string ;
+    :EC :Angband .
+
+:CabedEnAras
+    rdf:type :WildArea ;
+    :hasPlaceName "Cabed-en-Aras"^^xsd:string ;
+    :hasDescription """
+        A deep gorge on the river Teiglin.
+        Site of Turin's final battle with Glaurung
+        and where Turin later died.
+    """^^xsd:string ;
+    :NTPP :Brethil .
+
+:Teiglin
+    rdf:type :River ;
+    :hasPlaceName "River Teiglin"^^xsd:string ;
+    :hasDescription "A river flowing through Brethil."^^xsd:string ;
+    :EC :Brethil .
+
+
+# Spatial relations 
+:Nargothrond :isLocatedIn :Beleriand .
+:Doriath     :isLocatedIn :Beleriand .
+:Brethil     :isLocatedIn :Beleriand .
+:Anfauglith  :isAdjacentTo :Angband .
+
+
+# SECTION 2 — CHARACTERS
+
+# Humans 
+:Turin
+    rdf:type :Human ;
+    :hasName "Turin Turambar"^^xsd:string ;
+    :hasAlias "Neithan"^^xsd:string ;
+    :hasAlias "Agarwaen"^^xsd:string ;
+    :hasAlias "Mormegil"^^xsd:string ;
+    :hasAlias "Turambar"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        The tragic hero of the Narn. Son of Hurin,
+        cursed by Morgoth. A great warrior but also
+        proud and often making fatal decisions.
+        Killed the dragon Glaurung and then died
+        by his own cursed sword Gurthang.
+    """^^xsd:string ;
+    :livesAt :Brethil ;
+    :hasFather :Hurin ;
+    :hasMother :Morwen ;
+    :hasSibling :Nienor .
+
+:Hurin
+    rdf:type :Human ;
+    :hasName "Hurin Thalion"^^xsd:string ;
+    :hasAlias "Hurin the Steadfast"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        Father of Turin and Nienor. A great warrior
+        who defied Morgoth at the Battle of Unnumbered
+        Tears. Captured and cursed by Morgoth, forced
+        to watch his family's doom from Angband.
+    """^^xsd:string ;
+    :hasSpouse :Morwen ;
+    :hasChild :Turin ;
+    :hasChild :Nienor .
+
+:Morwen
+    rdf:type :Human ;
+    :hasName "Morwen Eledhwen"^^xsd:string ;
+    :hasAlias "Eledhwen"^^xsd:string ;
+    :hasGender "female"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        Wife of Hurin, mother of Turin and Nienor.
+        A proud and strong woman who sent Turin
+        to Doriath for his safety.
+    """^^xsd:string ;
+    :hasSpouse :Hurin ;
+    :hasChild :Turin ;
+    :hasChild :Nienor .
+
+:Nienor
+    rdf:type :Human ;
+    :hasName "Nienor Niniel"^^xsd:string ;
+    :hasAlias "Niniel"^^xsd:string ;
+    :hasGender "female"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        Daughter of Hurin and Morwen, sister of Turin.
+        Fell under Glaurung's dragon-spell, lost her
+        memory, and unknowingly married her own brother.
+        Killed herself when Glaurung broke the spell
+        and she remembered the truth.
+    """^^xsd:string ;
+    :hasFather :Hurin ;
+    :hasMother :Morwen ;
+    :hasSibling :Turin .
+
+:Mim
+    rdf:type :Dwarf ;
+    :hasName "Mim the Petty-dwarf"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        A petty-dwarf who sheltered Turin and his
+        outlaw band in Amon Rudh. Later betrayed
+        Turin to the Orcs for gold and his life.
+    """^^xsd:string .
+
+
+# Elves 
+:Thingol
+    rdf:type :Elf ;
+    :hasName "Thingol"^^xsd:string ;
+    :hasAlias "Elu Thingol"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "true"^^xsd:boolean ;
+    :hasDescription """
+        King of Doriath, husband of Melian.
+        Took Turin as his ward after Hurin's
+        capture. Later banished Turin from Doriath
+        after an incident with Saeros.
+    """^^xsd:string ;
+    :hasSpouse :Melian ;
+    :livesAt :Doriath ;
+    :isLordOf :Turin .
+
+:Melian
+    rdf:type :Maiar ;
+    :hasName "Melian"^^xsd:string ;
+    :hasGender "female"^^xsd:string ;
+    :isAlive "true"^^xsd:boolean ;
+    :hasDescription """
+        A Maia (angelic being) who married Thingol.
+        Protected Doriath with the Girdle of Melian,
+        a magical barrier. Deeply wise and prophetic.
+    """^^xsd:string ;
+    :hasSpouse :Thingol ;
+    :livesAt :Doriath .
+
+:Beleg
+    rdf:type :Elf ;
+    :hasName "Beleg Cuthalion"^^xsd:string ;
+    :hasAlias "Beleg Strongbow"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        Turin's closest friend and companion.
+        A great archer of Doriath who followed Turin
+        into the wilderness and was accidentally
+        killed by Turin who mistook him for an enemy.
+    """^^xsd:string ;
+    :isFriendOf :Turin ;
+    :isVassalOf :Thingol ;
+    :livesAt :Doriath .
+
+:Finduilas
+    rdf:type :Elf ;
+    :hasName "Finduilas"^^xsd:string ;
+    :hasGender "female"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        Elven princess of Nargothrond who loved Turin.
+        Killed by Orcs after the fall of Nargothrond,
+        calling for Turin as she died.
+    """^^xsd:string ;
+    :livesAt :Nargothrond .
+
+
+# Ainur 
+:Morgoth
+    rdf:type :Valar ;
+    :hasName "Morgoth"^^xsd:string ;
+    :hasAlias "Melkor"^^xsd:string ;
+    :hasAlias "The Black Enemy"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "true"^^xsd:boolean ;
+    :hasDescription """
+        The first and greatest of the dark lords.
+        A fallen Valar who cursed Hurin and his
+        children. The ultimate antagonist of the Narn.
+    """^^xsd:string ;
+    :livesAt :Angband ;
+    :isEnemyOf :Turin ;
+    :isEnemyOf :Hurin ;
+    :isLordOf :Glaurung .
+
+
+# Dragon 
+:Glaurung
+    rdf:type :Dragon ;
+    :hasName "Glaurung"^^xsd:string ;
+    :hasAlias "The Great Worm"^^xsd:string ;
+    :hasAlias "Father of Dragons"^^xsd:string ;
+    :hasGender "male"^^xsd:string ;
+    :isAlive "false"^^xsd:boolean ;
+    :hasDescription """
+        The first and greatest of the dragons, servant
+        of Morgoth. Destroyed Nargothrond and enslaved
+        its people. Put a dragon-spell on Nienor.
+        Finally slain by Turin at Cabed-en-Aras.
+    """^^xsd:string ;
+    :isEnemyOf :Turin ;
+    :isEnemyOf :Beleg ;
+    :isVassalOf :Morgoth .
+
+
+# SECTION 3 — ITEMS
+
+:Gurthang
+    rdf:type :Weapon ;
+    :hasPlaceName "Gurthang"^^xsd:string ;
+    :hasDescription """
+        The black iron sword of Turin, also called
+        Mormegil (Black Sword). A cursed weapon that
+        spoke at the end and agreed to kill Turin.
+    """^^xsd:string .
+
+:BelegsBow
+    rdf:type :Weapon ;
+    :hasPlaceName "Beleg's Bow"^^xsd:string ;
+    :hasDescription """
+        The great bow of Beleg Strongbow,
+        one of the finest archers in Middle-earth.
+    """^^xsd:string .
+
+:GirleOfMelian
+    rdf:type :Artefact ;
+    :hasPlaceName "Girdle of Melian"^^xsd:string ;
+    :hasDescription """
+        A magical barrier created by Melian
+        that protected Doriath from enemies.
+    """^^xsd:string .
+
+
+# SECTION 4 — EVENTS
+
+# Military Events 
+:BattleOfUnnumberedTears
+    rdf:type :Battle ;
+    :hasEventName "Battle of Unnumbered Tears"^^xsd:string ;
+    :hasDescription """
+        Nirnaeth Arnoediad — a catastrophic battle
+        where the forces of Men and Elves were
+        utterly defeated by Morgoth.
+        Hurin was captured here after fighting alone.
+    """^^xsd:string ;
+    :occursAt :Anfauglith ;
+    :hasParticipant :Hurin ;
+    :hasParticipant :Turin ;
+    :hasAgressor :Morgoth ;
+    :isBefore :CaptureOfHurin .
+
+:FallOfNargothrond
+    rdf:type :Destruction ;
+    :hasEventName "Fall of Nargothrond"^^xsd:string ;
+    :hasDescription """
+        Glaurung led Morgoth's forces to destroy
+        Nargothrond after Turin's strategy exposed it.
+    """^^xsd:string ;
+    :occursAt :Nargothrond ;
+    :hasAgressor :Glaurung ;
+    :hasVictim :Finduilas ;
+    :isAfter :BattleOfUnnumberedTears ;
+    :isBefore :SlayingOfGlaurung .
+
+
+# Personal Events 
+:BirthOfTurin
+    rdf:type :Birth ;
+    :hasEventName "Birth of Turin"^^xsd:string ;
+    :hasDescription "Turin is born to Hurin and Morwen."^^xsd:string ;
+    :hasVictim :Turin ;
+    :isBefore :BattleOfUnnumberedTears .
+
+:CaptureOfHurin
+    rdf:type :Capture ;
+    :hasEventName "Capture of Hurin"^^xsd:string ;
+    :hasDescription """
+        After the Battle of Unnumbered Tears,
+        Hurin was captured by Morgoth and imprisoned
+        in Angband for 28 years.
+    """^^xsd:string ;
+    :occursAt :Angband ;
+    :hasVictim :Hurin ;
+    :hasAgressor :Morgoth ;
+    :isAfter :BattleOfUnnumberedTears .
+
+:CurseOfMorgoth
+    rdf:type :Curse ;
+    :hasEventName "Curse of Morgoth"^^xsd:string ;
+    :hasDescription """
+        Morgoth placed a terrible curse on Hurin
+        and all his descendants, dooming them to
+        suffering and tragedy.
+    """^^xsd:string ;
+    :occursAt :Angband ;
+    :hasVictim :Hurin ;
+    :hasVictim :Turin ;
+    :hasVictim :Nienor ;
+    :hasAgressor :Morgoth ;
+    :causes :FallOfNargothrond ;
+    :isDuring :CaptureOfHurin .
+
+:ExileOfTurin
+    rdf:type :Exile ;
+    :hasEventName "Exile of Turin from Doriath"^^xsd:string ;
+    :hasDescription """
+        Turin was banished from Doriath by Thingol
+        after killing Saeros in a fight.
+    """^^xsd:string ;
+    :occursAt :Doriath ;
+    :hasVictim :Turin ;
+    :isBefore :FallOfNargothrond .
+
+:SlayingOfGlaurung
+    rdf:type :Battle ;
+    :hasEventName "Slaying of Glaurung"^^xsd:string ;
+    :hasDescription """
+        Turin stabbed Glaurung from beneath at
+        Cabed-en-Aras, slaying the great dragon.
+        This broke the spell on Nienor who then
+        remembered who she was.
+    """^^xsd:string ;
+    :occursAt :CabedEnAras ;
+    :hasParticipant :Turin ;
+    :hasVictim :Glaurung ;
+    :usesItem :Gurthang ;
+    :isAfter :FallOfNargothrond ;
+    :isBefore :DeathOfTurin .
+
+:DeathOfNienor
+    rdf:type :Death ;
+    :hasEventName "Death of Nienor"^^xsd:string ;
+    :hasDescription """
+        After Glaurung's spell was broken,
+        Nienor remembered the truth and threw
+        herself into the gorge of Teiglin.
+    """^^xsd:string ;
+    :occursAt :CabedEnAras ;
+    :hasVictim :Nienor ;
+    :isCausedBy :SlayingOfGlaurung ;
+    :isBefore :DeathOfTurin .
+
+:DeathOfTurin
+    rdf:type :Death ;
+    :hasEventName "Death of Turin"^^xsd:string ;
+    :hasDescription """
+        Turin asked his black sword Gurthang to slay
+        him, and the sword agreed. Turin died by his
+        own cursed blade, ending the curse of Morgoth.
+    """^^xsd:string ;
+    :occursAt :CabedEnAras ;
+    :hasVictim :Turin ;
+    :usesItem :Gurthang ;
+    :isAfter :SlayingOfGlaurung .
+
+:BetrayalByMim
+    rdf:type :Betrayal ;
+    :hasEventName "Betrayal by Mim"^^xsd:string ;
+    :hasDescription """
+        Mim betrayed Turin's hideout at Amon Rudh
+        to the Orcs in exchange for his life and gold.
+    """^^xsd:string ;
+    :hasVictim :Turin ;
+    :hasAgressor :Mim ;
+    :isBefore :ExileOfTurin .
+
+:MeetingOfTurinAndBeleg
+    rdf:type :Meeting ;
+    :hasEventName "Meeting of Turin and Beleg"^^xsd:string ;
+    :hasDescription """
+        Turin and Beleg met and became close friends
+        while Turin lived in Doriath.
+    """^^xsd:string ;
+    :occursAt :Doriath ;
+    :hasParticipant :Turin ;
+    :hasParticipant :Beleg ;
+    :isBefore :ExileOfTurin .
+
+
+# Temporal chain of events 
+:BirthOfTurin          :isBefore :BattleOfUnnumberedTears .
+:BattleOfUnnumberedTears :isBefore :CaptureOfHurin .
+:CaptureOfHurin        :isBefore :ExileOfTurin .
+:ExileOfTurin          :isBefore :FallOfNargothrond .
+:FallOfNargothrond     :isBefore :SlayingOfGlaurung .
+:SlayingOfGlaurung     :isBefore :DeathOfNienor .
+:DeathOfNienor         :isBefore :DeathOfTurin .
+
+
+# SECTION 5 — ACTIONS
+
+# Goals 
+:GoalFreePeople
+    rdf:type :FailedGoal ;
+    :hasGoalDescription """
+        Turin's goal to free his people from
+        Morgoth's oppression.
+    """^^xsd:string ;
+    :isGoalAchieved "false"^^xsd:boolean .
+
+:GoalKillGlaurung
+    rdf:type :AchievedGoal ;
+    :hasGoalDescription """
+        Turin's specific goal to kill Glaurung
+        the dragon.
+    """^^xsd:string ;
+    :isGoalAchieved "true"^^xsd:boolean .
+
+:GoalBetrayTurin
+    rdf:type :AchievedGoal ;
+    :hasGoalDescription """
+        Mim's goal to save his own life by
+        betraying Turin to the Orcs.
+    """^^xsd:string ;
+    :isGoalAchieved "true"^^xsd:boolean .
+
+
+# Actions 
+:ActionKillGlaurung
+    rdf:type :Killing ;
+    :hasActionName "Turin kills Glaurung"^^xsd:string ;
+    :hasAgent :Turin ;
+    :hasPatient :Glaurung ;
+    :hasInstrument :Gurthang ;
+    :hasGoal :GoalKillGlaurung ;
+    :hasResult :DeathOfTurin ;
+    :isPerformedAt :CabedEnAras ;
+    :isActionInEvent :SlayingOfGlaurung ;
+    :hasMotivation """
+        To free Brethil from the dragon's terror
+        and avenge the fall of Nargothrond.
+    """^^xsd:string .
+
+:ActionMorgothCurses
+    rdf:type :Cursing ;
+    :hasActionName "Morgoth curses Hurin"^^xsd:string ;
+    :hasAgent :Morgoth ;
+    :hasPatient :Hurin ;
+    :hasPatient :Turin ;
+    :hasPatient :Nienor ;
+    :isPerformedAt :Angband ;
+    :isActionInEvent :CurseOfMorgoth ;
+    :causesEvent :FallOfNargothrond ;
+    :causesEvent :DeathOfTurin ;
+    :hasMotivation """
+        To punish Hurin for his defiance and
+        use his children as instruments of despair.
+    """^^xsd:string .
+
+:ActionMimBetrays
+    rdf:type :Betraying ;
+    :hasActionName "Mim betrays Turin"^^xsd:string ;
+    :hasAgent :Mim ;
+    :hasPatient :Turin ;
+    :hasGoal :GoalBetrayTurin ;
+    :isPerformedAt :Brethil ;
+    :isActionInEvent :BetrayalByMim ;
+    :hasMotivation """
+        To save his own life and gain gold
+        from the Orcs.
+    """^^xsd:string .
+
+:ActionBelegFollows
+    rdf:type :Following ;
+    :hasActionName "Beleg follows Turin"^^xsd:string ;
+    :hasAgent :Beleg ;
+    :hasPatient :Turin ;
+    :hasInstrument :BelegsBow ;
+    :isPerformedAt :Brethil ;
+    :hasMotivation """
+        Out of friendship and loyalty to Turin,
+        to help and protect him in the wilderness.
+    """^^xsd:string .
+
+:ActionGlaurungDeceives
+    rdf:type :Deceiving ;
+    :hasActionName "Glaurung deceives Nienor"^^xsd:string ;
+    :hasAgent :Glaurung ;
+    :hasPatient :Nienor ;
+    :isPerformedAt :Nargothrond ;
+    :isActionInEvent :FallOfNargothrond ;
+    :hasMotivation """
+        To cause maximum suffering to Hurin's
+        family as an instrument of Morgoth's curse.
+    """^^xsd:string .
+
+:ActionTurinFlees
+    rdf:type :Fleeing ;
+    :hasActionName "Turin flees Doriath"^^xsd:string ;
+    :hasAgent :Turin ;
+    :isPerformedAt :Doriath ;
+    :isActionInEvent :ExileOfTurin ;
+    :hasMotivation """
+        To escape Thingol's judgement after
+        killing Saeros in anger.
+    """^^xsd:string .
+
+
+# SECTION 6 — PLOT STRUCTURE
+
+# The Story 
+:NarnStory
+    rdf:type :Story ;
+    :hasTitle "Narn i Chin Hurin"^^xsd:string ;
+    :hasDescription """
+        The Tale of the Children of Hurin,
+        a tragic story set in Middle-earth's First Age.
+        Published as a standalone book in 2007.
+    """^^xsd:string ;
+    :isFiction "true"^^xsd:boolean ;
+    :publicationYear "2007"^^xsd:gYear ;
+    :hasProtagonist :Turin ;
+    :hasAntagonist :Morgoth ;
+    :startsWith :BirthOfTurin ;
+    :endsWith :DeathOfTurin ;
+    :hasStoryPart :Chapter1 ;
+    :hasStoryPart :Chapter2 ;
+    :hasStoryPart :Chapter3 ;
+    :hasNarrativeElement :NarnClimax ;
+    :hasNarrativeElement :NarnResolution ;
+    :hasNarrativeElement :NarnPlotTwist ;
+    :hasNarrativeElement :MorgothsForeshadowing ;
+    :hasNarrativeElement :NarnTheme ;
+    :hasNarrativeElement :NarnConflict .
+
+# Chapters 
+:Chapter1
+    rdf:type :Chapter ;
+    :hasTitle "Of Hurin and Morgoth"^^xsd:string ;
+    :hasChapterNumber "1"^^xsd:integer ;
+    :describesEvent :BattleOfUnnumberedTears ;
+    :describesEvent :CaptureOfHurin ;
+    :describesEvent :CurseOfMorgoth ;
+    :featuresCharacter :Hurin ;
+    :featuresCharacter :Morgoth .
+
+:Chapter2
+    rdf:type :Chapter ;
+    :hasTitle "Of Turin in Doriath"^^xsd:string ;
+    :hasChapterNumber "2"^^xsd:integer ;
+    :describesEvent :ExileOfTurin ;
+    :describesEvent :MeetingOfTurinAndBeleg ;
+    :featuresCharacter :Turin ;
+    :featuresCharacter :Thingol ;
+    :featuresCharacter :Beleg .
+
+:Chapter3
+    rdf:type :Chapter ;
+    :hasTitle "The Fall of Nargothrond and Death of Turin"^^xsd:string ;
+    :hasChapterNumber "3"^^xsd:integer ;
+    :describesEvent :FallOfNargothrond ;
+    :describesEvent :SlayingOfGlaurung ;
+    :describesEvent :DeathOfNienor ;
+    :describesEvent :DeathOfTurin ;
+    :featuresCharacter :Turin ;
+    :featuresCharacter :Glaurung ;
+    :featuresCharacter :Nienor .
+
+# Narrative Elements 
+:NarnClimax
+    rdf:type :Climax ;
+    :hasDescription """
+        The climax of the Narn is Turin's slaying
+        of Glaurung at Cabed-en-Aras, breaking
+        the dragon's spell on Nienor.
+    """^^xsd:string ;
+    :isNarrativeElementOf :NarnStory .
+
+:NarnResolution
+    rdf:type :Resolution ;
+    :hasDescription """
+        The resolution is Turin's death by his own
+        sword Gurthang, ending the curse of Morgoth
+        on Hurin's children.
+    """^^xsd:string ;
+    :isNarrativeElementOf :NarnStory .
+
+:NarnPlotTwist
+    rdf:type :PlotTwist ;
+    :hasDescription """
+        The devastating revelation that Nienor,
+        Turin's wife, is actually his own sister —
+        revealed by the dying Glaurung.
+    """^^xsd:string ;
+    :reveals :DeathOfNienor ;
+    :isNarrativeElementOf :NarnStory .
+
+:MorgothsForeshadowing
+    rdf:type :Foreshadowing ;
+    :hasDescription """
+        Morgoth's curse on Hurin foreshadows
+        all the tragedies that befall Turin
+        and Nienor throughout the story.
+    """^^xsd:string ;
+    :foreshadows :DeathOfTurin ;
+    :foreshadows :DeathOfNienor ;
+    :foreshadows :FallOfNargothrond ;
+    :isNarrativeElementOf :NarnStory .
+
+:NarnTheme
+    rdf:type :Theme ;
+    :hasThemeDescription """
+        The main themes of the Narn are:
+        fate versus free will — are Turin's
+        disasters caused by Morgoth's curse
+        or by his own proud choices?
+        Also: the burden of a cursed lineage,
+        the tragedy of unrecognised family bonds.
+    """^^xsd:string ;
+    :isNarrativeElementOf :NarnStory .
+
+:NarnConflict
+    rdf:type :ExternalConflict ;
+    :hasDescription """
+        The central external conflict of the Narn:
+        Turin and his family against Morgoth's curse.
+    """^^xsd:string ;
+    :conflictInvolves :Turin ;
+    :conflictInvolves :Morgoth ;
+    :isNarrativeElementOf :NarnStory .

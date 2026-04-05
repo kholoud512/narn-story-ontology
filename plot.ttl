@@ -1,0 +1,579 @@
+@prefix :      <http://emse.fr/narn/ontology#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology Declaration
+<http://emse.fr/narn/plot>
+    rdf:type owl:Ontology ;
+    rdfs:label "Plot Structure Module"@en ;
+    rdfs:comment """
+        Defines the narrative and literary structure of a story.
+        Models stories, chapters, narrative elements such as
+        climax, resolution, plot twists, and foreshadowing.
+        Applied to the Narn i Chin Hurin.
+    """@en ;
+    owl:imports <http://emse.fr/narn/events> ;
+    owl:imports <http://emse.fr/narn/social> .
+
+
+# SECTION 1 — STORY STRUCTURE HIERARCHY
+
+# Top-level Story class 
+:Story
+    rdf:type owl:Class ;
+    rdfs:label "Story"@en ;
+    rdfs:comment """
+        A complete narrative work with a beginning, middle and end.
+        Contains narrative elements, characters, and events.
+        Example: The Narn i Chin Hurin is a Story.
+    """@en .
+
+# StoryPart — a division of a story 
+:StoryPart
+    rdf:type owl:Class ;
+    rdfs:label "Story Part"@en ;
+    rdfs:comment """
+        A division or segment of a story.
+        All structural parts (chapters, acts, scenes)
+        are subclasses of StoryPart.
+    """@en .
+
+# Chapter 
+:Chapter
+    rdf:type owl:Class ;
+    rdfs:subClassOf :StoryPart ;
+    rdfs:label "Chapter"@en ;
+    rdfs:comment """
+        A major named division of a story.
+        A Story is divided into Chapters.
+        Example: 'Of Turin Turambar' is a chapter.
+    """@en .
+
+# Act 
+:Act
+    rdf:type owl:Class ;
+    rdfs:subClassOf :StoryPart ;
+    rdfs:label "Act"@en ;
+    rdfs:comment """
+        A major narrative division, typically used
+        in dramatic works. Stories often have 3 or 5 acts.
+        Act 1 = Setup, Act 2 = Confrontation,
+        Act 3 = Resolution.
+    """@en .
+
+# Scene 
+:Scene
+    rdf:type owl:Class ;
+    rdfs:subClassOf :StoryPart ;
+    rdfs:label "Scene"@en ;
+    rdfs:comment """
+        A short narrative unit within a chapter or act,
+        set at a specific time and place.
+        A Scene describes one or more events.
+    """@en .
+
+# Prologue / Epilogue 
+:Prologue
+    rdf:type owl:Class ;
+    rdfs:subClassOf :StoryPart ;
+    rdfs:label "Prologue"@en ;
+    rdfs:comment """
+        The introductory section of a story that
+        sets the context before the main narrative begins.
+    """@en .
+
+:Epilogue
+    rdf:type owl:Class ;
+    rdfs:subClassOf :StoryPart ;
+    rdfs:label "Epilogue"@en ;
+    rdfs:comment """
+        The concluding section of a story after
+        the main narrative ends.
+    """@en .
+
+# Prologue and Epilogue are disjoint 
+[]  rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Prologue :Epilogue :Chapter :Act :Scene ) .
+
+
+# SECTION 2 — NARRATIVE ELEMENTS
+
+# Top NarrativeElement class 
+:NarrativeElement
+    rdf:type owl:Class ;
+    rdfs:label "Narrative Element"@en ;
+    rdfs:comment """
+        A literary or structural element of a story
+        from the narrator's point of view.
+        Examples: climax, resolution, foreshadowing.
+    """@en .
+
+# Exposition 
+:Exposition
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Exposition"@en ;
+    rdfs:comment """
+        The part of the story that introduces the setting,
+        characters, and background information.
+        In the Narn: introduction of Hurin's family and
+        the world of Beleriand.
+    """@en .
+
+# RisingAction 
+:RisingAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Rising Action"@en ;
+    rdfs:comment """
+        A series of events that build tension and
+        lead toward the climax of the story.
+        In the Narn: Turin's various exiles and adventures
+        building toward the fall of Nargothrond.
+    """@en .
+
+# Climax 
+:Climax
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Climax"@en ;
+    rdfs:comment """
+        The most intense and decisive moment of the story.
+        The turning point after which the resolution begins.
+        In the Narn: Turin's slaying of Glaurung the dragon.
+    """@en .
+
+# FallingAction 
+:FallingAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Falling Action"@en ;
+    rdfs:comment """
+        Events following the climax that lead
+        toward the resolution.
+        In the Narn: the death of Nienor after
+        Glaurung's spell is broken.
+    """@en .
+
+# Resolution 
+:Resolution
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Resolution"@en ;
+    rdfs:comment """
+        The final outcome of the story where
+        conflicts are resolved.
+        In the Narn: Turin's suicide with his
+        cursed sword Gurthang.
+    """@en .
+
+# PlotTwist 
+:PlotTwist
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Plot Twist"@en ;
+    rdfs:comment """
+        A sudden unexpected development that
+        changes the direction of the story.
+        In the Narn: the revelation that Nienor
+        is Turin's sister.
+    """@en .
+
+# Foreshadowing 
+:Foreshadowing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Foreshadowing"@en ;
+    rdfs:comment """
+        A narrative device that hints at future events.
+        In the Narn: Morgoth's curse foreshadows
+        all the tragedies of Turin's life.
+    """@en .
+
+# Flashback
+:Flashback
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Flashback"@en ;
+    rdfs:comment """
+        A narrative technique where the story
+        returns to earlier events.
+    """@en .
+
+# Theme 
+:Theme
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Theme"@en ;
+    rdfs:comment """
+        A central idea or message of the story.
+        In the Narn: fate vs free will, pride,
+        the consequences of a curse.
+    """@en .
+
+# Conflict 
+:Conflict
+    rdf:type owl:Class ;
+    rdfs:subClassOf :NarrativeElement ;
+    rdfs:label "Conflict"@en ;
+    rdfs:comment """
+        A struggle between opposing forces in the story.
+        Can be internal (character vs self) or
+        external (character vs character/world).
+    """@en .
+
+:InternalConflict
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Conflict ;
+    rdfs:label "Internal Conflict"@en ;
+    rdfs:comment """
+        A conflict within a character's own mind.
+        In the Narn: Turin's pride and refusal
+        to accept help or guidance.
+    """@en .
+
+:ExternalConflict
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Conflict ;
+    rdfs:label "External Conflict"@en ;
+    rdfs:comment """
+        A conflict between a character and
+        an outside force (another character, society, nature).
+        In the Narn: Turin vs Morgoth's curse.
+    """@en .
+
+# InternalConflict and ExternalConflict disjoint
+[]  rdf:type owl:AllDisjointClasses ;
+    owl:members ( :InternalConflict :ExternalConflict ) .
+
+# Narrative arc elements are ordered 
+[]  rdf:type owl:AllDisjointClasses ;
+    owl:members (
+        :Exposition
+        :RisingAction
+        :Climax
+        :FallingAction
+        :Resolution
+    ) .
+
+
+# SECTION 3 — PLOT OBJECT PROPERTIES
+
+# Story structure properties 
+:hasStoryPart
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has story part"@en ;
+    rdfs:comment """
+        A story is divided into parts (chapters, acts...).
+        Example: Narn hasStoryPart Chapter1.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :StoryPart .
+
+:isPartOfStory
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasStoryPart ;
+    rdfs:label "is part of story"@en ;
+    rdfs:comment "A story part belongs to a story."@en ;
+    rdfs:domain :StoryPart ;
+    rdfs:range  :Story .
+
+:hasNextPart
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has next part"@en ;
+    rdfs:comment """
+        Ordering relation between story parts.
+        Example: Chapter1 hasNextPart Chapter2.
+        Asymmetric: if A hasNextPart B then B
+        cannot hasNextPart A.
+    """@en ;
+    rdfs:domain :StoryPart ;
+    rdfs:range  :StoryPart ;
+    rdf:type owl:AsymmetricProperty ;
+    rdf:type owl:IrreflexiveProperty .
+
+:hasPreviousPart
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasNextPart ;
+    rdfs:label "has previous part"@en ;
+    rdfs:comment "Inverse of hasNextPart."@en ;
+    rdfs:domain :StoryPart ;
+    rdfs:range  :StoryPart .
+
+# Narrative element properties 
+:hasNarrativeElement
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has narrative element"@en ;
+    rdfs:comment """
+        A story or story part contains a narrative element.
+        Example: Narn hasNarrativeElement theClimax.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :NarrativeElement .
+
+:isNarrativeElementOf
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasNarrativeElement ;
+    rdfs:label "is narrative element of"@en ;
+    rdfs:comment "A narrative element belongs to a story."@en .
+
+# Connecting plot to events
+:describesEvent
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "describes event"@en ;
+    rdfs:comment """
+        A story part or narrative element describes
+        a specific event in the story world.
+        Example: theClimaxScene describesEvent
+        slayingOfGlaurung.
+    """@en ;
+    rdfs:domain :StoryPart ;
+    rdfs:range  :Event .
+
+:isDescribedIn
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf :describesEvent ;
+    rdfs:label "is described in"@en ;
+    rdfs:comment "An event is described in a story part."@en ;
+    rdfs:domain :Event ;
+    rdfs:range  :StoryPart .
+
+# Connecting plot to characters 
+:hasprotagonist
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has protagonist"@en ;
+    rdfs:comment """
+        The main character of the story.
+        Example: Narn hasProtagonist Turin.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :Character .
+
+:hasAntagonist
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has antagonist"@en ;
+    rdfs:comment """
+        The main opposing character of the story.
+        Example: Narn hasAntagonist Morgoth.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :Character .
+
+:hasNarrator
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has narrator"@en ;
+    rdfs:comment """
+        The voice that tells the story.
+        Can be a character or an external narrator.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :Character .
+
+:featuresCharacter
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "features character"@en ;
+    rdfs:comment """
+        A story part or scene features a specific character.
+        Example: Chapter3 featuresCharacter Turin.
+    """@en ;
+    rdfs:domain :StoryPart ;
+    rdfs:range  :Character .
+
+# Foreshadowing link 
+:foreshadows
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "foreshadows"@en ;
+    rdfs:comment """
+        A narrative element hints at a future event.
+        Example: MorgothsCurse foreshadows
+        DeathOfTurin.
+    """@en ;
+    rdfs:domain :Foreshadowing ;
+    rdfs:range  :Event ;
+    rdf:type owl:AsymmetricProperty .
+
+# PlotTwist reveals 
+:reveals
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "reveals"@en ;
+    rdfs:comment """
+        A plot twist reveals a previously unknown fact.
+        Example: theTwist reveals
+        NienorIsTurinsSister.
+    """@en ;
+    rdfs:domain :PlotTwist ;
+    rdfs:range  :Event .
+
+# Conflict involves 
+:conflictInvolves
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "conflict involves"@en ;
+    rdfs:comment "A conflict involves one or more characters."@en ;
+    rdfs:domain :Conflict ;
+    rdfs:range  :Character .
+
+# Story ends with 
+:endsWith
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "ends with"@en ;
+    rdfs:comment """
+        The event that ends the story.
+        Example: Narn endsWith DeathOfTurin.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :Event ;
+    rdf:type owl:FunctionalProperty .
+
+# Story starts with 
+:startsWith
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "starts with"@en ;
+    rdfs:comment """
+        The event that starts the story.
+        Example: Narn startsWith CaptureOfHurin.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  :Event ;
+    rdf:type owl:FunctionalProperty .
+
+
+# SECTION 4 — DATA PROPERTIES FOR PLOT
+
+:hasTitle
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has title"@en ;
+    rdfs:comment "The title of the story or story part."@en ;
+    rdfs:domain :Story ;
+    rdfs:range  xsd:string .
+
+:hasChapterNumber
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has chapter number"@en ;
+    rdfs:comment "The sequential number of a chapter."@en ;
+    rdfs:domain :Chapter ;
+    rdfs:range  xsd:integer ;
+    rdf:type owl:FunctionalProperty .
+
+:hasThemeDescription
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has theme description"@en ;
+    rdfs:comment "A textual description of a story theme."@en ;
+    rdfs:domain :Theme ;
+    rdfs:range  xsd:string .
+
+:isFiction
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "is fiction"@en ;
+    rdfs:comment """
+        Whether the story is fictional or
+        based on real events.
+    """@en ;
+    rdfs:domain :Story ;
+    rdfs:range  xsd:boolean .
+
+:publicationYear
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "publication year"@en ;
+    rdfs:comment "The year the story was published."@en ;
+    rdfs:domain :Story ;
+    rdfs:range  xsd:gYear .
+
+
+# SECTION 5 — RICH AXIOMS
+
+# Axiom 1: Every Story has a title 
+:Story
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasTitle ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every story must have at least one title."@en .
+
+# Axiom 2: Every Story has a protagonist 
+:Story
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasProtagonist ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every story must have at least one protagonist."@en .
+
+# Axiom 3: Every Story has a Climax 
+:Story
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasNarrativeElement ;
+        owl:someValuesFrom :Climax
+    ] ;
+    rdfs:comment "Every story must have at least one climax."@en .
+
+# Axiom 4: Every Story has a Resolution 
+:Story
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasNarrativeElement ;
+        owl:someValuesFrom :Resolution
+    ] ;
+    rdfs:comment "Every story must have a resolution."@en .
+
+# Axiom 5: Every Story starts and ends 
+:Story
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :startsWith ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :endsWith ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment """
+        Every story has exactly one starting event
+        and exactly one ending event.
+    """@en .
+
+# Axiom 6: Protagonist and Antagonist disjoint
+:hasProtagonist owl:propertyDisjointWith :hasAntagonist .
+
+# Axiom 7: Scene describes at least one event
+:Scene
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :describesEvent ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every scene must describe at least one event."@en .
+
+# Axiom 8: Chapter has a chapter number 
+:Chapter
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasChapterNumber ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every chapter has exactly one chapter number."@en .
+
+# Axiom 9: PlotTwist reveals at least 1 
+:PlotTwist
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :reveals ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every plot twist must reveal at least one event."@en .
+
+# Axiom 10: Foreshadowing points to future
+:Foreshadowing
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :foreshadows ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment """
+        Every foreshadowing element must point
+        to at least one future event.
+    """@en .

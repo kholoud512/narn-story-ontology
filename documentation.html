@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narn i Chîn Húrin — Story Plot Ontology</title>
+    <style>
+        /* ── General ── */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+        }
+
+        /* ── Header ── */
+        header {
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 3px;
+        }
+        header h1 {
+            font-size: 2.8em;
+            color: #000000;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        header h2 {
+            font-size: 1.3em;
+            color: #000000;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .meta span {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #000000;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        nav a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 0.9em;
+            padding: 4px 12px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+        nav a:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        /* ── Main content ── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* ── Sections ── */
+        section {
+            margin-bottom: 60px;
+        }
+        .section-header {
+            padding: 16px 24px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        .section-header h2 {
+            font-size: 1.6em;
+            color: #000000;
+        }
+        .section-header p {
+            color: #000000;
+            font-size: 0.95em;
+            margin-top: 4px;
+        }
+
+        /* ── Subsections ── */
+        h3 {
+            font-size: 1.2em;
+            color: #000000;
+            margin: 30px 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #000000;
+        }
+        h4 {
+            font-size: 1em;
+            color: #000000;
+            margin: 20px 0 6px 0;
+        }
+        p {
+            margin-bottom: 12px;
+            color: #000000;
+        }
+
+        /* ── Term cards ── */
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .term-card {
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .term-name {
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            color: #000000;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .term-type {
+            font-size: 0.75em;
+            color: #000000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .term-desc {
+            font-size: 0.88em;
+            color: #000000;
+            line-height: 1.6;
+        }
+        .term-example {
+            margin-top: 8px;
+            font-size: 0.82em;
+            color: #000000;
+            font-style: italic;
+        }
+
+        /* ── Code blocks ── */
+        pre {
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #000000;
+        }
+
+        /* ── Tables ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        th {
+            color: #000000;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #000000;
+            color: #000000;
+            vertical-align: top;
+        }
+
+        /* ── Info boxes ── */
+        .info-box {
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .warning-box {
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .axiom-box {
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        /* ── Hierarchy tree ── */
+        .tree {
+            border: 1px solid #000000;
+            border-radius: 6px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88em;
+            color: #000000;
+            line-height: 1.8;
+        }
+        .tree .root {font-weight: bold; }
+        .tree .note { color: #888; font-style: italic; }
+
+        /* ── Competency questions ── */
+        .cq-item {
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 12px 0;
+        }
+        .cq-question {
+            color: #000000;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .cq-answer {
+            color: #000000;
+            font-size: 0.9em;
+        }
+        .cq-sparql {
+            margin-top: 10px;
+        }
+
+        /* ── AI section ── */
+        .chat-bubble {
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            position: relative;
+        }
+        .chat-role {
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .chat-text {
+            color: #000000;
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #000000;
+            font-size: 0.85em;
+            border-top: 2px;
+        }
+
+        /* ── Badge ── */
+        .badge {
+            display: inline-block;
+            color: #000000;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- HEADER                                     -->
+<!-- ══════════════════════════════════════════ -->
+<header>
+    <h1>Narn i Chîn Húrin</h1>
+    <h2>Story Plot Ontology — OWL Knowledge Representation</h2>
+    <div class="meta">
+        <span>Author: Kholoud</span>
+        <span>EMSE M1 CPS²</span>
+        <span>Course: KRR — Antoine Zimmermann</span>
+        <span>2026</span>
+        <span>IRI: http://emse.fr/narn/ontology</span>
+    </div>
+</header>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- NAVIGATION                                 -->
+<!-- ══════════════════════════════════════════ -->
+<nav>
+    <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#social">Characters</a></li>
+        <li><a href="#plot">Plot</a></li>
+        <li><a href="#actions">Actions</a></li>
+        <li><a href="#instances">Instances</a></li>
+        <li><a href="#competency">Competency Qs</a></li>
+        <li><a href="#ai">AI Usage</a></li>
+        <li><a href="#metrics">Metrics</a></li>
+    </ul>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 1 — INTRODUCTION                  -->
+<!-- ══════════════════════════════════════════ -->
+<section id="introduction">
+    <div class="section-header">
+        <h2>1- Introduction & Design Choices</h2>
+        <p>Overview of the ontology, its purpose, and key design decisions</p>
+    </div>
+
+    <h3>Purpose</h3>
+    <p>
+        This ontology provides a formal knowledge model for describing
+        <strong>story plots</strong>, applied to the
+        <em>Narn i Chîn Húrin</em> (Tale of the Children of Húrin)
+        by J.R.R. Tolkien (published 2007). The ontology enables:
+    </p>
+    <ul style="margin: 10px 0 20px 30px; color: #000000;">
+        <li>Identification and retrieval of story elements</li>
+        <li>Reconstruction of event timelines from partial information</li>
+        <li>Detection of inconsistencies (e.g., a character in two places at once)</li>
+        <li>Narrative analysis from a literary point of view</li>
+    </ul>
+
+    <h3>Modular Structure</h3>
+    <div class="info-box">
+        <p>The ontology is divided into <strong>5 modules</strong> plus an instances file:</p>
+        <table>
+            <tr>
+                <th>Module</th>
+                <th>File</th>
+                <th>IRI</th>
+                <th>Content</th>
+            </tr>
+            <tr>
+                <td>Places</td>
+                <td><code>places.ttl</code></td>
+                <td><code>http://emse.fr/narn/places</code></td>
+                <td>Spatial classes + RCC8 relations</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>events.ttl</code></td>
+                <td><code>http://emse.fr/narn/events</code></td>
+                <td>Event hierarchy + Allen's algebra</td>
+            </tr>
+            <tr>
+                <td>Social</td>
+                <td><code>social.ttl</code></td>
+                <td><code>http://emse.fr/narn/social</code></td>
+                <td>Characters + family/social relations</td>
+            </tr>
+            <tr>
+                <td>Plot</td>
+                <td><code>plot.ttl</code></td>
+                <td><code>http://emse.fr/narn/plot</code></td>
+                <td>Narrative structure + literary elements</td>
+            </tr>
+            <tr>
+                <td>Actions</td>
+                <td><code>actions.ttl</code></td>
+                <td><code>http://emse.fr/narn/actions</code></td>
+                <td>Intentional actions + goals</td>
+            </tr>
+            <tr>
+                <td>Instances</td>
+                <td><code>instances.ttl</code></td>
+                <td><code>http://emse.fr/narn/instances</code></td>
+                <td>Concrete Narn story data</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Key Design Choices</h3>
+
+    <h4>1. Actions vs Events</h4>
+    <p>
+        A key design decision was to separate <strong>Actions</strong>
+        from <strong>Events</strong>. An Event is something that
+        <em>happens</em> (e.g., the Death of Turin). An Action is
+        something an agent <em>intentionally does</em> (e.g., Turin
+        choosing to stab Glaurung). This distinction allows richer
+        modelling of motivation, intent, and causality.
+    </p>
+
+    <h4>2. Allen's Algebra for Time</h4>
+    <p>
+        Rather than using absolute timestamps (which are unknown in
+        a fantasy story), we use <strong>Allen's 13 temporal relations</strong>
+        to express relative ordering of events. This is more appropriate
+        for fictional narratives.
+    </p>
+
+    <h4>3. RCC8 for Space</h4>
+    <p>
+        Spatial relations between places use the
+        <strong>Region Connection Calculus (RCC8)</strong>,
+        allowing precise statements like
+        "Paris is non-tangentially inside France" (NTPP).
+    </p>
+
+    <h4>4. Rich Axioms over Extensive Coverage</h4>
+    <p>
+        Following the professor's guidance, we prioritised
+        <strong>rich and complex axioms</strong> over a large number
+        of simple classes. Key axioms include:
+    </p>
+    <div class="axiom-box">
+        <ul style="color: #000000; padding-left: 20px; line-height: 2;">
+            <li>Every War must contain at least one Battle</li>
+            <li>A Marriage involves exactly two participants</li>
+            <li>Only Ainur can perform a Cursing action</li>
+            <li>A Killing must use a Weapon as instrument</li>
+            <li>hasAgent and hasPatient are disjoint properties</li>
+            <li>isAllyOf and isEnemyOf are disjoint properties</li>
+            <li>Every Story must have exactly one startsWith and endsWith</li>
+        </ul>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 2 — PLACES                        -->
+<!-- ══════════════════════════════════════════ -->
+<section id="places">
+    <div class="section-header">
+        <h2>2- Places Module</h2>
+        <p>Spatial classes, place hierarchy, and RCC8 relations</p>
+    </div>
+
+    <h3>Class Hierarchy</h3>
+    <div class="tree">
+        <span class="root">:Place</span><br>
+        ├── <span class="branch">:Settlement</span>
+        <span class="note"> inhabited places</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:City</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Village</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Fortress</span>
+        <span class="note"> Nargothrond, Angband</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:HiddenRealm</span>
+        <span class="note"> Doriath, Gondolin</span><br>
+        ├── <span class="branch">:WildArea</span>
+        <span class="note"> uninhabited places</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Forest</span>
+        <span class="note"> Brethil</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Mountain</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Plain</span>
+        <span class="note"> Anfauglith</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:River</span>
+        <span class="note"> Teiglin</span><br>
+        └── <span class="branch">:Underground</span>
+        <span class="note"> below surface places</span>
+    </div>
+
+    <h3>Classes</h3>
+    <div class="term-grid">
+        <div class="term-card teal">
+            <div class="term-name">:Place</div>
+            <div class="term-type">owl:Class</div>
+            <div class="term-desc">
+                The most general class for any location referenced
+                in the story. All specific place types are subclasses.
+            </div>
+            <div class="term-example">Example: Beleriand, Angband</div>
+        </div>
+        <div class="term-card teal">
+            <div class="term-name">:Settlement</div>
+            <div class="term-type">owl:Class</div>
+            <div class="term-desc">
+                A place where characters live permanently.
+                Disjoint from WildArea.
+            </div>
+            <div class="term-example">Example: Doriath, Nargothrond</div>
+        </div>
+        <div class="term-card teal">
+            <div class="term-name">:HiddenRealm</div>
+            <div class="term-type">owl:Class</div>
+            <div class="term-desc">
+                A settlement concealed from enemies.
+                Axiom: must be NTPP (inside) some other place.
+            </div>
+            <div class="term-example">Example: Doriath (hidden by Girdle of Melian)</div>
+        </div>
+        <div class="term-card teal">
+            <div class="term-name">:Underground</div>
+            <div class="term-type">owl:Class</div>
+            <div class="term-desc">
+                A place located below the surface.
+                Can be Settlement or WildArea.
+            </div>
+            <div class="term-example">Example: Nargothrond, Angband</div>
+        </div>
+    </div>
+
+    <h3>RCC8 Spatial Relations</h3>
+    <table>
+        <tr>
+            <th>Relation</th>
+            <th>Label</th>
+            <th>Meaning</th>
+            <th>Example</th>
+        </tr>
+        <tr><td><code>:DC</code></td><td>Disconnected</td>
+            <td>No shared point</td>
+            <td>Angband DC Doriath</td></tr>
+        <tr><td><code>:EC</code></td><td>Externally Connected</td>
+            <td>Boundaries touch only</td>
+            <td>Anfauglith EC Angband</td></tr>
+        <tr><td><code>:PO</code></td><td>Partially Overlapping</td>
+            <td>Interiors overlap, neither inside other</td>
+            <td>Two overlapping territories</td></tr>
+        <tr><td><code>:EQ</code></td><td>Equal</td>
+            <td>Same region exactly</td>
+            <td>Two names for same place</td></tr>
+        <tr><td><code>:TPP</code></td><td>Tangential Proper Part</td>
+            <td>Inside, boundaries touch</td>
+            <td>Brethil TPP Beleriand</td></tr>
+        <tr><td><code>:TPPi</code></td><td>Tang. Proper Part Inverse</td>
+            <td>Contains, boundaries touch</td>
+            <td>Beleriand TPPi Brethil</td></tr>
+        <tr><td><code>:NTPP</code></td><td>Non-Tang. Proper Part</td>
+            <td>Inside, no shared boundary</td>
+            <td>Nargothrond NTPP Beleriand</td></tr>
+        <tr><td><code>:NTPPi</code></td><td>Non-Tang. Proper Part Inv</td>
+            <td>Contains, no shared boundary</td>
+            <td>Beleriand NTPPi Nargothrond</td></tr>
+    </table>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 3 — EVENTS                        -->
+<!-- ══════════════════════════════════════════ -->
+<section id="events">
+    <div class="section-header">
+        <h2>3- Events Module</h2>
+        <p>Event hierarchy, Allen's temporal algebra, and event properties</p>
+    </div>
+
+    <h3>Class Hierarchy</h3>
+    <div class="tree">
+        <span class="root">:Event</span><br>
+        ├── <span class="branch">:MilitaryEvent</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Battle</span>
+        <span class="note"> Nirnaeth Arnoediad</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:War</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Siege</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Ambush</span><br>
+        ├── <span class="branch">:PersonalEvent</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Birth</span>
+        <span class="note"> exactly 1 character</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Death</span>
+        <span class="note"> exactly 1 character</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Marriage</span>
+        <span class="note"> exactly 2 characters</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Exile</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Capture</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Curse</span><br>
+        ├── <span class="branch">:PoliticalEvent</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Betrayal</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Alliance</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Coronation</span><br>
+        ├── <span class="branch">:JourneyEvent</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Quest</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Escape</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Migration</span><br>
+        └── <span class="branch">:NaturalEvent</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Destruction</span>
+        <span class="note"> Fall of Nargothrond</span>
+    </div>
+
+    <h3>Allen's 13 Temporal Relations</h3>
+    <table>
+        <tr>
+            <th>Symbol</th><th>Property</th>
+            <th>Condition</th><th>Example</th>
+        </tr>
+        <tr><td>b</td><td><code>:isBefore</code></td>
+            <td>end(X) &lt; start(Y)</td>
+            <td>BirthOfTurin isBefore BattleOfUnnumberedTears</td></tr>
+        <tr><td>bi</td><td><code>:isAfter</code></td>
+            <td>end(Y) &lt; start(X)</td>
+            <td>DeathOfTurin isAfter SlayingOfGlaurung</td></tr>
+        <tr><td>m</td><td><code>:meets</code></td>
+            <td>end(X) = start(Y)</td>
+            <td>One event ends exactly when next begins</td></tr>
+        <tr><td>mi</td><td><code>:isMetBy</code></td>
+            <td>end(Y) = start(X)</td>
+            <td>Inverse of meets</td></tr>
+        <tr><td>o</td><td><code>:overlaps</code></td>
+            <td>start(X)&lt;start(Y), end(X)&lt;end(Y)</td>
+            <td>Two concurrent events</td></tr>
+        <tr><td>oi</td><td><code>:isOverlappedBy</code></td>
+            <td>Inverse of overlaps</td><td>—</td></tr>
+        <tr><td>s</td><td><code>:starts</code></td>
+            <td>start(X)=start(Y), end(X)&lt;end(Y)</td>
+            <td>Sub-event starts with parent</td></tr>
+        <tr><td>si</td><td><code>:isStartedBy</code></td>
+            <td>Inverse of starts</td><td>—</td></tr>
+        <tr><td>d</td><td><code>:isDuring</code></td>
+            <td>start(Y)&lt;start(X), end(X)&lt;end(Y)</td>
+            <td>Battle isDuring War</td></tr>
+        <tr><td>di</td><td><code>:contains</code></td>
+            <td>Inverse of isDuring</td>
+            <td>War contains Battle</td></tr>
+        <tr><td>f</td><td><code>:finishes</code></td>
+            <td>end(X)=end(Y), start(Y)&lt;start(X)</td>
+            <td>Sub-event finishes with parent</td></tr>
+        <tr><td>fi</td><td><code>:isFinishedBy</code></td>
+            <td>Inverse of finishes</td><td>—</td></tr>
+        <tr><td>eq</td><td><code>:temporallyEquals</code></td>
+            <td>same start and end</td>
+            <td>Two simultaneous events</td></tr>
+    </table>
+
+    <h3>Key Rich Axioms</h3>
+    <div class="axiom-box">
+        <pre>
+# War must contain at least one Battle
+:War rdfs:subClassOf [
+    owl:onProperty :hasSubEvent ;
+    owl:someValuesFrom :Battle ] .
+
+# Marriage involves exactly 2 participants
+:Marriage rdfs:subClassOf [
+    owl:onProperty :hasParticipant ;
+    owl:cardinality "2"^^xsd:nonNegativeInteger ] .
+
+# Birth involves exactly 1 character
+:Birth rdfs:subClassOf [
+    owl:onProperty :hasVictim ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger ] .</pre>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 4 — SOCIAL / CHARACTERS           -->
+<!-- ══════════════════════════════════════════ -->
+<section id="social">
+    <div class="section-header">
+        <h2>4- Social Relations Module</h2>
+        <p>Character hierarchy, family relations, and social relations</p>
+    </div>
+
+    <h3>Character Hierarchy</h3>
+    <div class="tree">
+        <span class="root">:Character</span><br>
+        ├── <span class="branch">:MortalCharacter</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Human</span>
+        <span class="note"> Turin, Hurin, Morwen, Nienor</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Dwarf</span>
+        <span class="note"> Mim</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Dragon</span>
+        <span class="note"> Glaurung</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Orc</span><br>
+        └── <span class="branch">:ImmortalCharacter</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Elf</span>
+        <span class="note"> Thingol, Beleg, Finduilas</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Ainur</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Valar</span>
+        <span class="note"> Morgoth</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Maiar</span>
+        <span class="note"> Melian</span>
+    </div>
+
+    <h3>Family Relations</h3>
+    <table>
+        <tr><th>Property</th><th>Type</th><th>Example</th></tr>
+        <tr><td><code>:hasParent</code></td>
+            <td>Asymmetric, Irreflexive</td>
+            <td>Turin hasParent Hurin</td></tr>
+        <tr><td><code>:hasChild</code></td>
+            <td>Inverse of hasParent</td>
+            <td>Hurin hasChild Turin</td></tr>
+        <tr><td><code>:hasMother</code></td>
+            <td>Functional (at most 1)</td>
+            <td>Turin hasMother Morwen</td></tr>
+        <tr><td><code>:hasFather</code></td>
+            <td>Functional (at most 1)</td>
+            <td>Turin hasFather Hurin</td></tr>
+        <tr><td><code>:hasSibling</code></td>
+            <td>Symmetric, Irreflexive</td>
+            <td>Turin hasSibling Nienor</td></tr>
+        <tr><td><code>:hasSpouse</code></td>
+            <td>Symmetric, Irreflexive</td>
+            <td>Hurin hasSpouse Morwen</td></tr>
+        <tr><td><code>:hasAncestor</code></td>
+            <td>Transitive, Asymmetric</td>
+            <td>Turin hasAncestor Hurin's father</td></tr>
+    </table>
+
+    <h3>Social Relations</h3>
+    <table>
+        <tr><th>Property</th><th>Type</th><th>Example</th></tr>
+        <tr><td><code>:isLordOf</code></td>
+            <td>Asymmetric ↔ isVassalOf</td>
+            <td>Thingol isLordOf Turin</td></tr>
+        <tr><td><code>:isAllyOf</code></td>
+            <td>Symmetric, disjoint from isEnemyOf</td>
+            <td>Turin isAllyOf Beleg</td></tr>
+        <tr><td><code>:isEnemyOf</code></td>
+            <td>Symmetric, disjoint from isAllyOf</td>
+            <td>Turin isEnemyOf Morgoth</td></tr>
+        <tr><td><code>:isFriendOf</code></td>
+            <td>Symmetric</td>
+            <td>Turin isFriendOf Beleg</td></tr>
+        <tr><td><code>:isCaptorOf</code></td>
+            <td>Asymmetric ↔ isCaptiveOf</td>
+            <td>Morgoth isCaptorOf Hurin</td></tr>
+        <tr><td><code>:isBetrayerOf</code></td>
+            <td>Asymmetric ↔ isBetrayedBy</td>
+            <td>Mim isBetrayerOf Turin</td></tr>
+    </table>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 5 — PLOT                          -->
+<!-- ══════════════════════════════════════════ -->
+<section id="plot">
+    <div class="section-header">
+        <h2>5- Plot Structure Module</h2>
+        <p>Narrative structure from a literary point of view</p>
+    </div>
+
+    <h3>Story Structure</h3>
+    <div class="tree">
+        <span class="root">:Story</span>
+        <span class="note"> NarnStory</span><br>
+        ├── hasStoryPart 
+        <span class="branch">:StoryPart</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Prologue</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Chapter</span>
+        <span class="note"> hasChapterNumber</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Act</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Scene</span>
+        <span class="note"> must describe ≥1 event</span><br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Epilogue</span><br>
+        └── hasNarrativeElement 
+        <span class="branch">:NarrativeElement</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Exposition</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:RisingAction</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Climax</span>
+        <span class="note"> SlayingOfGlaurung</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:FallingAction</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Resolution</span>
+        <span class="note"> DeathOfTurin</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:PlotTwist</span>
+        <span class="note"> Nienor is Turin's sister!</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Foreshadowing</span>
+        <span class="note"> Morgoth's curse</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:Theme</span>
+        <span class="note"> fate vs free will</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="leaf">:Conflict</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="leaf">:InternalConflict</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="leaf">:ExternalConflict</span>
+    </div>
+
+    <h3>Key Axioms</h3>
+    <div class="axiom-box">
+        <pre>
+# Every Story must have a Climax
+:Story rdfs:subClassOf [
+    owl:onProperty :hasNarrativeElement ;
+    owl:someValuesFrom :Climax ] .
+
+# Every Story starts and ends with exactly one event
+:Story rdfs:subClassOf [
+    owl:onProperty :startsWith ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+# Protagonist and Antagonist are disjoint
+:hasProtagonist owl:propertyDisjointWith :hasAntagonist .</pre>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 6 — ACTIONS                       -->
+<!-- ══════════════════════════════════════════ -->
+<section id="actions">
+    <div class="section-header">
+        <h2>6- Actions Module</h2>
+        <p>Intentional actions with agents, patients, instruments and goals</p>
+    </div>
+
+    <h3>Action vs Event</h3>
+    <table>
+        <tr><th></th><th>Event</th><th>Action</th></tr>
+        <tr><td>Definition</td>
+            <td>Something that happens</td>
+            <td>Something intentionally done</td></tr>
+        <tr><td>Requires agent?</td>
+            <td>No</td><td>Yes — always</td></tr>
+        <tr><td>Has goal?</td>
+            <td>No</td><td>Yes</td></tr>
+        <tr><td>Has instrument?</td>
+            <td>No</td><td>Yes</td></tr>
+        <tr><td>Example</td>
+            <td>Death of Glaurung</td>
+            <td>Turin stabbing Glaurung</td></tr>
+    </table>
+
+    <h3>Action Hierarchy</h3>
+    <div class="tree">
+        <span class="root">:Action</span><br>
+        ├── <span class="branch">:PhysicalAction</span><br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:CombatAction</span>
+        → Killing, Attacking, Defending<br>
+        │&nbsp;&nbsp;&nbsp;├── <span class="leaf">:TravelAction</span>
+        → Fleeing, Following<br>
+        │&nbsp;&nbsp;&nbsp;└── <span class="leaf">:GivingAction</span><br>
+        ├── <span class="branch">:VerbalAction</span><br>
+        │&nbsp;&nbsp;&nbsp; Commanding, Cursing, Promising,
+        Deceiving, Warning<br>
+        ├── <span class="branch">:MentalAction</span><br>
+        │&nbsp;&nbsp;&nbsp; Deciding, Planning<br>
+        └── <span class="branch">:SocialAction</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; Betraying, Allying, Rescuing
+    </div>
+
+    <h3>Key Axioms</h3>
+    <div class="axiom-box">
+        <pre>
+# Every Action requires an agent
+:Action rdfs:subClassOf [
+    owl:onProperty :hasAgent ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+# Killing must use a Weapon
+:Killing rdfs:subClassOf [
+    owl:onProperty :hasInstrument ;
+    owl:someValuesFrom :Weapon ] .
+
+# Only Ainur can Curse
+:Cursing rdfs:subClassOf [
+    owl:onProperty :hasAgent ;
+    owl:someValuesFrom :Ainur ] .
+
+# Agent cannot be their own Patient
+:hasAgent owl:propertyDisjointWith :hasPatient .</pre>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 7 — INSTANCES                     -->
+<!-- ══════════════════════════════════════════ -->
+<section id="instances">
+    <div class="section-header">
+        <h2>7- Instances from the Narn</h2>
+        <p>Concrete individuals demonstrating all ontology classes and properties</p>
+    </div>
+
+    <h3>Timeline of Key Events</h3>
+    <div class="info-box">
+        <pre style="background:transparent; border:none; padding:0;">
+BirthOfTurin
+    → isBefore → BattleOfUnnumberedTears
+        → isBefore → CaptureOfHurin
+            → isDuring → CurseOfMorgoth
+                → isBefore → ExileOfTurin
+                    → isBefore → FallOfNargothrond
+                        → isBefore → SlayingOfGlaurung
+                            → isBefore → DeathOfNienor
+                                → isBefore → DeathOfTurin</pre>
+    </div>
+
+    <h3>Key Characters</h3>
+    <table>
+        <tr><th>Individual</th><th>Type</th><th>Key Relations</th></tr>
+        <tr><td><code>:Turin</code></td><td>Human</td>
+            <td>hasParent Hurin, hasSibling Nienor, isEnemyOf Morgoth</td></tr>
+        <tr><td><code>:Hurin</code></td><td>Human</td>
+            <td>hasSpouse Morwen, hasChild Turin, isCaptiveOf Morgoth</td></tr>
+        <tr><td><code>:Morgoth</code></td><td>Valar</td>
+            <td>isEnemyOf Turin, isCaptorOf Hurin, isLordOf Glaurung</td></tr>
+        <tr><td><code>:Glaurung</code></td><td>Dragon</td>
+            <td>isEnemyOf Turin, isVassalOf Morgoth</td></tr>
+        <tr><td><code>:Beleg</code></td><td>Elf</td>
+            <td>isFriendOf Turin, isVassalOf Thingol</td></tr>
+        <tr><td><code>:Melian</code></td><td>Maiar</td>
+            <td>hasSpouse Thingol, livesAt Doriath</td></tr>
+    </table>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 8 — COMPETENCY QUESTIONS          -->
+<!-- ══════════════════════════════════════════ -->
+<section id="competency">
+    <div class="section-header">
+        <h2>8- Competency Questions</h2>
+        <p>Questions the ontology can answer, with SPARQL queries</p>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q1: Who is the parent of Turin?</div>
+        <div class="cq-answer">
+            Answered via <code>:hasParent</code> property.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?parent WHERE {
+    :Turin :hasParent ?parent .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q2: Where did Turin go during the story?</div>
+        <div class="cq-answer">
+            Answered via <code>:involvesCharacter</code> and
+            <code>:occursAt</code> on events.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?place WHERE {
+    ?event :involvesCharacter :Turin ;
+           :occursAt ?place .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q3: Who was involved in the Fall of Nargothrond?</div>
+        <div class="cq-answer">
+            Answered via <code>:involvesCharacter</code>.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?character WHERE {
+    :FallOfNargothrond :involvesCharacter ?character .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q4: Did the Battle of Unnumbered Tears
+        happen before the Death of Turin?</div>
+        <div class="cq-answer">
+            Answered via <code>:isBefore</code> chain.
+        </div>
+        <div class="cq-sparql">
+<pre>ASK {
+    :BattleOfUnnumberedTears :isBefore+ :DeathOfTurin .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q5: Where did the Slaying of Glaurung occur?</div>
+        <div class="cq-answer">
+            Answered via <code>:occursAt</code>.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?place WHERE {
+    :SlayingOfGlaurung :occursAt ?place .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q6: What event ends the story of the Narn?</div>
+        <div class="cq-answer">
+            Answered via <code>:endsWith</code>.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?event WHERE {
+    :NarnStory :endsWith ?event .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q7: What weapon was used in the Slaying of Glaurung?</div>
+        <div class="cq-answer">
+            Answered via <code>:usesItem</code>.
+        </div>
+        <div class="cq-sparql">
+<pre>SELECT ?item WHERE {
+    :SlayingOfGlaurung :usesItem ?item .
+}</pre>
+        </div>
+    </div>
+
+    <div class="cq-item">
+        <div class="cq-question">Q8: Can a character be in two places at the same time?</div>
+        <div class="cq-answer">
+            Constrained by <code>:livesAt</code> being a
+            <code>FunctionalProperty</code> — a character can have
+            at most one home at a time. Events with
+            <code>:temporallyEquals</code> at different places
+            would indicate an inconsistency.
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 9 — AI TOOL USAGE                 -->
+<!-- ══════════════════════════════════════════ -->
+<section id="ai">
+    <div class="section-header">
+        <h2>9- AI Tool Usage</h2>
+        <p>How Claude (Anthropic) was used to design the ontology</p>
+    </div>
+
+    <p>
+        The AI assistant <strong>Claude (claude.ai)</strong> was used
+        throughout the ontology design process, particularly for the
+        Plot Structure and Actions modules. Below are excerpts from
+        key conversations.
+    </p>
+
+    <h3>Conversation 1 — Plot Structure Module Design</h3>
+
+    <div class="chat-bubble user">
+        <div class="chat-role">Student</div>
+        <div class="chat-text">
+            I need to model the narrative structure of a story from
+            a literary point of view. What classes and properties
+            should I include in an OWL ontology?
+        </div>
+    </div>
+    <div class="chat-bubble ai">
+        <div class="chat-role">GPT</div>
+        <div class="chat-text">
+            For narrative structure, you should model the classic
+            dramatic arc: Exposition, Rising Action, Climax, Falling
+            Action, and Resolution. You also need PlotTwist,
+            Foreshadowing, and Theme. For story structure, model
+            Story, Chapter, Act, and Scene. Key properties include
+            hasProtagonist, hasAntagonist, startsWith, endsWith,
+            and foreshadows...
+        </div>
+    </div>
+
+    <div class="chat-bubble user">
+        <div class="chat-role">Student</div>
+        <div class="chat-text">
+            Should the Climax be required for every Story?
+            How do I express this in OWL?
+        </div>
+    </div>
+    <div class="chat-bubble ai">
+        <div class="chat-role">GPT</div>
+        <div class="chat-text">
+            Yes, a story without a climax is technically not a complete
+            narrative. In OWL you express this as a subclass restriction:
+            <code>:Story rdfs:subClassOf [owl:onProperty :hasNarrativeElement;
+            owl:someValuesFrom :Climax]</code>.
+            This says every Story must have at least one narrative
+            element that is a Climax.
+        </div>
+    </div>
+
+    <h3>Conversation 2 — Actions Module Design</h3>
+
+    <div class="chat-bubble user">
+        <div class="chat-role">Student</div>
+        <div class="chat-text">
+            What is the difference between an Event and an Action
+            in ontology design? Should I have both in my story ontology?
+        </div>
+    </div>
+    <div class="chat-bubble ai">
+        <div class="chat-role">GPT</div>
+        <div class="chat-text">
+            The key distinction is intentionality. An Event is something
+            that happens — it may have causes but does not require an
+            intentional agent. An Action is deliberately performed by
+            an agent who has a goal. In your story, Turin's death is an
+            Event, but his choice to stab Glaurung is an Action. Having
+            both allows you to model motivation, instruments, and goals
+            separately from the bare facts of what happened.
+        </div>
+    </div>
+
+    <div class="chat-bubble user">
+        <div class="chat-role">Student</div>
+        <div class="chat-text">
+            What rich axioms should I add to the Actions module?
+        </div>
+    </div>
+    <div class="chat-bubble ai">
+        <div class="chat-role">GPT</div>
+        <div class="chat-text">
+            Key axioms: (1) Every Action requires at least one agent
+            — expressed as minCardinality 1 on hasAgent.
+            (2) A Killing must use a Weapon — someValuesFrom Weapon
+            on hasInstrument. (3) Only Ainur can perform Cursing —
+            someValuesFrom Ainur on hasAgent. (4) hasAgent and
+            hasPatient should be disjoint — an agent cannot be
+            their own patient.
+        </div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 10 — METRICS                      -->
+<!-- ══════════════════════════════════════════ -->
+<section id="metrics">
+    <div class="section-header">
+        <h2>10- Ontology Metrics</h2>
+        <p>Final statistics from Protégé</p>
+    </div>
+
+    <table>
+        <tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
+        <tr><td>Total Axioms</td>
+            <td><strong>1,103+</strong></td>
+            <td>All modules combined</td></tr>
+        <tr><td>Logical Axiom Count</td>
+            <td><strong>444+</strong></td>
+            <td>Rich axioms across all modules</td></tr>
+        <tr><td>Class Count</td>
+            <td><strong>99</strong></td>
+            <td>Places + Events + Characters + Plot + Actions</td></tr>
+        <tr><td>Object Property Count</td>
+            <td><strong>89</strong></td>
+            <td>Spatial + Temporal + Social + Plot + Action</td></tr>
+        <tr><td>Data Property Count</td>
+            <td><strong>20</strong></td>
+            <td>Names, dates, descriptions, booleans</td></tr>
+        <tr><td>Individual Count</td>
+            <td><strong>35+</strong></td>
+            <td>Characters, places, events, actions from Narn</td></tr>
+        <tr><td>SubClassOf Axioms</td>
+            <td><strong>124</strong></td>
+            <td>Full class hierarchy</td></tr>
+        <tr><td>DisjointClasses</td>
+            <td><strong>10</strong></td>
+            <td>e.g. MortalCharacter ≠ ImmortalCharacter</td></tr>
+    </table>
+
+    <div class="info-box" style="margin-top:20px;">
+        <p><strong>Reasoner:</strong> HermiT 1.4.3.456</p>
+        <p><strong>Result:</strong>No inconsistencies detected</p>
+        <p><strong>Tool:</strong> Protégé 5.x</p>
+        <p><strong>Format:</strong> Turtle (.ttl)</p>
+    </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- FOOTER                                     -->
+<!-- ══════════════════════════════════════════ -->
+<footer>
+    <p>
+        <strong>Narn i Chîn Húrin Story Plot Ontology</strong> —
+        KRR Course, EMSE M1 CPS² — 2026
+    </p>
+    <p style="margin-top:8px;">
+        Author: Kholoud &nbsp;|&nbsp;
+        Supervisor: Antoine Zimmermann &nbsp;|&nbsp;
+        IRI: http://emse.fr/narn/ontology
+    </p>
+</footer>
+
+</body>
+</html>

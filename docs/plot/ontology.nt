@@ -1,0 +1,438 @@
+<http://emse.fr/narn/plot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://emse.fr/narn/plot> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/events> .
+<http://emse.fr/narn/plot> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/social> .
+<http://emse.fr/narn/plot> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Defines the narrative and literary structure of a story.\r\n        Models stories, chapters, narrative elements such as\r\n        climax, resolution, plot twists, and foreshadowing.\r\n        Applied to the Narn i Chin Hurin.\r\n    "@en .
+<http://emse.fr/narn/plot> <http://www.w3.org/2000/01/rdf-schema#label> "Plot Structure Module"@en .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2002/07/owl#minCardinality
+<http://www.w3.org/2002/07/owl#minCardinality> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#gYear
+<http://www.w3.org/2001/XMLSchema#gYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#conflictInvolves
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Conflict> .
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/2000/01/rdf-schema#comment> "A conflict involves one or more characters."@en .
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/2000/01/rdf-schema#label> "conflict involves"@en .
+# 
+# http://emse.fr/narn/ontology#describesEvent
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A story part or narrative element describes\r\n        a specific event in the story world.\r\n        Example: theClimaxScene describesEvent\r\n        slayingOfGlaurung.\r\n    "@en .
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/2000/01/rdf-schema#label> "describes event"@en .
+# 
+# http://emse.fr/narn/ontology#endsWith
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The event that ends the story.\r\n        Example: Narn endsWith DeathOfTurin.\r\n    "@en .
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/2000/01/rdf-schema#label> "ends with"@en .
+# 
+# http://emse.fr/narn/ontology#featuresCharacter
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A story part or scene features a specific character.\r\n        Example: Chapter3 featuresCharacter Turin.\r\n    "@en .
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/2000/01/rdf-schema#label> "features character"@en .
+# 
+# http://emse.fr/narn/ontology#foreshadows
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Foreshadowing> .
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A narrative element hints at a future event.\r\n        Example: MorgothsCurse foreshadows\r\n        DeathOfTurin.\r\n    "@en .
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/2000/01/rdf-schema#label> "foreshadows"@en .
+# 
+# http://emse.fr/narn/ontology#hasAntagonist
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The main opposing character of the story.\r\n        Example: Narn hasAntagonist Morgoth.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/2000/01/rdf-schema#label> "has antagonist"@en .
+# 
+# http://emse.fr/narn/ontology#hasNarrativeElement
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A story or story part contains a narrative element.\r\n        Example: Narn hasNarrativeElement theClimax.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/2000/01/rdf-schema#label> "has narrative element"@en .
+# 
+# http://emse.fr/narn/ontology#hasNarrator
+<http://emse.fr/narn/ontology#hasNarrator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasNarrator> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasNarrator> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasNarrator> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The voice that tells the story.\r\n        Can be a character or an external narrator.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasNarrator> <http://www.w3.org/2000/01/rdf-schema#label> "has narrator"@en .
+# 
+# http://emse.fr/narn/ontology#hasNextPart
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Ordering relation between story parts.\r\n        Example: Chapter1 hasNextPart Chapter2.\r\n        Asymmetric: if A hasNextPart B then B\r\n        cannot hasNextPart A.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasNextPart> <http://www.w3.org/2000/01/rdf-schema#label> "has next part"@en .
+# 
+# http://emse.fr/narn/ontology#hasPreviousPart
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#hasNextPart> .
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse of hasNextPart."@en .
+<http://emse.fr/narn/ontology#hasPreviousPart> <http://www.w3.org/2000/01/rdf-schema#label> "has previous part"@en .
+# 
+# http://emse.fr/narn/ontology#hasStoryPart
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A story is divided into parts (chapters, acts...).\r\n        Example: Narn hasStoryPart Chapter1.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/2000/01/rdf-schema#label> "has story part"@en .
+# 
+# http://emse.fr/narn/ontology#hasprotagonist
+<http://emse.fr/narn/ontology#hasprotagonist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasprotagonist> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasprotagonist> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasprotagonist> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The main character of the story.\r\n        Example: Narn hasProtagonist Turin.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasprotagonist> <http://www.w3.org/2000/01/rdf-schema#label> "has protagonist"@en .
+# 
+# http://emse.fr/narn/ontology#isDescribedIn
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#describesEvent> .
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/2000/01/rdf-schema#comment> "An event is described in a story part."@en .
+<http://emse.fr/narn/ontology#isDescribedIn> <http://www.w3.org/2000/01/rdf-schema#label> "is described in"@en .
+# 
+# http://emse.fr/narn/ontology#isNarrativeElementOf
+<http://emse.fr/narn/ontology#isNarrativeElementOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isNarrativeElementOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#hasNarrativeElement> .
+<http://emse.fr/narn/ontology#isNarrativeElementOf> <http://www.w3.org/2000/01/rdf-schema#comment> "A narrative element belongs to a story."@en .
+<http://emse.fr/narn/ontology#isNarrativeElementOf> <http://www.w3.org/2000/01/rdf-schema#label> "is narrative element of"@en .
+# 
+# http://emse.fr/narn/ontology#isPartOfStory
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#hasStoryPart> .
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/2000/01/rdf-schema#comment> "A story part belongs to a story."@en .
+<http://emse.fr/narn/ontology#isPartOfStory> <http://www.w3.org/2000/01/rdf-schema#label> "is part of story"@en .
+# 
+# http://emse.fr/narn/ontology#reveals
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#PlotTwist> .
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A plot twist reveals a previously unknown fact.\r\n        Example: theTwist reveals\r\n        NienorIsTurinsSister.\r\n    "@en .
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/2000/01/rdf-schema#label> "reveals"@en .
+# 
+# http://emse.fr/narn/ontology#startsWith
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The event that starts the story.\r\n        Example: Narn startsWith CaptureOfHurin.\r\n    "@en .
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/2000/01/rdf-schema#label> "starts with"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#hasChapterNumber
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Chapter> .
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/2000/01/rdf-schema#comment> "The sequential number of a chapter."@en .
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/2000/01/rdf-schema#label> "has chapter number"@en .
+# 
+# http://emse.fr/narn/ontology#hasThemeDescription
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Theme> .
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "A textual description of a story theme."@en .
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/2000/01/rdf-schema#label> "has theme description"@en .
+# 
+# http://emse.fr/narn/ontology#hasTitle
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/2000/01/rdf-schema#comment> "The title of the story or story part."@en .
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/2000/01/rdf-schema#label> "has title"@en .
+# 
+# http://emse.fr/narn/ontology#isFiction
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Whether the story is fictional or\r\n        based on real events.\r\n    "@en .
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/2000/01/rdf-schema#label> "is fiction"@en .
+# 
+# http://emse.fr/narn/ontology#publicationYear
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#gYear> .
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/2000/01/rdf-schema#comment> "The year the story was published."@en .
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/2000/01/rdf-schema#label> "publication year"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#Act
+<http://emse.fr/narn/ontology#Act> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Act> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#Act> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A major narrative division, typically used\r\n        in dramatic works. Stories often have 3 or 5 acts.\r\n        Act 1 = Setup, Act 2 = Confrontation,\r\n        Act 3 = Resolution.\r\n    "@en .
+<http://emse.fr/narn/ontology#Act> <http://www.w3.org/2000/01/rdf-schema#label> "Act"@en .
+# 
+# http://emse.fr/narn/ontology#Chapter
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid1 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasChapterNumber> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A major named division of a story.\r\n        A Story is divided into Chapters.\r\n        Example: 'Of Turin Turambar' is a chapter.\r\n    "@en .
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/2000/01/rdf-schema#comment> "Every chapter has exactly one chapter number."@en .
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/2000/01/rdf-schema#label> "Chapter"@en .
+# 
+# http://emse.fr/narn/ontology#Character
+# 
+# http://emse.fr/narn/ontology#Climax
+<http://emse.fr/narn/ontology#Climax> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Climax> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Climax> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The most intense and decisive moment of the story.\r\n        The turning point after which the resolution begins.\r\n        In the Narn: Turin's slaying of Glaurung the dragon.\r\n    "@en .
+<http://emse.fr/narn/ontology#Climax> <http://www.w3.org/2000/01/rdf-schema#label> "Climax"@en .
+# 
+# http://emse.fr/narn/ontology#Conflict
+<http://emse.fr/narn/ontology#Conflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Conflict> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Conflict> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A struggle between opposing forces in the story.\r\n        Can be internal (character vs self) or\r\n        external (character vs character/world).\r\n    "@en .
+<http://emse.fr/narn/ontology#Conflict> <http://www.w3.org/2000/01/rdf-schema#label> "Conflict"@en .
+# 
+# http://emse.fr/narn/ontology#Epilogue
+<http://emse.fr/narn/ontology#Epilogue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Epilogue> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#Epilogue> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The concluding section of a story after\r\n        the main narrative ends.\r\n    "@en .
+<http://emse.fr/narn/ontology#Epilogue> <http://www.w3.org/2000/01/rdf-schema#label> "Epilogue"@en .
+# 
+# http://emse.fr/narn/ontology#Event
+# 
+# http://emse.fr/narn/ontology#Exposition
+<http://emse.fr/narn/ontology#Exposition> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Exposition> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Exposition> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The part of the story that introduces the setting,\r\n        characters, and background information.\r\n        In the Narn: introduction of Hurin's family and\r\n        the world of Beleriand.\r\n    "@en .
+<http://emse.fr/narn/ontology#Exposition> <http://www.w3.org/2000/01/rdf-schema#label> "Exposition"@en .
+# 
+# http://emse.fr/narn/ontology#ExternalConflict
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Conflict> .
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/2002/07/owl#disjointWith> <http://emse.fr/narn/ontology#InternalConflict> .
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A conflict between a character and\r\n        an outside force (another character, society, nature).\r\n        In the Narn: Turin vs Morgoth's curse.\r\n    "@en .
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/2000/01/rdf-schema#label> "External Conflict"@en .
+# 
+# http://emse.fr/narn/ontology#FallingAction
+<http://emse.fr/narn/ontology#FallingAction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#FallingAction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#FallingAction> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Events following the climax that lead\r\n        toward the resolution.\r\n        In the Narn: the death of Nienor after\r\n        Glaurung's spell is broken.\r\n    "@en .
+<http://emse.fr/narn/ontology#FallingAction> <http://www.w3.org/2000/01/rdf-schema#label> "Falling Action"@en .
+# 
+# http://emse.fr/narn/ontology#Flashback
+<http://emse.fr/narn/ontology#Flashback> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Flashback> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Flashback> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A narrative technique where the story\r\n        returns to earlier events.\r\n    "@en .
+<http://emse.fr/narn/ontology#Flashback> <http://www.w3.org/2000/01/rdf-schema#label> "Flashback"@en .
+# 
+# http://emse.fr/narn/ontology#Foreshadowing
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid2 .
+_:genid2 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid2 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#foreshadows> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A narrative device that hints at future events.\r\n        In the Narn: Morgoth's curse foreshadows\r\n        all the tragedies of Turin's life.\r\n    "@en .
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Every foreshadowing element must point\r\n        to at least one future event.\r\n    "@en .
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/2000/01/rdf-schema#label> "Foreshadowing"@en .
+# 
+# http://emse.fr/narn/ontology#InternalConflict
+<http://emse.fr/narn/ontology#InternalConflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#InternalConflict> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Conflict> .
+<http://emse.fr/narn/ontology#InternalConflict> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A conflict within a character's own mind.\r\n        In the Narn: Turin's pride and refusal\r\n        to accept help or guidance.\r\n    "@en .
+<http://emse.fr/narn/ontology#InternalConflict> <http://www.w3.org/2000/01/rdf-schema#label> "Internal Conflict"@en .
+# 
+# http://emse.fr/narn/ontology#NarrativeElement
+<http://emse.fr/narn/ontology#NarrativeElement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#NarrativeElement> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A literary or structural element of a story\r\n        from the narrator's point of view.\r\n        Examples: climax, resolution, foreshadowing.\r\n    "@en .
+<http://emse.fr/narn/ontology#NarrativeElement> <http://www.w3.org/2000/01/rdf-schema#label> "Narrative Element"@en .
+# 
+# http://emse.fr/narn/ontology#PlotTwist
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid3 .
+_:genid3 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid3 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#reveals> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A sudden unexpected development that\r\n        changes the direction of the story.\r\n        In the Narn: the revelation that Nienor\r\n        is Turin's sister.\r\n    "@en .
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/2000/01/rdf-schema#comment> "Every plot twist must reveal at least one event."@en .
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/2000/01/rdf-schema#label> "Plot Twist"@en .
+# 
+# http://emse.fr/narn/ontology#Prologue
+<http://emse.fr/narn/ontology#Prologue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Prologue> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#Prologue> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The introductory section of a story that\r\n        sets the context before the main narrative begins.\r\n    "@en .
+<http://emse.fr/narn/ontology#Prologue> <http://www.w3.org/2000/01/rdf-schema#label> "Prologue"@en .
+# 
+# http://emse.fr/narn/ontology#Resolution
+<http://emse.fr/narn/ontology#Resolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Resolution> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Resolution> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The final outcome of the story where\r\n        conflicts are resolved.\r\n        In the Narn: Turin's suicide with his\r\n        cursed sword Gurthang.\r\n    "@en .
+<http://emse.fr/narn/ontology#Resolution> <http://www.w3.org/2000/01/rdf-schema#label> "Resolution"@en .
+# 
+# http://emse.fr/narn/ontology#RisingAction
+<http://emse.fr/narn/ontology#RisingAction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#RisingAction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#RisingAction> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A series of events that build tension and\r\n        lead toward the climax of the story.\r\n        In the Narn: Turin's various exiles and adventures\r\n        building toward the fall of Nargothrond.\r\n    "@en .
+<http://emse.fr/narn/ontology#RisingAction> <http://www.w3.org/2000/01/rdf-schema#label> "Rising Action"@en .
+# 
+# http://emse.fr/narn/ontology#Scene
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#StoryPart> .
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid4 .
+_:genid4 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid4 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#describesEvent> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A short narrative unit within a chapter or act,\r\n        set at a specific time and place.\r\n        A Scene describes one or more events.\r\n    "@en .
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/2000/01/rdf-schema#comment> "Every scene must describe at least one event."@en .
+<http://emse.fr/narn/ontology#Scene> <http://www.w3.org/2000/01/rdf-schema#label> "Scene"@en .
+# 
+# http://emse.fr/narn/ontology#Story
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://org.semanticweb.owlapi/error#Error1> .
+<http://org.semanticweb.owlapi/error#Error1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid5 .
+_:genid5 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://emse.fr/narn/ontology#Climax> .
+_:genid5 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasNarrativeElement> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid6 .
+_:genid6 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://emse.fr/narn/ontology#Resolution> .
+_:genid6 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasNarrativeElement> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid7 .
+_:genid7 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid7 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#endsWith> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid8 .
+_:genid8 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid8 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#startsWith> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid9 .
+_:genid9 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid9 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasTitle> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A complete narrative work with a beginning, middle and end.\r\n        Contains narrative elements, characters, and events.\r\n        Example: The Narn i Chin Hurin is a Story.\r\n    "@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Every story has exactly one starting event\r\n        and exactly one ending event.\r\n    "@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "Every story must have a resolution."@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "Every story must have at least one climax."@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "Every story must have at least one protagonist."@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#comment> "Every story must have at least one title."@en .
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/2000/01/rdf-schema#label> "Story"@en .
+# 
+# http://emse.fr/narn/ontology#StoryPart
+<http://emse.fr/narn/ontology#StoryPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#StoryPart> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A division or segment of a story.\r\n        All structural parts (chapters, acts, scenes)\r\n        are subclasses of StoryPart.\r\n    "@en .
+<http://emse.fr/narn/ontology#StoryPart> <http://www.w3.org/2000/01/rdf-schema#label> "Story Part"@en .
+# 
+# http://emse.fr/narn/ontology#Theme
+<http://emse.fr/narn/ontology#Theme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Theme> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NarrativeElement> .
+<http://emse.fr/narn/ontology#Theme> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A central idea or message of the story.\r\n        In the Narn: fate vs free will, pride,\r\n        the consequences of a curse.\r\n    "@en .
+<http://emse.fr/narn/ontology#Theme> <http://www.w3.org/2000/01/rdf-schema#label> "Theme"@en .
+# 
+# http://org.semanticweb.owlapi/error#Error1
+# 
+_:genid10 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+# 
+# 
+# #################################################################
+# #
+# #    General axioms
+# #
+# #################################################################
+# 
+# 
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid11 <http://www.w3.org/2002/07/owl#members> _:genid16 .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid15 .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid14 .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Scene> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Prologue> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Epilogue> .
+_:genid14 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Chapter> .
+_:genid15 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Act> .
+_:genid16 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid17 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid17 <http://www.w3.org/2002/07/owl#members> _:genid22 .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid21 .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid20 .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid19 .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid18 .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#RisingAction> .
+_:genid18 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Resolution> .
+_:genid19 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#FallingAction> .
+_:genid20 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Exposition> .
+_:genid21 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Climax> .
+_:genid22 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

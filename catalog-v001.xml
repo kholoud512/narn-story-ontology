@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri
+        name="http://emse.fr/narn/places"
+        uri="places.ttl"/>
+    <uri
+        name="http://emse.fr/narn/events"
+        uri="events.ttl"/>
+    <uri
+        name="http://emse.fr/narn/social"
+        uri="social.ttl"/>
+    <uri
+        name="http://emse.fr/narn/plot"
+        uri="plot.ttl"/>
+    <uri
+        name="http://emse.fr/narn/actions"
+        uri="actions.ttl"/>
+
+    <uri name="http://emse.fr/narn/instances"
+         uri="instances.ttl"/>
+</catalog>

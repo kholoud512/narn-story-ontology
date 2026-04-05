@@ -1,0 +1,661 @@
+@prefix : <http://emse.fr/narn/places#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://emse.fr/narn/places#> .
+
+<http://emse.fr/narn/places> rdf:type owl:Ontology ;
+                              <http://purl.org/dc/elements/1.1/contributor> "Antoine Zimmermann (KRR Course, EMSE)" ;
+                              <http://purl.org/dc/elements/1.1/creator> "Kholoud" ;
+                              <http://purl.org/dc/elements/1.1/date> "2026"^^xsd:gYear ;
+                              <http://purl.org/dc/elements/1.1/description> """
+        This module defines spatial classes and relations
+        for modelling places in story plots.
+        Applied to the Narn i Chin Hurin (Tale of the Children
+        of Hurin) by J.R.R. Tolkien (published 2007).
+    """@en ;
+                              <http://purl.org/dc/elements/1.1/rights> "CC BY 4.0 — Free to use with attribution" ;
+                              <http://purl.org/dc/elements/1.1/title> "Places Module for Story Plot Ontology"@en ;
+                              <http://purl.org/dc/terms/created> "2026-01-01"^^xsd:date ;
+                              <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
+                              <http://purl.org/dc/terms/modified> "2026-04-05"^^xsd:date ;
+                              <http://purl.org/vocab/vann/preferredNamespacePrefix> "narn" ;
+                              <http://purl.org/vocab/vann/preferredNamespaceUri> "http://emse.fr/narn/ontology#" ;
+                              rdfs:comment """
+        Spatial relations are based on the Region Connection
+        Calculus (RCC8) from KRR Session 4.
+        Place hierarchy inspired by OpenStreetMap and
+        GeoNames ontologies.
+    """@en ;
+                              rdfs:label "Narn Places Module"@en ;
+                              rdfs:seeAlso <http://www.emse.fr/~zimmermann/Teaching/KRR/rcc.ttl> ,
+                                           <http://www.geonames.org/ontology> ;
+                              owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/contributor
+<http://purl.org/dc/elements/1.1/contributor> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/creator
+<http://purl.org/dc/elements/1.1/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/date
+<http://purl.org/dc/elements/1.1/date> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/description
+<http://purl.org/dc/elements/1.1/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/rights
+<http://purl.org/dc/elements/1.1/rights> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/title
+<http://purl.org/dc/elements/1.1/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#DC
+<http://emse.fr/narn/ontology#DC> rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                  rdf:type owl:SymmetricProperty ,
+                                           owl:IrreflexiveProperty ;
+                                  owl:propertyDisjointWith <http://emse.fr/narn/ontology#EC> ,
+                                                           <http://emse.fr/narn/ontology#EQ> ,
+                                                           <http://emse.fr/narn/ontology#NTPP> ,
+                                                           <http://emse.fr/narn/ontology#PO> ,
+                                                           <http://emse.fr/narn/ontology#TPP> ;
+                                  rdfs:comment """
+        RCC8 relation DC (Disconnected):
+        Two regions share no point at all — they are
+        completely separate with no connection.
+
+        Formal condition: int(x) ∩ int(y) = ∅ AND bd(x) ∩ bd(y) = ∅
+
+        Properties: Symmetric, Irreflexive.
+        Disjoint with: EC, PO, TPP, NTPPi, TPPi, NTPP, EQ.
+
+        Usage example:
+            :Angband :DC :Doriath .
+            — Angband and Doriath share no territory.
+
+        Reference: RCC ontology, KRR Session 4,
+        http://www.emse.fr/~zimmermann/Teaching/KRR/rcc.ttl
+    """@en ;
+                                  rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                  rdfs:label "disconnected from"@en .
+
+
+###  http://emse.fr/narn/ontology#EC
+<http://emse.fr/narn/ontology#EC> rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                  rdf:type owl:SymmetricProperty ,
+                                           owl:IrreflexiveProperty ;
+                                  rdfs:comment """
+        RCC8 relation EC (Externally Connected):
+        Two regions share only a boundary point —
+        their interiors do not overlap.
+
+        Formal condition: int(x) ∩ int(y) = ∅ AND bd(x) ∩ bd(y) ≠ ∅
+
+        Properties: Symmetric, Irreflexive.
+
+        Usage example:
+            :Anfauglith :EC :Angband .
+            — They share a border but no interior territory.
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                  rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                  rdfs:label "externally connected to"@en .
+
+
+###  http://emse.fr/narn/ontology#EQ
+<http://emse.fr/narn/ontology#EQ> rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                  rdf:type owl:SymmetricProperty ,
+                                           owl:TransitiveProperty ,
+                                           owl:ReflexiveProperty ;
+                                  rdfs:comment """
+        RCC8 relation EQ (Equal):
+        Two regions occupy exactly the same spatial extent.
+
+        Properties: Symmetric, Reflexive, Transitive.
+
+        Usage example:
+            :Hexagone :EQ :MetropolitanFrance .
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                  rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                  rdfs:label "spatially equal to"@en .
+
+
+###  http://emse.fr/narn/ontology#NTPP
+<http://emse.fr/narn/ontology#NTPP> rdf:type owl:ObjectProperty ;
+                                    rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                    rdf:type owl:IrreflexiveProperty ;
+                                    rdfs:comment """
+        RCC8 relation NTPP (Non-Tangential Proper Part):
+        Region X is strictly inside Y and their
+        boundaries do NOT touch.
+
+        Formal condition: x ⊊ y AND bd(x) ∩ bd(y) = ∅
+
+        Properties: Irreflexive.
+        Inverse: NTPPi.
+
+        Usage example:
+            :Nargothrond :NTPP :Beleriand .
+            :CabedEnAras :NTPP :Brethil .
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                    rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                    rdfs:label "non-tangential proper part of"@en .
+
+
+###  http://emse.fr/narn/ontology#NTPPi
+<http://emse.fr/narn/ontology#NTPPi> rdf:type owl:ObjectProperty ;
+                                     rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                     owl:inverseOf <http://emse.fr/narn/ontology#NTPP> ;
+                                     rdf:type owl:IrreflexiveProperty ;
+                                     rdfs:comment """
+        RCC8 relation NTPPi (Non-Tangential Proper Part Inverse):
+        Inverse of NTPP. Y non-tangentially contains X.
+
+        Usage example:
+            :Beleriand :NTPPi :Nargothrond .
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                     rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                     rdfs:label "non-tangentially contains"@en .
+
+
+###  http://emse.fr/narn/ontology#PO
+<http://emse.fr/narn/ontology#PO> rdf:type owl:ObjectProperty ;
+                                  rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                  rdf:type owl:SymmetricProperty ,
+                                           owl:IrreflexiveProperty ;
+                                  rdfs:comment """
+        RCC8 relation PO (Partially Overlapping):
+        Two regions have overlapping interiors but
+        neither contains the other.
+
+        Properties: Symmetric, Irreflexive.
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                  rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                  rdfs:label "partially overlaps"@en .
+
+
+###  http://emse.fr/narn/ontology#TPP
+<http://emse.fr/narn/ontology#TPP> rdf:type owl:ObjectProperty ;
+                                   rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                   rdf:type owl:IrreflexiveProperty ;
+                                   rdfs:comment """
+        RCC8 relation TPP (Tangential Proper Part):
+        Region X is strictly inside Y and their
+        boundaries touch at least at one point.
+
+        Formal condition: x ⊊ y AND bd(x) ∩ bd(y) ≠ ∅
+
+        Properties: Irreflexive.
+        Inverse: TPPi.
+
+        Usage example:
+            :Brethil :TPP :Beleriand .
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                   rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                   rdfs:label "tangential proper part of"@en .
+
+
+###  http://emse.fr/narn/ontology#TPPi
+<http://emse.fr/narn/ontology#TPPi> rdf:type owl:ObjectProperty ;
+                                    rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                    owl:inverseOf <http://emse.fr/narn/ontology#TPP> ;
+                                    rdf:type owl:IrreflexiveProperty ;
+                                    rdfs:comment """
+        RCC8 relation TPPi (Tangential Proper Part Inverse):
+        Inverse of TPP. Y tangentially contains X.
+
+        Usage example:
+            :Beleriand :TPPi :Brethil .
+
+        Reference: RCC ontology, KRR Session 4.
+    """@en ;
+                                    rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                    rdfs:label "tangentially contains"@en .
+
+
+###  http://emse.fr/narn/ontology#hasPart
+<http://emse.fr/narn/ontology#hasPart> rdf:type owl:ObjectProperty ;
+                                       owl:inverseOf <http://emse.fr/narn/ontology#isPartOf> ;
+                                       rdf:type owl:TransitiveProperty ;
+                                       rdfs:comment """
+        Inverse of isPartOf.
+        If A isPartOf B, then B hasPart A.
+        Transitive (inherited from isPartOf inverse).
+
+        Usage example:
+            :Beleriand :hasPart :Brethil .
+    """@en ;
+                                       rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                       rdfs:label "has part"@en .
+
+
+###  http://emse.fr/narn/ontology#isAdjacentTo
+<http://emse.fr/narn/ontology#isAdjacentTo> rdf:type owl:ObjectProperty ;
+                                            rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                            rdf:type owl:SymmetricProperty ,
+                                                     owl:IrreflexiveProperty ;
+                                            rdfs:comment """
+        Two places share a border but neither contains the other.
+        Symmetric: if A isAdjacentTo B then B isAdjacentTo A.
+        Irreflexive: no place is adjacent to itself.
+
+        Usage example:
+            :Anfauglith :isAdjacentTo :Angband .
+            :Doriath :isAdjacentTo :Brethil .
+    """@en ;
+                                            rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                            rdfs:label "is adjacent to"@en .
+
+
+###  http://emse.fr/narn/ontology#isLocatedIn
+<http://emse.fr/narn/ontology#isLocatedIn> rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf <http://emse.fr/narn/ontology#isPartOf> ;
+                                           rdf:type owl:TransitiveProperty ;
+                                           rdfs:comment """
+        A place is physically contained within another place.
+        More specific than isPartOf — implies physical location.
+        Transitive subproperty of isPartOf.
+
+        Usage example:
+            :Nargothrond :isLocatedIn :Beleriand .
+            :CabedEnAras :isLocatedIn :Brethil .
+    """@en ;
+                                           rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                           rdfs:label "is located in"@en .
+
+
+###  http://emse.fr/narn/ontology#isPartOf
+<http://emse.fr/narn/ontology#isPartOf> rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf <http://emse.fr/narn/ontology#spatiallyRelatedTo> ;
+                                        rdf:type owl:TransitiveProperty ,
+                                                 owl:IrreflexiveProperty ;
+                                        rdfs:comment """
+        Region X is a spatial part of region Y.
+        Transitive: if A isPartOf B and B isPartOf C,
+        then A isPartOf C.
+        Irreflexive: no place is part of itself.
+
+        Usage example:
+            :Brethil :isPartOf :Beleriand .
+            :Nargothrond :isPartOf :Beleriand .
+
+        SPARQL query — find everything in Beleriand:
+            SELECT ?place WHERE {
+                ?place :isPartOf :Beleriand .
+            }
+    """@en ;
+                                        rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                        rdfs:label "is part of"@en .
+
+
+###  http://emse.fr/narn/ontology#spatiallyRelatedTo
+<http://emse.fr/narn/ontology#spatiallyRelatedTo> rdf:type owl:ObjectProperty ,
+                                                           owl:SymmetricProperty ;
+                                                  rdfs:domain <http://emse.fr/narn/ontology#Place> ;
+                                                  rdfs:range <http://emse.fr/narn/ontology#Place> ;
+                                                  rdfs:comment """
+        The most general spatial relation between two places.
+        All specific spatial relations (isPartOf, isAdjacentTo,
+        RCC8 relations) are subproperties of this.
+        Symmetric: if A spatiallyRelatedTo B then B spatiallyRelatedTo A.
+
+        Design choice: this top-level property allows querying
+        all spatial relations at once using SPARQL property paths.
+    """@en ;
+                                                  rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                                  rdfs:label "spatially related to"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#hasDescription
+<http://emse.fr/narn/ontology#hasDescription> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <http://emse.fr/narn/ontology#Place> ;
+                                              rdfs:range xsd:string ;
+                                              rdfs:comment """
+        A textual description of the place,
+        providing background information for human readers.
+
+        Usage example:
+            :Nargothrond :hasDescription
+                'Underground fortress of the Elves,
+                 built by Finrod Felagund.'^^xsd:string .
+    """@en ;
+                                              rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                              rdfs:label "has description"@en .
+
+
+###  http://emse.fr/narn/ontology#hasPlaceName
+<http://emse.fr/narn/ontology#hasPlaceName> rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain <http://emse.fr/narn/ontology#Place> ;
+                                            rdfs:range xsd:string ;
+                                            rdfs:comment """
+        The name or label of a place.
+        A Settlement must have at least one name
+        (minCardinality 1 axiom).
+
+        Usage example:
+            :Doriath :hasPlaceName \"Doriath\"^^xsd:string .
+            :Doriath :hasPlaceName \"Eglador\"^^xsd:string .
+    """@en ;
+                                            rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                            rdfs:label "has place name"@en .
+
+
+###  http://emse.fr/narn/ontology#isRuined
+<http://emse.fr/narn/ontology#isRuined> rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain <http://emse.fr/narn/ontology#Place> ;
+                                        rdfs:range xsd:boolean ;
+                                        rdfs:comment """
+        Boolean indicating whether the place
+        has been destroyed during the story.
+
+        Usage example:
+            :Nargothrond :isRuined \"true\"^^xsd:boolean .
+            :Doriath :isRuined \"false\"^^xsd:boolean .
+    """@en ;
+                                        rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                        rdfs:label "is ruined"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://emse.fr/narn/ontology#City
+<http://emse.fr/narn/ontology#City> rdf:type owl:Class ;
+                                    rdfs:subClassOf <http://emse.fr/narn/ontology#Settlement> ;
+                                    rdfs:comment """
+        A large permanent settlement with significant population.
+        Subclass of Settlement.
+
+        Usage example:
+            :Menegroth rdf:type :City .
+    """@en ;
+                                    rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                    rdfs:label "City"@en .
+
+
+###  http://emse.fr/narn/ontology#Forest
+<http://emse.fr/narn/ontology#Forest> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://emse.fr/narn/ontology#WildArea> ;
+                                      rdfs:comment """
+        A large area covered primarily with trees.
+        Subclass of WildArea.
+
+        In the Narn:
+        - Forest of Brethil: where Turin lived at the end
+        - Forest of Doriath: surrounding the hidden kingdom
+
+        Usage example:
+            :Brethil rdf:type :Forest ;
+                     :NTPP :Beleriand .
+    """@en ;
+                                      rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                      rdfs:label "Forest"@en .
+
+
+###  http://emse.fr/narn/ontology#Fortress
+<http://emse.fr/narn/ontology#Fortress> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#Settlement> ;
+                                        rdfs:comment """
+        A fortified settlement built primarily for defence.
+        Subclass of Settlement.
+
+        In the Narn:
+        - Nargothrond: underground fortress of the Elves
+        - Angband: underground fortress of Morgoth
+
+        Usage example:
+            :Nargothrond rdf:type :Fortress, :Underground .
+    """@en ;
+                                        rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                        rdfs:label "Fortress"@en .
+
+
+###  http://emse.fr/narn/ontology#HiddenRealm
+<http://emse.fr/narn/ontology#HiddenRealm> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://emse.fr/narn/ontology#Settlement> ,
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty <http://emse.fr/narn/ontology#NTPP> ;
+                                                             owl:someValuesFrom <http://emse.fr/narn/ontology#Place>
+                                                           ] ;
+                                           rdfs:comment """
+        A settlement that is actively concealed from enemies
+        through magic or geography. Subclass of Settlement.
+
+        Axiom: Every HiddenRealm must be NTPP (fully inside,
+        no shared boundary) some other containing Place.
+        This models the geographical concealment.
+
+        In the Narn:
+        - Doriath: hidden by the Girdle of Melian
+        - Gondolin: hidden in a mountain basin
+
+        Usage example:
+            :Doriath rdf:type :HiddenRealm ;
+                     :NTPP :Beleriand .
+    """@en ;
+                                           rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                           rdfs:label "Hidden Realm"@en .
+
+
+###  http://emse.fr/narn/ontology#Mountain
+<http://emse.fr/narn/ontology#Mountain> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#WildArea> ;
+                                        rdfs:comment """
+        A high elevated landmass.
+        Subclass of WildArea.
+
+        In the Narn:
+        - Ered Wethrin: mountains bordering Hithlum
+    """@en ;
+                                        rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                        rdfs:label "Mountain"@en .
+
+
+###  http://emse.fr/narn/ontology#Place
+<http://emse.fr/narn/ontology#Place> rdf:type owl:Class ;
+                                     rdfs:comment """
+        The most general class for any location that can
+        be referenced in a story. All specific place types
+        are subclasses of Place.
+
+        Usage example:
+            :Beleriand rdf:type :Place .
+            :Doriath rdf:type :HiddenRealm .
+
+        Design choice: Place is kept abstract and general
+        so it can apply to any story, not just the Narn.
+    """@en ;
+                                     rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                     rdfs:label "Place"@en .
+
+
+###  http://emse.fr/narn/ontology#Plain
+<http://emse.fr/narn/ontology#Plain> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#WildArea> ;
+                                     rdfs:comment """
+        A large flat open area of land.
+        Subclass of WildArea.
+
+        In the Narn:
+        - Anfauglith: the plain of ash, burned by Morgoth,
+          site of the Battle of Unnumbered Tears.
+
+        Usage example:
+            :Anfauglith rdf:type :Plain ;
+                        :EC :Angband .
+    """@en ;
+                                     rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                     rdfs:label "Plain"@en .
+
+
+###  http://emse.fr/narn/ontology#River
+<http://emse.fr/narn/ontology#River> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#WildArea> ;
+                                     rdfs:comment """
+        A flowing body of water.
+        Subclass of WildArea.
+
+        In the Narn:
+        - River Teiglin: where Turin slew Glaurung
+        - River Sirion: major river of Beleriand
+
+        Usage example:
+            :Teiglin rdf:type :River ;
+                     :EC :Brethil .
+    """@en ;
+                                     rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                     rdfs:label "River"@en .
+
+
+###  http://emse.fr/narn/ontology#Settlement
+<http://emse.fr/narn/ontology#Settlement> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://emse.fr/narn/ontology#Place> ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://emse.fr/narn/ontology#hasPlaceName> ;
+                                                            owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                          ] ;
+                                          owl:disjointWith <http://emse.fr/narn/ontology#WildArea> ;
+                                          rdfs:comment """
+        A place where characters live or gather permanently
+        or semi-permanently. Settlements are disjoint from
+        WildAreas — a place cannot be both at the same time.
+
+        Axiom: Every Settlement must have at least one name
+        (hasPlaceName minCardinality 1).
+
+        Usage example:
+            :Nargothrond rdf:type :Fortress .
+            :Doriath rdf:type :HiddenRealm .
+    """@en ;
+                                          rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                          rdfs:label "Settlement"@en .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource <http://emse.fr/narn/ontology#Settlement> ;
+   owl:annotatedProperty owl:disjointWith ;
+   owl:annotatedTarget <http://emse.fr/narn/ontology#WildArea> ;
+   rdfs:comment """
+        Settlement and WildArea are mutually exclusive.
+        A place cannot be both a Settlement and a WildArea.
+        This prevents modelling errors.
+    """@en
+ ] .
+
+
+###  http://emse.fr/narn/ontology#Underground
+<http://emse.fr/narn/ontology#Underground> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://emse.fr/narn/ontology#Place> ,
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty <http://emse.fr/narn/ontology#isPartOf> ;
+                                                             owl:someValuesFrom <http://emse.fr/narn/ontology#Place>
+                                                           ] ;
+                                           rdfs:comment """
+        A place located below the surface of the earth.
+        Can be combined with Settlement (e.g., Angband
+        is both a Fortress and Underground).
+
+        Axiom: Every Underground place must be isPartOf
+        some other Place (it is always under something).
+
+        Usage example:
+            :Angband rdf:type :Fortress, :Underground .
+            :Nargothrond rdf:type :Fortress, :Underground .
+    """@en ;
+                                           rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                           rdfs:label "Underground Place"@en .
+
+
+###  http://emse.fr/narn/ontology#Village
+<http://emse.fr/narn/ontology#Village> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#Settlement> ;
+                                       rdfs:comment """
+        A small permanent settlement.
+        Subclass of Settlement.
+    """@en ;
+                                       rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                       rdfs:label "Village"@en .
+
+
+###  http://emse.fr/narn/ontology#WildArea
+<http://emse.fr/narn/ontology#WildArea> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#Place> ;
+                                        rdfs:comment """
+        A place that is not inhabited permanently by characters.
+        Disjoint from Settlement.
+
+        Usage example:
+            :Brethil rdf:type :Forest .
+            :Anfauglith rdf:type :Plain .
+    """@en ;
+                                        rdfs:isDefinedBy <http://emse.fr/narn/places> ;
+                                        rdfs:label "Wild Area"@en .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

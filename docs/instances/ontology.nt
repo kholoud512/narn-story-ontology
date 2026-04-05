@@ -1,0 +1,862 @@
+<http://emse.fr/narn/instances> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/actions> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/events> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/places> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/plot> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/social> .
+<http://emse.fr/narn/instances> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Concrete instances from the Narn i Chin Hurin\r\n        illustrating all classes and properties defined\r\n        in the ontology modules.\r\n    "@en .
+<http://emse.fr/narn/instances> <http://www.w3.org/2000/01/rdf-schema#label> "Narn Instances File"@en .
+# 
+# 
+# #################################################################
+# #
+# #    Annotation properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#EC
+<http://emse.fr/narn/ontology#EC> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#NTPP
+<http://emse.fr/narn/ontology#NTPP> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#causes
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#causesEvent
+<http://emse.fr/narn/ontology#causesEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#conflictInvolves
+<http://emse.fr/narn/ontology#conflictInvolves> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#describesEvent
+<http://emse.fr/narn/ontology#describesEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#endsWith
+<http://emse.fr/narn/ontology#endsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#featuresCharacter
+<http://emse.fr/narn/ontology#featuresCharacter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#foreshadows
+<http://emse.fr/narn/ontology#foreshadows> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasActionName
+<http://emse.fr/narn/ontology#hasActionName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasAgent
+<http://emse.fr/narn/ontology#hasAgent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasAgressor
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasAlias
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasAntagonist
+<http://emse.fr/narn/ontology#hasAntagonist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasChapterNumber
+<http://emse.fr/narn/ontology#hasChapterNumber> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasChild
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasDescription
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasEventName
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasFather
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasGender
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasGoal
+<http://emse.fr/narn/ontology#hasGoal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasGoalDescription
+<http://emse.fr/narn/ontology#hasGoalDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasInstrument
+<http://emse.fr/narn/ontology#hasInstrument> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasMother
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasMotivation
+<http://emse.fr/narn/ontology#hasMotivation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasName
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasNarrativeElement
+<http://emse.fr/narn/ontology#hasNarrativeElement> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasParticipant
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasPatient
+<http://emse.fr/narn/ontology#hasPatient> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasPlaceName
+<http://emse.fr/narn/ontology#hasPlaceName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasProtagonist
+<http://emse.fr/narn/ontology#hasProtagonist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasResult
+<http://emse.fr/narn/ontology#hasResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasSibling
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasSpouse
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasStoryPart
+<http://emse.fr/narn/ontology#hasStoryPart> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasThemeDescription
+<http://emse.fr/narn/ontology#hasThemeDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasTitle
+<http://emse.fr/narn/ontology#hasTitle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#hasVictim
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isActionInEvent
+<http://emse.fr/narn/ontology#isActionInEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isAdjacentTo
+<http://emse.fr/narn/ontology#isAdjacentTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isAfter
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isAlive
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isBefore
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isCausedBy
+<http://emse.fr/narn/ontology#isCausedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isDuring
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isEnemyOf
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isFiction
+<http://emse.fr/narn/ontology#isFiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isFriendOf
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isGoalAchieved
+<http://emse.fr/narn/ontology#isGoalAchieved> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isLocatedIn
+<http://emse.fr/narn/ontology#isLocatedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isLordOf
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isNarrativeElementOf
+<http://emse.fr/narn/ontology#isNarrativeElementOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isPerformedAt
+<http://emse.fr/narn/ontology#isPerformedAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isRuined
+<http://emse.fr/narn/ontology#isRuined> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#isVassalOf
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#livesAt
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#occursAt
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#publicationYear
+<http://emse.fr/narn/ontology#publicationYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#reveals
+<http://emse.fr/narn/ontology#reveals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#startsWith
+<http://emse.fr/narn/ontology#startsWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# http://emse.fr/narn/ontology#usesItem
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Datatypes
+# #
+# #################################################################
+# 
+# 
+# http://www.w3.org/2001/XMLSchema#gYear
+<http://www.w3.org/2001/XMLSchema#gYear> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#AchievedGoal
+<http://emse.fr/narn/ontology#AchievedGoal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Artefact
+<http://emse.fr/narn/ontology#Artefact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Battle
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Betrayal
+<http://emse.fr/narn/ontology#Betrayal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Betraying
+<http://emse.fr/narn/ontology#Betraying> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Birth
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Capture
+<http://emse.fr/narn/ontology#Capture> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Chapter
+<http://emse.fr/narn/ontology#Chapter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Climax
+<http://emse.fr/narn/ontology#Climax> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Curse
+<http://emse.fr/narn/ontology#Curse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Cursing
+<http://emse.fr/narn/ontology#Cursing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Death
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Deceiving
+<http://emse.fr/narn/ontology#Deceiving> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Destruction
+<http://emse.fr/narn/ontology#Destruction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Dragon
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Dwarf
+<http://emse.fr/narn/ontology#Dwarf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Elf
+<http://emse.fr/narn/ontology#Elf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Exile
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#ExternalConflict
+<http://emse.fr/narn/ontology#ExternalConflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#FailedGoal
+<http://emse.fr/narn/ontology#FailedGoal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Fleeing
+<http://emse.fr/narn/ontology#Fleeing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Following
+<http://emse.fr/narn/ontology#Following> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Foreshadowing
+<http://emse.fr/narn/ontology#Foreshadowing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Forest
+<http://emse.fr/narn/ontology#Forest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Fortress
+<http://emse.fr/narn/ontology#Fortress> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#HiddenRealm
+<http://emse.fr/narn/ontology#HiddenRealm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Human
+<http://emse.fr/narn/ontology#Human> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Killing
+<http://emse.fr/narn/ontology#Killing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Maiar
+<http://emse.fr/narn/ontology#Maiar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Meeting
+<http://emse.fr/narn/ontology#Meeting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Place
+<http://emse.fr/narn/ontology#Place> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Plain
+<http://emse.fr/narn/ontology#Plain> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#PlotTwist
+<http://emse.fr/narn/ontology#PlotTwist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Resolution
+<http://emse.fr/narn/ontology#Resolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#River
+<http://emse.fr/narn/ontology#River> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Story
+<http://emse.fr/narn/ontology#Story> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Theme
+<http://emse.fr/narn/ontology#Theme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Underground
+<http://emse.fr/narn/ontology#Underground> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Valar
+<http://emse.fr/narn/ontology#Valar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#Weapon
+<http://emse.fr/narn/ontology#Weapon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# http://emse.fr/narn/ontology#WildArea
+<http://emse.fr/narn/ontology#WildArea> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Individuals
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#ActionBelegFollows
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Following> .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#hasActionName> "Beleg follows Turin" .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Beleg> .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#hasInstrument> <http://emse.fr/narn/ontology#BelegsBow> .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        Out of friendship and loyalty to Turin,\r\n        to help and protect him in the wilderness.\r\n    " .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ActionBelegFollows> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#Brethil> .
+# 
+# http://emse.fr/narn/ontology#ActionGlaurungDeceives
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Deceiving> .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#hasActionName> "Glaurung deceives Nienor" .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        To cause maximum suffering to Hurin's\r\n        family as an instrument of Morgoth's curse.\r\n    " .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#isActionInEvent> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#ActionGlaurungDeceives> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#Nargothrond> .
+# 
+# http://emse.fr/narn/ontology#ActionKillGlaurung
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Killing> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasActionName> "Turin kills Glaurung" .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasGoal> <http://emse.fr/narn/ontology#GoalKillGlaurung> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasInstrument> <http://emse.fr/narn/ontology#Gurthang> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        To free Brethil from the dragon's terror\r\n        and avenge the fall of Nargothrond.\r\n    " .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#hasResult> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#isActionInEvent> <http://emse.fr/narn/ontology#SlayingOfGlaurung> .
+<http://emse.fr/narn/ontology#ActionKillGlaurung> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#CabedEnAras> .
+# 
+# http://emse.fr/narn/ontology#ActionMimBetrays
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Betraying> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#hasActionName> "Mim betrays Turin" .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Mim> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#hasGoal> <http://emse.fr/narn/ontology#GoalBetrayTurin> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        To save his own life and gain gold\r\n        from the Orcs.\r\n    " .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#isActionInEvent> <http://emse.fr/narn/ontology#BetrayalByMim> .
+<http://emse.fr/narn/ontology#ActionMimBetrays> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#Brethil> .
+# 
+# http://emse.fr/narn/ontology#ActionMorgothCurses
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Cursing> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#causesEvent> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#causesEvent> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasActionName> "Morgoth curses Hurin" .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        To punish Hurin for his defiance and\r\n        use his children as instruments of despair.\r\n    " .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#hasPatient> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#isActionInEvent> <http://emse.fr/narn/ontology#CurseOfMorgoth> .
+<http://emse.fr/narn/ontology#ActionMorgothCurses> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#Angband> .
+# 
+# http://emse.fr/narn/ontology#ActionTurinFlees
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Fleeing> .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://emse.fr/narn/ontology#hasActionName> "Turin flees Doriath" .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://emse.fr/narn/ontology#hasAgent> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://emse.fr/narn/ontology#hasMotivation> "\r\n        To escape Thingol's judgement after\r\n        killing Saeros in anger.\r\n    " .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://emse.fr/narn/ontology#isActionInEvent> <http://emse.fr/narn/ontology#ExileOfTurin> .
+<http://emse.fr/narn/ontology#ActionTurinFlees> <http://emse.fr/narn/ontology#isPerformedAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#Anfauglith
+<http://emse.fr/narn/ontology#Anfauglith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Anfauglith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Plain> .
+<http://emse.fr/narn/ontology#Anfauglith> <http://emse.fr/narn/ontology#EC> <http://emse.fr/narn/ontology#Angband> .
+<http://emse.fr/narn/ontology#Anfauglith> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The plain of ash, formerly Ard-galen,\r\n        burned by Morgoth. Site of the Battle\r\n        of Unnumbered Tears.\r\n    " .
+<http://emse.fr/narn/ontology#Anfauglith> <http://emse.fr/narn/ontology#hasPlaceName> "Anfauglith" .
+<http://emse.fr/narn/ontology#Anfauglith> <http://emse.fr/narn/ontology#isAdjacentTo> <http://emse.fr/narn/ontology#Angband> .
+# 
+# http://emse.fr/narn/ontology#Angband
+<http://emse.fr/narn/ontology#Angband> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Angband> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Fortress> .
+<http://emse.fr/narn/ontology#Angband> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Underground> .
+<http://emse.fr/narn/ontology#Angband> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The underground fortress of Morgoth,\r\n        the dark enemy of the world.\r\n        Hurin was imprisoned here for 28 years.\r\n    " .
+<http://emse.fr/narn/ontology#Angband> <http://emse.fr/narn/ontology#hasPlaceName> "Angband" .
+<http://emse.fr/narn/ontology#Angband> <http://emse.fr/narn/ontology#isRuined> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#BattleOfUnnumberedTears
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Battle> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#hasAgressor> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Nirnaeth Arnoediad — a catastrophic battle\r\n        where the forces of Men and Elves were\r\n        utterly defeated by Morgoth.\r\n        Hurin was captured here after fighting alone.\r\n    " .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#hasEventName> "Battle of Unnumbered Tears" .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#hasParticipant> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#hasParticipant> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#CaptureOfHurin> .
+<http://emse.fr/narn/ontology#BattleOfUnnumberedTears> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Anfauglith> .
+# 
+# http://emse.fr/narn/ontology#Beleg
+<http://emse.fr/narn/ontology#Beleg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Beleg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Elf> .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#hasAlias> "Beleg Strongbow" .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Turin's closest friend and companion.\r\n        A great archer of Doriath who followed Turin\r\n        into the wilderness and was accidentally\r\n        killed by Turin who mistook him for an enemy.\r\n    " .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#hasName> "Beleg Cuthalion" .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#isFriendOf> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#isVassalOf> <http://emse.fr/narn/ontology#Thingol> .
+<http://emse.fr/narn/ontology#Beleg> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#BelegsBow
+<http://emse.fr/narn/ontology#BelegsBow> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#BelegsBow> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Weapon> .
+<http://emse.fr/narn/ontology#BelegsBow> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The great bow of Beleg Strongbow,\r\n        one of the finest archers in Middle-earth.\r\n    " .
+<http://emse.fr/narn/ontology#BelegsBow> <http://emse.fr/narn/ontology#hasPlaceName> "Beleg's Bow" .
+# 
+# http://emse.fr/narn/ontology#Beleriand
+<http://emse.fr/narn/ontology#Beleriand> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Beleriand> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Place> .
+<http://emse.fr/narn/ontology#Beleriand> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The great land of the First Age where\r\n        the Narn takes place. Contains Doriath,\r\n        Nargothrond, Brethil and many other regions.\r\n    " .
+<http://emse.fr/narn/ontology#Beleriand> <http://emse.fr/narn/ontology#hasPlaceName> "Beleriand" .
+# 
+# http://emse.fr/narn/ontology#BetrayalByMim
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Betrayal> .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://emse.fr/narn/ontology#hasAgressor> <http://emse.fr/narn/ontology#Mim> .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Mim betrayed Turin's hideout at Amon Rudh\r\n        to the Orcs in exchange for his life and gold.\r\n    " .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://emse.fr/narn/ontology#hasEventName> "Betrayal by Mim" .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#BetrayalByMim> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#ExileOfTurin> .
+# 
+# http://emse.fr/narn/ontology#BirthOfTurin
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Birth> .
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://emse.fr/narn/ontology#hasDescription> "Turin is born to Hurin and Morwen." .
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://emse.fr/narn/ontology#hasEventName> "Birth of Turin" .
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#BirthOfTurin> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#BattleOfUnnumberedTears> .
+# 
+# http://emse.fr/narn/ontology#Brethil
+<http://emse.fr/narn/ontology#Brethil> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Brethil> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Forest> .
+<http://emse.fr/narn/ontology#Brethil> <http://emse.fr/narn/ontology#NTPP> <http://emse.fr/narn/ontology#Beleriand> .
+<http://emse.fr/narn/ontology#Brethil> <http://emse.fr/narn/ontology#hasDescription> "\r\n        A forest inhabited by the Haladin people.\r\n        Turin came here at the end of his life\r\n        and lived as Turambar.\r\n    " .
+<http://emse.fr/narn/ontology#Brethil> <http://emse.fr/narn/ontology#hasPlaceName> "Forest of Brethil" .
+<http://emse.fr/narn/ontology#Brethil> <http://emse.fr/narn/ontology#isLocatedIn> <http://emse.fr/narn/ontology#Beleriand> .
+# 
+# http://emse.fr/narn/ontology#CabedEnAras
+<http://emse.fr/narn/ontology#CabedEnAras> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#CabedEnAras> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#WildArea> .
+<http://emse.fr/narn/ontology#CabedEnAras> <http://emse.fr/narn/ontology#NTPP> <http://emse.fr/narn/ontology#Brethil> .
+<http://emse.fr/narn/ontology#CabedEnAras> <http://emse.fr/narn/ontology#hasDescription> "\r\n        A deep gorge on the river Teiglin.\r\n        Site of Turin's final battle with Glaurung\r\n        and where Turin later died.\r\n    " .
+<http://emse.fr/narn/ontology#CabedEnAras> <http://emse.fr/narn/ontology#hasPlaceName> "Cabed-en-Aras" .
+# 
+# http://emse.fr/narn/ontology#CaptureOfHurin
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Capture> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#hasAgressor> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#hasDescription> "\r\n        After the Battle of Unnumbered Tears,\r\n        Hurin was captured by Morgoth and imprisoned\r\n        in Angband for 28 years.\r\n    " .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#hasEventName> "Capture of Hurin" .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#isAfter> <http://emse.fr/narn/ontology#BattleOfUnnumberedTears> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#ExileOfTurin> .
+<http://emse.fr/narn/ontology#CaptureOfHurin> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Angband> .
+# 
+# http://emse.fr/narn/ontology#Chapter1
+<http://emse.fr/narn/ontology#Chapter1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Chapter1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Chapter> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#BattleOfUnnumberedTears> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#CaptureOfHurin> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#CurseOfMorgoth> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#hasChapterNumber> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://emse.fr/narn/ontology#Chapter1> <http://emse.fr/narn/ontology#hasTitle> "Of Hurin and Morgoth" .
+# 
+# http://emse.fr/narn/ontology#Chapter2
+<http://emse.fr/narn/ontology#Chapter2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Chapter2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Chapter> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#ExileOfTurin> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Beleg> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Thingol> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#hasChapterNumber> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://emse.fr/narn/ontology#Chapter2> <http://emse.fr/narn/ontology#hasTitle> "Of Turin in Doriath" .
+# 
+# http://emse.fr/narn/ontology#Chapter3
+<http://emse.fr/narn/ontology#Chapter3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Chapter3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Chapter> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#DeathOfNienor> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#describesEvent> <http://emse.fr/narn/ontology#SlayingOfGlaurung> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#featuresCharacter> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#hasChapterNumber> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://emse.fr/narn/ontology#Chapter3> <http://emse.fr/narn/ontology#hasTitle> "The Fall of Nargothrond and Death of Turin" .
+# 
+# http://emse.fr/narn/ontology#CurseOfMorgoth
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Curse> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#causes> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasAgressor> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Morgoth placed a terrible curse on Hurin\r\n        and all his descendants, dooming them to\r\n        suffering and tragedy.\r\n    " .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasEventName> "Curse of Morgoth" .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#isDuring> <http://emse.fr/narn/ontology#CaptureOfHurin> .
+<http://emse.fr/narn/ontology#CurseOfMorgoth> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Angband> .
+# 
+# http://emse.fr/narn/ontology#DeathOfNienor
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Death> .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#hasDescription> "\r\n        After Glaurung's spell was broken,\r\n        Nienor remembered the truth and threw\r\n        herself into the gorge of Teiglin.\r\n    " .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#hasEventName> "Death of Nienor" .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#isCausedBy> <http://emse.fr/narn/ontology#SlayingOfGlaurung> .
+<http://emse.fr/narn/ontology#DeathOfNienor> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#CabedEnAras> .
+# 
+# http://emse.fr/narn/ontology#DeathOfTurin
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Death> .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Turin asked his black sword Gurthang to slay\r\n        him, and the sword agreed. Turin died by his\r\n        own cursed blade, ending the curse of Morgoth.\r\n    " .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#hasEventName> "Death of Turin" .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#isAfter> <http://emse.fr/narn/ontology#SlayingOfGlaurung> .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#CabedEnAras> .
+<http://emse.fr/narn/ontology#DeathOfTurin> <http://emse.fr/narn/ontology#usesItem> <http://emse.fr/narn/ontology#Gurthang> .
+# 
+# http://emse.fr/narn/ontology#Doriath
+<http://emse.fr/narn/ontology#Doriath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Doriath> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#HiddenRealm> .
+<http://emse.fr/narn/ontology#Doriath> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The hidden kingdom of King Thingol and\r\n        Queen Melian, protected by the Girdle of Melian.\r\n        Turin lived here as a ward of Thingol.\r\n    " .
+<http://emse.fr/narn/ontology#Doriath> <http://emse.fr/narn/ontology#hasPlaceName> "Doriath" .
+<http://emse.fr/narn/ontology#Doriath> <http://emse.fr/narn/ontology#isLocatedIn> <http://emse.fr/narn/ontology#Beleriand> .
+<http://emse.fr/narn/ontology#Doriath> <http://emse.fr/narn/ontology#isRuined> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#ExileOfTurin
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Exile> .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Turin was banished from Doriath by Thingol\r\n        after killing Saeros in a fight.\r\n    " .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://emse.fr/narn/ontology#hasEventName> "Exile of Turin from Doriath" .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#ExileOfTurin> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#FallOfNargothrond
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Destruction> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#hasAgressor> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Glaurung led Morgoth's forces to destroy\r\n        Nargothrond after Turin's strategy exposed it.\r\n    " .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#hasEventName> "Fall of Nargothrond" .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Finduilas> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#isAfter> <http://emse.fr/narn/ontology#BattleOfUnnumberedTears> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#SlayingOfGlaurung> .
+<http://emse.fr/narn/ontology#FallOfNargothrond> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Nargothrond> .
+# 
+# http://emse.fr/narn/ontology#Finduilas
+<http://emse.fr/narn/ontology#Finduilas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Finduilas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Elf> .
+<http://emse.fr/narn/ontology#Finduilas> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Elven princess of Nargothrond who loved Turin.\r\n        Killed by Orcs after the fall of Nargothrond,\r\n        calling for Turin as she died.\r\n    " .
+<http://emse.fr/narn/ontology#Finduilas> <http://emse.fr/narn/ontology#hasGender> "female" .
+<http://emse.fr/narn/ontology#Finduilas> <http://emse.fr/narn/ontology#hasName> "Finduilas" .
+<http://emse.fr/narn/ontology#Finduilas> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Finduilas> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Nargothrond> .
+# 
+# http://emse.fr/narn/ontology#GirleOfMelian
+<http://emse.fr/narn/ontology#GirleOfMelian> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#GirleOfMelian> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Artefact> .
+<http://emse.fr/narn/ontology#GirleOfMelian> <http://emse.fr/narn/ontology#hasDescription> "\r\n        A magical barrier created by Melian\r\n        that protected Doriath from enemies.\r\n    " .
+<http://emse.fr/narn/ontology#GirleOfMelian> <http://emse.fr/narn/ontology#hasPlaceName> "Girdle of Melian" .
+# 
+# http://emse.fr/narn/ontology#Glaurung
+<http://emse.fr/narn/ontology#Glaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Glaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Dragon> .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#hasAlias> "Father of Dragons" .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#hasAlias> "The Great Worm" .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The first and greatest of the dragons, servant\r\n        of Morgoth. Destroyed Nargothrond and enslaved\r\n        its people. Put a dragon-spell on Nienor.\r\n        Finally slain by Turin at Cabed-en-Aras.\r\n    " .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#hasName> "Glaurung" .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#isEnemyOf> <http://emse.fr/narn/ontology#Beleg> .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#isEnemyOf> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Glaurung> <http://emse.fr/narn/ontology#isVassalOf> <http://emse.fr/narn/ontology#Morgoth> .
+# 
+# http://emse.fr/narn/ontology#GoalBetrayTurin
+<http://emse.fr/narn/ontology#GoalBetrayTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#GoalBetrayTurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#AchievedGoal> .
+<http://emse.fr/narn/ontology#GoalBetrayTurin> <http://emse.fr/narn/ontology#hasGoalDescription> "\r\n        Mim's goal to save his own life by\r\n        betraying Turin to the Orcs.\r\n    " .
+<http://emse.fr/narn/ontology#GoalBetrayTurin> <http://emse.fr/narn/ontology#isGoalAchieved> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#GoalFreePeople
+<http://emse.fr/narn/ontology#GoalFreePeople> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#GoalFreePeople> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#FailedGoal> .
+<http://emse.fr/narn/ontology#GoalFreePeople> <http://emse.fr/narn/ontology#hasGoalDescription> "\r\n        Turin's goal to free his people from\r\n        Morgoth's oppression.\r\n    " .
+<http://emse.fr/narn/ontology#GoalFreePeople> <http://emse.fr/narn/ontology#isGoalAchieved> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#GoalKillGlaurung
+<http://emse.fr/narn/ontology#GoalKillGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#GoalKillGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#AchievedGoal> .
+<http://emse.fr/narn/ontology#GoalKillGlaurung> <http://emse.fr/narn/ontology#hasGoalDescription> "\r\n        Turin's specific goal to kill Glaurung\r\n        the dragon.\r\n    " .
+<http://emse.fr/narn/ontology#GoalKillGlaurung> <http://emse.fr/narn/ontology#isGoalAchieved> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#Gurthang
+<http://emse.fr/narn/ontology#Gurthang> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Gurthang> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Weapon> .
+<http://emse.fr/narn/ontology#Gurthang> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The black iron sword of Turin, also called\r\n        Mormegil (Black Sword). A cursed weapon that\r\n        spoke at the end and agreed to kill Turin.\r\n    " .
+<http://emse.fr/narn/ontology#Gurthang> <http://emse.fr/narn/ontology#hasPlaceName> "Gurthang" .
+# 
+# http://emse.fr/narn/ontology#Hurin
+<http://emse.fr/narn/ontology#Hurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Hurin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Human> .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasAlias> "Hurin the Steadfast" .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasChild> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasChild> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Father of Turin and Nienor. A great warrior\r\n        who defied Morgoth at the Battle of Unnumbered\r\n        Tears. Captured and cursed by Morgoth, forced\r\n        to watch his family's doom from Angband.\r\n    " .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasName> "Hurin Thalion" .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#hasSpouse> <http://emse.fr/narn/ontology#Morwen> .
+<http://emse.fr/narn/ontology#Hurin> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Meeting> .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Turin and Beleg met and became close friends\r\n        while Turin lived in Doriath.\r\n    " .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#hasEventName> "Meeting of Turin and Beleg" .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#hasParticipant> <http://emse.fr/narn/ontology#Beleg> .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#hasParticipant> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#ExileOfTurin> .
+<http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#Melian
+<http://emse.fr/narn/ontology#Melian> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Melian> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Maiar> .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#hasDescription> "\r\n        A Maia (angelic being) who married Thingol.\r\n        Protected Doriath with the Girdle of Melian,\r\n        a magical barrier. Deeply wise and prophetic.\r\n    " .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#hasGender> "female" .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#hasName> "Melian" .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#hasSpouse> <http://emse.fr/narn/ontology#Thingol> .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#isAlive> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Melian> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#Mim
+<http://emse.fr/narn/ontology#Mim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Mim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Dwarf> .
+<http://emse.fr/narn/ontology#Mim> <http://emse.fr/narn/ontology#hasDescription> "\r\n        A petty-dwarf who sheltered Turin and his\r\n        outlaw band in Amon Rudh. Later betrayed\r\n        Turin to the Orcs for gold and his life.\r\n    " .
+<http://emse.fr/narn/ontology#Mim> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Mim> <http://emse.fr/narn/ontology#hasName> "Mim the Petty-dwarf" .
+<http://emse.fr/narn/ontology#Mim> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#Morgoth
+<http://emse.fr/narn/ontology#Morgoth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Morgoth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Valar> .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#hasAlias> "Melkor" .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#hasAlias> "The Black Enemy" .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The first and greatest of the dark lords.\r\n        A fallen Valar who cursed Hurin and his\r\n        children. The ultimate antagonist of the Narn.\r\n    " .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#hasName> "Morgoth" .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#isAlive> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#isEnemyOf> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#isEnemyOf> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#isLordOf> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#Morgoth> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Angband> .
+# 
+# http://emse.fr/narn/ontology#MorgothsForeshadowing
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Foreshadowing> .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://emse.fr/narn/ontology#foreshadows> <http://emse.fr/narn/ontology#DeathOfNienor> .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://emse.fr/narn/ontology#foreshadows> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://emse.fr/narn/ontology#foreshadows> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Morgoth's curse on Hurin foreshadows\r\n        all the tragedies that befall Turin\r\n        and Nienor throughout the story.\r\n    " .
+<http://emse.fr/narn/ontology#MorgothsForeshadowing> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+# 
+# http://emse.fr/narn/ontology#Morwen
+<http://emse.fr/narn/ontology#Morwen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Morwen> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Human> .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasAlias> "Eledhwen" .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasChild> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasChild> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Wife of Hurin, mother of Turin and Nienor.\r\n        A proud and strong woman who sent Turin\r\n        to Doriath for his safety.\r\n    " .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasGender> "female" .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasName> "Morwen Eledhwen" .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#hasSpouse> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#Morwen> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#Nargothrond
+<http://emse.fr/narn/ontology#Nargothrond> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Nargothrond> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Fortress> .
+<http://emse.fr/narn/ontology#Nargothrond> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Underground> .
+<http://emse.fr/narn/ontology#Nargothrond> <http://emse.fr/narn/ontology#NTPP> <http://emse.fr/narn/ontology#Beleriand> .
+<http://emse.fr/narn/ontology#Nargothrond> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The great underground fortress of the Elves,\r\n        built by Finrod Felagund beside the river Narog.\r\n        Turin came here and changed its strategy,\r\n        leading to its destruction by Glaurung.\r\n    " .
+<http://emse.fr/narn/ontology#Nargothrond> <http://emse.fr/narn/ontology#hasPlaceName> "Nargothrond" .
+<http://emse.fr/narn/ontology#Nargothrond> <http://emse.fr/narn/ontology#isLocatedIn> <http://emse.fr/narn/ontology#Beleriand> .
+<http://emse.fr/narn/ontology#Nargothrond> <http://emse.fr/narn/ontology#isRuined> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#NarnClimax
+<http://emse.fr/narn/ontology#NarnClimax> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnClimax> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Climax> .
+<http://emse.fr/narn/ontology#NarnClimax> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The climax of the Narn is Turin's slaying\r\n        of Glaurung at Cabed-en-Aras, breaking\r\n        the dragon's spell on Nienor.\r\n    " .
+<http://emse.fr/narn/ontology#NarnClimax> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+# 
+# http://emse.fr/narn/ontology#NarnConflict
+<http://emse.fr/narn/ontology#NarnConflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnConflict> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#ExternalConflict> .
+<http://emse.fr/narn/ontology#NarnConflict> <http://emse.fr/narn/ontology#conflictInvolves> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#NarnConflict> <http://emse.fr/narn/ontology#conflictInvolves> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#NarnConflict> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The central external conflict of the Narn:\r\n        Turin and his family against Morgoth's curse.\r\n    " .
+<http://emse.fr/narn/ontology#NarnConflict> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+# 
+# http://emse.fr/narn/ontology#NarnPlotTwist
+<http://emse.fr/narn/ontology#NarnPlotTwist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnPlotTwist> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#PlotTwist> .
+<http://emse.fr/narn/ontology#NarnPlotTwist> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The devastating revelation that Nienor,\r\n        Turin's wife, is actually his own sister —\r\n        revealed by the dying Glaurung.\r\n    " .
+<http://emse.fr/narn/ontology#NarnPlotTwist> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+<http://emse.fr/narn/ontology#NarnPlotTwist> <http://emse.fr/narn/ontology#reveals> <http://emse.fr/narn/ontology#DeathOfNienor> .
+# 
+# http://emse.fr/narn/ontology#NarnResolution
+<http://emse.fr/narn/ontology#NarnResolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnResolution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Resolution> .
+<http://emse.fr/narn/ontology#NarnResolution> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The resolution is Turin's death by his own\r\n        sword Gurthang, ending the curse of Morgoth\r\n        on Hurin's children.\r\n    " .
+<http://emse.fr/narn/ontology#NarnResolution> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+# 
+# http://emse.fr/narn/ontology#NarnStory
+<http://emse.fr/narn/ontology#NarnStory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnStory> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Story> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#endsWith> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasAntagonist> <http://emse.fr/narn/ontology#Morgoth> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The Tale of the Children of Hurin,\r\n        a tragic story set in Middle-earth's First Age.\r\n        Published as a standalone book in 2007.\r\n    " .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#MorgothsForeshadowing> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#NarnClimax> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#NarnConflict> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#NarnPlotTwist> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#NarnResolution> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasNarrativeElement> <http://emse.fr/narn/ontology#NarnTheme> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasProtagonist> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasStoryPart> <http://emse.fr/narn/ontology#Chapter1> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasStoryPart> <http://emse.fr/narn/ontology#Chapter2> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasStoryPart> <http://emse.fr/narn/ontology#Chapter3> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#hasTitle> "Narn i Chin Hurin" .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#isFiction> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#publicationYear> "2007"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<http://emse.fr/narn/ontology#NarnStory> <http://emse.fr/narn/ontology#startsWith> <http://emse.fr/narn/ontology#BirthOfTurin> .
+# 
+# http://emse.fr/narn/ontology#NarnTheme
+<http://emse.fr/narn/ontology#NarnTheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#NarnTheme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Theme> .
+<http://emse.fr/narn/ontology#NarnTheme> <http://emse.fr/narn/ontology#hasThemeDescription> "\r\n        The main themes of the Narn are:\r\n        fate versus free will — are Turin's\r\n        disasters caused by Morgoth's curse\r\n        or by his own proud choices?\r\n        Also: the burden of a cursed lineage,\r\n        the tragedy of unrecognised family bonds.\r\n    " .
+<http://emse.fr/narn/ontology#NarnTheme> <http://emse.fr/narn/ontology#isNarrativeElementOf> <http://emse.fr/narn/ontology#NarnStory> .
+# 
+# http://emse.fr/narn/ontology#Nienor
+<http://emse.fr/narn/ontology#Nienor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Nienor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Human> .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasAlias> "Niniel" .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Daughter of Hurin and Morwen, sister of Turin.\r\n        Fell under Glaurung's dragon-spell, lost her\r\n        memory, and unknowingly married her own brother.\r\n        Killed herself when Glaurung broke the spell\r\n        and she remembered the truth.\r\n    " .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasFather> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasGender> "female" .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasMother> <http://emse.fr/narn/ontology#Morwen> .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasName> "Nienor Niniel" .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#hasSibling> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Nienor> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+# 
+# http://emse.fr/narn/ontology#SlayingOfGlaurung
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Battle> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#hasDescription> "\r\n        Turin stabbed Glaurung from beneath at\r\n        Cabed-en-Aras, slaying the great dragon.\r\n        This broke the spell on Nienor who then\r\n        remembered who she was.\r\n    " .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#hasEventName> "Slaying of Glaurung" .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#hasParticipant> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#hasVictim> <http://emse.fr/narn/ontology#Glaurung> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#isAfter> <http://emse.fr/narn/ontology#FallOfNargothrond> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#DeathOfNienor> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#isBefore> <http://emse.fr/narn/ontology#DeathOfTurin> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#occursAt> <http://emse.fr/narn/ontology#CabedEnAras> .
+<http://emse.fr/narn/ontology#SlayingOfGlaurung> <http://emse.fr/narn/ontology#usesItem> <http://emse.fr/narn/ontology#Gurthang> .
+# 
+# http://emse.fr/narn/ontology#Teiglin
+<http://emse.fr/narn/ontology#Teiglin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Teiglin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#River> .
+<http://emse.fr/narn/ontology#Teiglin> <http://emse.fr/narn/ontology#EC> <http://emse.fr/narn/ontology#Brethil> .
+<http://emse.fr/narn/ontology#Teiglin> <http://emse.fr/narn/ontology#hasDescription> "A river flowing through Brethil." .
+<http://emse.fr/narn/ontology#Teiglin> <http://emse.fr/narn/ontology#hasPlaceName> "River Teiglin" .
+# 
+# http://emse.fr/narn/ontology#Thingol
+<http://emse.fr/narn/ontology#Thingol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Thingol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Elf> .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#hasAlias> "Elu Thingol" .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#hasDescription> "\r\n        King of Doriath, husband of Melian.\r\n        Took Turin as his ward after Hurin's\r\n        capture. Later banished Turin from Doriath\r\n        after an incident with Saeros.\r\n    " .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#hasName> "Thingol" .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#hasSpouse> <http://emse.fr/narn/ontology#Melian> .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#isAlive> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#isLordOf> <http://emse.fr/narn/ontology#Turin> .
+<http://emse.fr/narn/ontology#Thingol> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Doriath> .
+# 
+# http://emse.fr/narn/ontology#Turin
+<http://emse.fr/narn/ontology#Turin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://emse.fr/narn/ontology#Turin> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://emse.fr/narn/ontology#Human> .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasAlias> "Agarwaen" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasAlias> "Mormegil" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasAlias> "Neithan" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasAlias> "Turambar" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasDescription> "\r\n        The tragic hero of the Narn. Son of Hurin,\r\n        cursed by Morgoth. A great warrior but also\r\n        proud and often making fatal decisions.\r\n        Killed the dragon Glaurung and then died\r\n        by his own cursed sword Gurthang.\r\n    " .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasFather> <http://emse.fr/narn/ontology#Hurin> .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasGender> "male" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasMother> <http://emse.fr/narn/ontology#Morwen> .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasName> "Turin Turambar" .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#hasSibling> <http://emse.fr/narn/ontology#Nienor> .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#isAlive> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#Turin> <http://emse.fr/narn/ontology#livesAt> <http://emse.fr/narn/ontology#Brethil> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

@@ -1,0 +1,24 @@
+@prefix :      <http://emse.fr/narn/ontology#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+# Ontology Declaration
+<http://emse.fr/narn/ontology>
+    rdf:type owl:Ontology ;
+    rdfs:label "Narn i Chîn Húrin Story Plot Ontology"@en ;
+    rdfs:comment """
+        An OWL ontology for modelling story plots, 
+        developed for the KRR course at EMSE M1 CPS2.
+        Applied to the Narn i Chîn Húrin (Tale of the Children of Húrin).
+    """@en ;
+    dc:creator "Kholoud" ;
+    dc:date "2026"^^xsd:gYear ;
+    owl:imports <http://emse.fr/narn/places> ;
+    owl:imports <http://emse.fr/narn/events> ;
+    owl:imports <http://emse.fr/narn/social> ;
+    owl:imports <http://emse.fr/narn/plot> ;
+    owl:imports <http://emse.fr/narn/actions> ;
+    owl:imports <http://emse.fr/narn/instances> .

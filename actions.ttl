@@ -1,0 +1,598 @@
+@prefix :      <http://emse.fr/narn/ontology#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology Declaration
+
+<http://emse.fr/narn/actions>
+    rdf:type owl:Ontology ;
+    rdfs:label "Actions Module"@en ;
+    rdfs:comment """
+        Defines intentional actions performed by characters.
+        Actions differ from Events in that they require
+        an intentional agent who performs them deliberately.
+        Applied to the Narn i Chin Hurin.
+    """@en ;
+    owl:imports <http://emse.fr/narn/events> ;
+    owl:imports <http://emse.fr/narn/social> .
+
+
+# SECTION 1 — ACTION HIERARCHY
+
+# Top-level Action class 
+:Action
+    rdf:type owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment """
+        An intentional act performed by a character (agent).
+        Unlike an Event (which just happens), an Action
+        requires a deliberate agent who chooses to do it.
+        Actions can be part of Events.
+        Example: Turin CHOOSES to kill Glaurung = Action.
+                 Glaurung dying = Event (Death).
+    """@en .
+
+# Action is related to but different from Event
+# An action can realise or cause an event
+# but is not a subclass of Event
+
+
+# Main Action branches 
+
+:PhysicalAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Action ;
+    rdfs:label "Physical Action"@en ;
+    rdfs:comment """
+        An action involving bodily movement or
+        physical force. Examples: fighting,
+        travelling, building, killing.
+    """@en .
+
+:VerbalAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Action ;
+    rdfs:label "Verbal Action"@en ;
+    rdfs:comment """
+        An action performed through speech or
+        language. Examples: commanding, promising,
+        cursing, lying, warning.
+    """@en .
+
+:MentalAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Action ;
+    rdfs:label "Mental Action"@en ;
+    rdfs:comment """
+        An action performed in the mind.
+        Examples: deciding, planning, believing,
+        remembering, intending.
+    """@en .
+
+:SocialAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Action ;
+    rdfs:label "Social Action"@en ;
+    rdfs:comment """
+        An action that creates or changes a
+        social relation. Examples: allying,
+        betraying, commanding, swearing loyalty.
+    """@en .
+
+# All branches are disjoint 
+[]  rdf:type owl:AllDisjointClasses ;
+    owl:members (
+        :PhysicalAction
+        :VerbalAction
+        :MentalAction
+        :SocialAction
+    ) .
+
+
+# Physical Action subtypes 
+:CombatAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :PhysicalAction ;
+    rdfs:label "Combat Action"@en ;
+    rdfs:comment """
+        A physical action involving fighting.
+        Examples: attacking, defending, killing.
+    """@en .
+
+:Killing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :CombatAction ;
+    rdfs:label "Killing"@en ;
+    rdfs:comment """
+        An action where an agent causes the death
+        of another character.
+        In the Narn: Turin kills Glaurung,
+        Turin kills Brandir.
+    """@en .
+
+:Attacking
+    rdf:type owl:Class ;
+    rdfs:subClassOf :CombatAction ;
+    rdfs:label "Attacking"@en ;
+    rdfs:comment """
+        An action where an agent strikes another.
+        Does not necessarily result in death.
+    """@en .
+
+:Defending
+    rdf:type owl:Class ;
+    rdfs:subClassOf :CombatAction ;
+    rdfs:label "Defending"@en ;
+    rdfs:comment """
+        An action where an agent protects
+        themselves or another.
+        In the Narn: Beleg defends Turin.
+    """@en .
+
+:TravelAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :PhysicalAction ;
+    rdfs:label "Travel Action"@en ;
+    rdfs:comment """
+        An action of moving from one place to another.
+        Examples: fleeing, journeying, following.
+    """@en .
+
+:Fleeing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :TravelAction ;
+    rdfs:label "Fleeing"@en ;
+    rdfs:comment """
+        An action of running away from danger.
+        In the Narn: Turin flees from Doriath.
+    """@en .
+
+:Following
+    rdf:type owl:Class ;
+    rdfs:subClassOf :TravelAction ;
+    rdfs:label "Following"@en ;
+    rdfs:comment """
+        An action of going after someone.
+        In the Narn: Beleg follows Turin
+        into the wilderness.
+    """@en .
+
+:GivingAction
+    rdf:type owl:Class ;
+    rdfs:subClassOf :PhysicalAction ;
+    rdfs:label "Giving Action"@en ;
+    rdfs:comment """
+        An action of transferring an item to another.
+        Example: giving a sword, giving shelter.
+    """@en .
+
+
+# Verbal Action subtypes 
+:Commanding
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Commanding"@en ;
+    rdfs:comment """
+        A verbal action where an agent orders
+        another to do something.
+        Example: Morgoth commands his orcs.
+    """@en .
+
+:Cursing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Cursing"@en ;
+    rdfs:comment """
+        A verbal action of placing a curse on
+        someone using supernatural power.
+        In the Narn: Morgoth curses Hurin
+        and his descendants.
+    """@en .
+
+:Promising
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Promising"@en ;
+    rdfs:comment """
+        A verbal action of committing to do something.
+        Example: Turin promises to return.
+    """@en .
+
+:Deceiving
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Deceiving"@en ;
+    rdfs:comment """
+        A verbal action of deliberately misleading another.
+        In the Narn: Glaurung deceives Nienor
+        with his dragon-spell.
+    """@en .
+
+:Warning
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Warning"@en ;
+    rdfs:comment """
+        A verbal action of alerting someone to danger.
+        Example: Ulmo warns Turin about Nargothrond.
+    """@en .
+
+:Swearing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :VerbalAction ;
+    rdfs:label "Swearing"@en ;
+    rdfs:comment """
+        A solemn verbal commitment or oath.
+        Example: swearing loyalty to a lord.
+    """@en .
+
+
+# Mental Action subtypes 
+:Deciding
+    rdf:type owl:Class ;
+    rdfs:subClassOf :MentalAction ;
+    rdfs:label "Deciding"@en ;
+    rdfs:comment """
+        A mental action of making a choice.
+        In the Narn: Turin decides to go to
+        Nargothrond against advice.
+    """@en .
+
+:Planning
+    rdf:type owl:Class ;
+    rdfs:subClassOf :MentalAction ;
+    rdfs:label "Planning"@en ;
+    rdfs:comment """
+        A mental action of forming a strategy
+        or course of action.
+    """@en .
+
+
+# Social Action subtypes 
+:Betraying
+    rdf:type owl:Class ;
+    rdfs:subClassOf :SocialAction ;
+    rdfs:label "Betraying"@en ;
+    rdfs:comment """
+        A social action of breaking trust
+        or loyalty with another.
+        In the Narn: Mim betrays Turin
+        to the orcs for gold.
+    """@en .
+
+:Allying
+    rdf:type owl:Class ;
+    rdfs:subClassOf :SocialAction ;
+    rdfs:label "Allying"@en ;
+    rdfs:comment """
+        A social action of forming an alliance.
+    """@en .
+
+:Rescuing
+    rdf:type owl:Class ;
+    rdfs:subClassOf :SocialAction ;
+    rdfs:label "Rescuing"@en ;
+    rdfs:comment """
+        A social action of saving another
+        from danger.
+        In the Narn: Beleg rescues Turin
+        from the orcs.
+    """@en .
+
+
+# SECTION 2 — ACTION OBJECT PROPERTIES
+
+# hasAgent 
+:hasAgent
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has agent"@en ;
+    rdfs:comment """
+        The character who intentionally performs
+        the action. Every action must have an agent.
+        Example: Turin hasAgent of the killing.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Character .
+
+# hasPatient 
+:hasPatient
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment """
+        The character or thing that is affected
+        by the action.
+        Example: Glaurung is the patient of
+        Turin's killing action.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Character .
+
+# hasInstrument 
+:hasInstrument
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has instrument"@en ;
+    rdfs:comment """
+        The item used by the agent to perform
+        the action.
+        Example: Turin uses Gurthang (sword)
+        as instrument of the killing.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Item .
+
+# hasGoal 
+:hasGoal
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has goal"@en ;
+    rdfs:comment """
+        The intended outcome or purpose of the action.
+        Example: Turin's goal is to free his
+        people from Glaurung's tyranny.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Goal .
+
+# hasResult 
+:hasResult
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    rdfs:comment """
+        The actual outcome of the action,
+        which may differ from the goal.
+        Example: The result of Turin's killing
+        of Glaurung is Nienor's death.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Event .
+
+# isPartOfEvent 
+:isActionInEvent
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "is action in event"@en ;
+    rdfs:comment """
+        An action takes place within a larger event.
+        Example: the Killing action is part of
+        the Battle event.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Event .
+
+# isPerformedAt 
+:isPerformedAt
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "is performed at"@en ;
+    rdfs:comment """
+        The place where the action is performed.
+        Example: Turin's killing of Glaurung
+        is performed at Cabed-en-Aras.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Place .
+
+# causesEvent 
+:causesEvent
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "causes event"@en ;
+    rdfs:comment """
+        An action directly causes an event to occur.
+        Example: Morgoth's Cursing action
+        causes the Curse event.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Event .
+
+# precedes 
+:actionPrecedes
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "action precedes"@en ;
+    rdfs:comment """
+        One action happens before another.
+        Asymmetric and irreflexive.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Action ;
+    rdf:type owl:AsymmetricProperty ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdf:type owl:TransitiveProperty .
+
+:actionFollows
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf :actionPrecedes ;
+    rdfs:label "action follows"@en ;
+    rdfs:comment "Inverse of actionPrecedes."@en ;
+    rdfs:domain :Action ;
+    rdfs:range  :Action .
+
+
+# SECTION 3 — GOAL CLASS
+
+:Goal
+    rdf:type owl:Class ;
+    rdfs:label "Goal"@en ;
+    rdfs:comment """
+        The intended outcome that an agent wants
+        to achieve through an action.
+        Goals may or may not be achieved.
+    """@en .
+
+:AchievedGoal
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Goal ;
+    rdfs:label "Achieved Goal"@en ;
+    rdfs:comment """
+        A goal that was successfully accomplished
+        by the agent.
+    """@en .
+
+:FailedGoal
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Goal ;
+    rdfs:label "Failed Goal"@en ;
+    rdfs:comment """
+        A goal that the agent intended but
+        did not accomplish.
+        In the Narn: Turin's goal to save
+        his family ultimately fails.
+    """@en .
+
+# Goals are disjoint 
+[]  rdf:type owl:AllDisjointClasses ;
+    owl:members ( :AchievedGoal :FailedGoal ) .
+
+# Goal data properties 
+:hasGoalDescription
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has goal description"@en ;
+    rdfs:comment "A textual description of the goal."@en ;
+    rdfs:domain :Goal ;
+    rdfs:range  xsd:string .
+
+:isGoalAchieved
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "is goal achieved"@en ;
+    rdfs:comment "Whether the goal was achieved."@en ;
+    rdfs:domain :Goal ;
+    rdfs:range  xsd:boolean .
+
+
+# SECTION 4 — DATA PROPERTIES FOR ACTIONS
+
+:hasActionName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has action name"@en ;
+    rdfs:comment "The name of the action."@en ;
+    rdfs:domain :Action ;
+    rdfs:range  xsd:string .
+
+:isIntentional
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "is intentional"@en ;
+    rdfs:comment """
+        Whether the action was deliberate.
+        All Actions are intentional by definition,
+        but this can be made explicit.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  xsd:boolean .
+
+:hasMotivation
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has motivation"@en ;
+    rdfs:comment """
+        A textual description of why the agent
+        performed the action.
+    """@en ;
+    rdfs:domain :Action ;
+    rdfs:range  xsd:string .
+
+
+# SECTION 5 — RICH AXIOMS
+
+# Axiom 1: Every Action has an agent 
+:Action
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasAgent ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment """
+        Every action must have at least one agent
+        who performs it intentionally.
+    """@en .
+
+# Axiom 2: Every Action has a place 
+:Action
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :isPerformedAt ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Every action must be performed somewhere."@en .
+
+# Axiom 3: Killing has exactly 1 agent 
+:Killing
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasAgent ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPatient ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment """
+        A Killing has exactly one agent (the killer)
+        and at least one patient (the killed).
+    """@en .
+
+# Axiom 4: Killing uses an instrument 
+:Killing
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasInstrument ;
+        owl:someValuesFrom :Weapon
+    ] ;
+    rdfs:comment """
+        A Killing must use at least one weapon
+        as instrument.
+    """@en .
+
+# Axiom 5: Cursing agent must be powerful 
+:Cursing
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasAgent ;
+        owl:someValuesFrom :Ainur
+    ] ;
+    rdfs:comment """
+        Only Ainur (divine beings) can perform
+        a Cursing action with supernatural power.
+    """@en .
+
+# Axiom 6: Betraying has a patient 
+:Betraying
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPatient ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "A betrayal must have at least one victim."@en .
+
+# Axiom 7: Rescuing has agent and patient 
+:Rescuing
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasAgent ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPatient ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment """
+        A rescue must have a rescuer (agent)
+        and a rescued character (patient).
+    """@en .
+
+# Axiom 8: Deceiving has a verbal agent 
+:Deceiving
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPatient ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:comment "Deceiving must affect at least one patient."@en .
+
+# Axiom 9: Agent ≠ Patient in any action 
+# An agent cannot be their own patient
+# (expressed as property disjointness at individual level)
+:hasAgent owl:propertyDisjointWith :hasPatient .
+
+# Axiom 10: causesEvent is irreflexive 
+:causesEvent
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:comment "An action cannot cause itself."@en .

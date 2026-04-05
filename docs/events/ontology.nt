@@ -1,0 +1,505 @@
+<http://emse.fr/narn/events> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://emse.fr/narn/events> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/places> .
+<http://emse.fr/narn/events> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Defines event classes and temporal relations for story plots.\r\n        Reuses and extends:\r\n        - BBC Event Ontology: http://purl.org/NET/c4dm/event.owl\r\n        - W3C Time Ontology: http://www.w3.org/2006/time\r\n        - Schema.org Event: http://schema.org/Event\r\n        - Allen's Temporal Algebra (KRR Session 5)\r\n    "@en .
+<http://emse.fr/narn/events> <http://www.w3.org/2000/01/rdf-schema#label> "Events Module"@en .
+<http://emse.fr/narn/events> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://purl.org/NET/c4dm/event.owl#> .
+<http://emse.fr/narn/events> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://schema.org/Event> .
+<http://emse.fr/narn/events> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://www.w3.org/2006/time#> .
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#causes
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        One event directly causes another.\r\n        Example: CurseOfMorgoth causes FallOfNargothrond.\r\n        Irreflexive: an event cannot cause itself.\r\n    "@en .
+<http://emse.fr/narn/ontology#causes> <http://www.w3.org/2000/01/rdf-schema#label> "causes"@en .
+# 
+# http://emse.fr/narn/ontology#contains
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isDuring> .
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen di: inverse of isDuring."@en .
+<http://emse.fr/narn/ontology#contains> <http://www.w3.org/2000/01/rdf-schema#label> "contains"@en .
+# 
+# http://emse.fr/narn/ontology#finishes
+<http://emse.fr/narn/ontology#finishes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#finishes> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#finishes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#finishes> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen f: end(X)=end(Y), start(Y)<start(X).\r\n    "@en .
+<http://emse.fr/narn/ontology#finishes> <http://www.w3.org/2000/01/rdf-schema#label> "finishes"@en .
+# 
+# http://emse.fr/narn/ontology#hasAgressor
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#involvesCharacter> .
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/2000/01/rdf-schema#comment> "The character who initiates the event."@en .
+<http://emse.fr/narn/ontology#hasAgressor> <http://www.w3.org/2000/01/rdf-schema#label> "has aggressor"@en .
+# 
+# http://emse.fr/narn/ontology#hasInstant
+<http://emse.fr/narn/ontology#hasInstant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasInstant> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasInstant> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#Instant> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#hasInstant> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Links an event to a specific time point.\r\n        Uses W3C Time Ontology (time:Instant).\r\n        Reference: http://www.w3.org/2006/time#Instant\r\n    "@en .
+<http://emse.fr/narn/ontology#hasInstant> <http://www.w3.org/2000/01/rdf-schema#label> "has instant"@en .
+# 
+# http://emse.fr/narn/ontology#hasParticipant
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#involvesCharacter> .
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/2000/01/rdf-schema#comment> "A character actively takes part in the event."@en .
+<http://emse.fr/narn/ontology#hasParticipant> <http://www.w3.org/2000/01/rdf-schema#label> "has participant"@en .
+# 
+# http://emse.fr/narn/ontology#hasSubEvent
+<http://emse.fr/narn/ontology#hasSubEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasSubEvent> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isPartOfEvent> .
+<http://emse.fr/narn/ontology#hasSubEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "A larger event contains smaller events."@en .
+<http://emse.fr/narn/ontology#hasSubEvent> <http://www.w3.org/2000/01/rdf-schema#label> "has sub-event"@en .
+# 
+# http://emse.fr/narn/ontology#hasTimeInterval
+<http://emse.fr/narn/ontology#hasTimeInterval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasTimeInterval> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasTimeInterval> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#Interval> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#hasTimeInterval> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Links an event to its time interval.\r\n        Uses W3C Time Ontology (time:Interval).\r\n        Reference: http://www.w3.org/2006/time#Interval\r\n    "@en .
+<http://emse.fr/narn/ontology#hasTimeInterval> <http://www.w3.org/2000/01/rdf-schema#label> "has time interval"@en .
+# 
+# http://emse.fr/narn/ontology#hasVictim
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#involvesCharacter> .
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The character harmed or affected by the event.\r\n        In the Narn: Hurin is victim of Morgoth's curse.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasVictim> <http://www.w3.org/2000/01/rdf-schema#label> "has victim"@en .
+# 
+# http://emse.fr/narn/ontology#involvesCharacter
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/NET/c4dm/event.owl#agent> .
+<http://purl.org/NET/c4dm/event.owl#agent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Links an event to a participating character.\r\n        Extends BBC Event Ontology event:agent property.\r\n        Reference: http://purl.org/NET/c4dm/event.owl#agent\r\n    "@en .
+<http://emse.fr/narn/ontology#involvesCharacter> <http://www.w3.org/2000/01/rdf-schema#label> "involves character"@en .
+# 
+# http://emse.fr/narn/ontology#isAfter
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isBefore> .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen bi: inverse of isBefore."@en .
+<http://emse.fr/narn/ontology#isAfter> <http://www.w3.org/2000/01/rdf-schema#label> "is after"@en .
+# 
+# http://emse.fr/narn/ontology#isBefore
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen b: end(X) < start(Y).\r\n        X finishes completely before Y starts.\r\n        Asymmetric and irreflexive.\r\n        Example: BirthOfTurin isBefore BattleOfUnnumberedTears.\r\n    "@en .
+<http://emse.fr/narn/ontology#isBefore> <http://www.w3.org/2000/01/rdf-schema#label> "is before"@en .
+# 
+# http://emse.fr/narn/ontology#isCausedBy
+<http://emse.fr/narn/ontology#isCausedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isCausedBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#causes> .
+<http://emse.fr/narn/ontology#isCausedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse of causes."@en .
+<http://emse.fr/narn/ontology#isCausedBy> <http://www.w3.org/2000/01/rdf-schema#label> "is caused by"@en .
+# 
+# http://emse.fr/narn/ontology#isDuring
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen d: start(Y)<start(X), end(X)<end(Y).\r\n        X is completely within Y's interval.\r\n        Example: Battle isDuring War.\r\n    "@en .
+<http://emse.fr/narn/ontology#isDuring> <http://www.w3.org/2000/01/rdf-schema#label> "is during"@en .
+# 
+# http://emse.fr/narn/ontology#isFinishedBy
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#finishes> .
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen fi: inverse of finishes."@en .
+<http://emse.fr/narn/ontology#isFinishedBy> <http://www.w3.org/2000/01/rdf-schema#label> "is finished by"@en .
+# 
+# http://emse.fr/narn/ontology#isMetBy
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#meets> .
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen mi: inverse of meets."@en .
+<http://emse.fr/narn/ontology#isMetBy> <http://www.w3.org/2000/01/rdf-schema#label> "is met by"@en .
+# 
+# http://emse.fr/narn/ontology#isOverlappedBy
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#overlaps> .
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen oi: inverse of overlaps."@en .
+<http://emse.fr/narn/ontology#isOverlappedBy> <http://www.w3.org/2000/01/rdf-schema#label> "is overlapped by"@en .
+# 
+# http://emse.fr/narn/ontology#isPartOfEvent
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A sub-event is part of a larger event.\r\n        Example: Battle isPartOfEvent War.\r\n        Transitive and irreflexive.\r\n    "@en .
+<http://emse.fr/narn/ontology#isPartOfEvent> <http://www.w3.org/2000/01/rdf-schema#label> "is part of event"@en .
+# 
+# http://emse.fr/narn/ontology#isStartedBy
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#starts> .
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen si: inverse of starts."@en .
+<http://emse.fr/narn/ontology#isStartedBy> <http://www.w3.org/2000/01/rdf-schema#label> "is started by"@en .
+# 
+# http://emse.fr/narn/ontology#meets
+<http://emse.fr/narn/ontology#meets> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#meets> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#meets> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#meets> <http://www.w3.org/2000/01/rdf-schema#comment> "Allen m: end(X) = start(Y)."@en .
+<http://emse.fr/narn/ontology#meets> <http://www.w3.org/2000/01/rdf-schema#label> "meets"@en .
+# 
+# http://emse.fr/narn/ontology#occursAt
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/NET/c4dm/event.owl#place> .
+<http://purl.org/NET/c4dm/event.owl#place> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Place> .
+<http://emse.fr/narn/ontology#Place> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Links an event to the place where it happens.\r\n        Extends BBC Event Ontology event:place property.\r\n        Reference: http://purl.org/NET/c4dm/event.owl#place\r\n    "@en .
+<http://emse.fr/narn/ontology#occursAt> <http://www.w3.org/2000/01/rdf-schema#label> "occurs at"@en .
+# 
+# http://emse.fr/narn/ontology#overlaps
+<http://emse.fr/narn/ontology#overlaps> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#overlaps> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#overlaps> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#overlaps> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen o: start(X)<start(Y), end(X)<end(Y),\r\n        end(X)>start(Y).\r\n    "@en .
+<http://emse.fr/narn/ontology#overlaps> <http://www.w3.org/2000/01/rdf-schema#label> "overlaps"@en .
+# 
+# http://emse.fr/narn/ontology#starts
+<http://emse.fr/narn/ontology#starts> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#starts> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#starts> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#starts> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen s: start(X)=start(Y), end(X)<end(Y).\r\n    "@en .
+<http://emse.fr/narn/ontology#starts> <http://www.w3.org/2000/01/rdf-schema#label> "starts"@en .
+# 
+# http://emse.fr/narn/ontology#temporallyEquals
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#temporallyRelatedTo> .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ReflexiveProperty> .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Allen eq: same start and same end.\r\n        Symmetric, transitive, and reflexive.\r\n    "@en .
+<http://emse.fr/narn/ontology#temporallyEquals> <http://www.w3.org/2000/01/rdf-schema#label> "temporally equals"@en .
+# 
+# http://emse.fr/narn/ontology#temporallyRelatedTo
+<http://emse.fr/narn/ontology#temporallyRelatedTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#temporallyRelatedTo> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#temporallyRelatedTo> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#temporallyRelatedTo> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Most general temporal relation between events.\r\n        All 13 Allen relations are subproperties.\r\n        Reference: Allen's Temporal Algebra (KRR Session 5)\r\n    "@en .
+<http://emse.fr/narn/ontology#temporallyRelatedTo> <http://www.w3.org/2000/01/rdf-schema#label> "temporally related to"@en .
+# 
+# http://emse.fr/narn/ontology#usesItem
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://purl.org/NET/c4dm/event.owl#factor> .
+<http://purl.org/NET/c4dm/event.owl#factor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Item> .
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An item used during the event.\r\n        Extends BBC Event Ontology event:factor.\r\n        Example: SlayingOfGlaurung usesItem Gurthang.\r\n        Reference: http://purl.org/NET/c4dm/event.owl#factor\r\n    "@en .
+<http://emse.fr/narn/ontology#usesItem> <http://www.w3.org/2000/01/rdf-schema#label> "uses item"@en .
+# 
+# http://purl.org/NET/c4dm/event.owl#agent
+# 
+# http://purl.org/NET/c4dm/event.owl#factor
+# 
+# http://purl.org/NET/c4dm/event.owl#place
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#hasDescription
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "A textual description of the event."@en .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#label> "has description"@en .
+# 
+# http://emse.fr/narn/ontology#hasEndDate
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://schema.org/endDate> .
+<http://schema.org/endDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The date/time when the event ends.\r\n        Extends schema:endDate.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasEndDate> <http://www.w3.org/2000/01/rdf-schema#label> "has end date"@en .
+# 
+# http://emse.fr/narn/ontology#hasEventName
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the event."@en .
+<http://emse.fr/narn/ontology#hasEventName> <http://www.w3.org/2000/01/rdf-schema#label> "has event name"@en .
+# 
+# http://emse.fr/narn/ontology#hasStartDate
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://schema.org/startDate> .
+<http://schema.org/startDate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The date/time when the event starts.\r\n        Extends schema:startDate.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasStartDate> <http://www.w3.org/2000/01/rdf-schema#label> "has start date"@en .
+# 
+# http://schema.org/endDate
+# 
+# http://schema.org/startDate
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#Alliance
+<http://emse.fr/narn/ontology#Alliance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Alliance> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PoliticalEvent> .
+<http://emse.fr/narn/ontology#Alliance> <http://www.w3.org/2000/01/rdf-schema#comment> "Two or more groups agree to cooperate."@en .
+<http://emse.fr/narn/ontology#Alliance> <http://www.w3.org/2000/01/rdf-schema#label> "Alliance"@en .
+# 
+# http://emse.fr/narn/ontology#Ambush
+<http://emse.fr/narn/ontology#Ambush> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Ambush> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MilitaryEvent> .
+<http://emse.fr/narn/ontology#Ambush> <http://www.w3.org/2000/01/rdf-schema#comment> "A surprise attack."@en .
+<http://emse.fr/narn/ontology#Ambush> <http://www.w3.org/2000/01/rdf-schema#label> "Ambush"@en .
+# 
+# http://emse.fr/narn/ontology#Artefact
+<http://emse.fr/narn/ontology#Artefact> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Artefact> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Item> .
+<http://emse.fr/narn/ontology#Artefact> <http://www.w3.org/2000/01/rdf-schema#comment> "A significant object with special meaning."@en .
+<http://emse.fr/narn/ontology#Artefact> <http://www.w3.org/2000/01/rdf-schema#label> "Artefact"@en .
+# 
+# http://emse.fr/narn/ontology#Battle
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MilitaryEvent> .
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#minCardinality> "2"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid1 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasParticipant> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A direct armed confrontation.\r\n        In the Narn: Battle of Unnumbered Tears.\r\n        Axiom: involves at least 2 participants.\r\n    "@en .
+<http://emse.fr/narn/ontology#Battle> <http://www.w3.org/2000/01/rdf-schema#label> "Battle"@en .
+# 
+# http://emse.fr/narn/ontology#Betrayal
+<http://emse.fr/narn/ontology#Betrayal> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Betrayal> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PoliticalEvent> .
+<http://emse.fr/narn/ontology#Betrayal> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character breaks trust with another.\r\n        In the Narn: Mim betrays Turin to the Orcs.\r\n    "@en .
+<http://emse.fr/narn/ontology#Betrayal> <http://www.w3.org/2000/01/rdf-schema#label> "Betrayal"@en .
+# 
+# http://emse.fr/narn/ontology#Birth
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid2 .
+_:genid2 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid2 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasVictim> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character is born.\r\n        Axiom: involves exactly 1 character.\r\n    "@en .
+<http://emse.fr/narn/ontology#Birth> <http://www.w3.org/2000/01/rdf-schema#label> "Birth"@en .
+# 
+# http://emse.fr/narn/ontology#Capture
+<http://emse.fr/narn/ontology#Capture> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Capture> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Capture> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character is taken prisoner.\r\n        In the Narn: capture of Hurin by Morgoth.\r\n    "@en .
+<http://emse.fr/narn/ontology#Capture> <http://www.w3.org/2000/01/rdf-schema#label> "Capture"@en .
+# 
+# http://emse.fr/narn/ontology#Character
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A being who participates in events.\r\n        Full definition in social module.\r\n    "@en .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#label> "Character"@en .
+# 
+# http://emse.fr/narn/ontology#Curse
+<http://emse.fr/narn/ontology#Curse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Curse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Curse> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A supernatural curse placed on a character.\r\n        In the Narn: Morgoth curses Hurin's family.\r\n    "@en .
+<http://emse.fr/narn/ontology#Curse> <http://www.w3.org/2000/01/rdf-schema#label> "Curse"@en .
+# 
+# http://emse.fr/narn/ontology#Death
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid3 .
+_:genid3 <http://www.w3.org/2002/07/owl#cardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid3 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasVictim> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character dies.\r\n        In the Narn: death of Turin, death of Nienor.\r\n        Axiom: involves exactly 1 character.\r\n    "@en .
+<http://emse.fr/narn/ontology#Death> <http://www.w3.org/2000/01/rdf-schema#label> "Death"@en .
+# 
+# http://emse.fr/narn/ontology#Destruction
+<http://emse.fr/narn/ontology#Destruction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Destruction> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#NaturalEvent> .
+<http://emse.fr/narn/ontology#Destruction> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A place is destroyed.\r\n        In the Narn: destruction of Nargothrond.\r\n    "@en .
+<http://emse.fr/narn/ontology#Destruction> <http://www.w3.org/2000/01/rdf-schema#label> "Destruction"@en .
+# 
+# http://emse.fr/narn/ontology#Escape
+<http://emse.fr/narn/ontology#Escape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Escape> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#JourneyEvent> .
+<http://emse.fr/narn/ontology#Escape> <http://www.w3.org/2000/01/rdf-schema#comment> "A character flees from danger."@en .
+<http://emse.fr/narn/ontology#Escape> <http://www.w3.org/2000/01/rdf-schema#label> "Escape"@en .
+# 
+# http://emse.fr/narn/ontology#Event
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://purl.org/NET/c4dm/event.owl#Event> .
+<http://purl.org/NET/c4dm/event.owl#Event> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://schema.org/Event> .
+<http://schema.org/Event> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid4 .
+_:genid4 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid4 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#occursAt> .
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid5 .
+_:genid5 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid5 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasEventName> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Something that happens at a time and place,\r\n        possibly involving characters.\r\n        Extends BBC Event Ontology (event:Event)\r\n        and Schema.org Event (schema:Event).\r\n        Reference: http://purl.org/NET/c4dm/event.owl#Event\r\n    "@en .
+<http://emse.fr/narn/ontology#Event> <http://www.w3.org/2000/01/rdf-schema#label> "Event"@en .
+# 
+# http://emse.fr/narn/ontology#Exile
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#JourneyEvent> .
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character is forced to leave home.\r\n        In the Narn: exile of Turin from Doriath.\r\n    "@en .
+<http://emse.fr/narn/ontology#Exile> <http://www.w3.org/2000/01/rdf-schema#label> "Exile"@en .
+# 
+# http://emse.fr/narn/ontology#Item
+<http://emse.fr/narn/ontology#Item> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Item> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An object used in events or actions.\r\n        Extends BBC event:factor concept.\r\n    "@en .
+<http://emse.fr/narn/ontology#Item> <http://www.w3.org/2000/01/rdf-schema#label> "Item"@en .
+# 
+# http://emse.fr/narn/ontology#JourneyEvent
+<http://emse.fr/narn/ontology#JourneyEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#JourneyEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#JourneyEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An event involving travel from one place to another.\r\n        Examples: exile, quest, escape.\r\n    "@en .
+<http://emse.fr/narn/ontology#JourneyEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Journey Event"@en .
+# 
+# http://emse.fr/narn/ontology#Marriage
+<http://emse.fr/narn/ontology#Marriage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Marriage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Marriage> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid6 .
+_:genid6 <http://www.w3.org/2002/07/owl#cardinality> "2"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid6 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasParticipant> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Marriage> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters marry.\r\n        Axiom: involves exactly 2 participants.\r\n    "@en .
+<http://emse.fr/narn/ontology#Marriage> <http://www.w3.org/2000/01/rdf-schema#label> "Marriage"@en .
+# 
+# http://emse.fr/narn/ontology#Meeting
+<http://emse.fr/narn/ontology#Meeting> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Meeting> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#PersonalEvent> .
+<http://emse.fr/narn/ontology#Meeting> <http://www.w3.org/2000/01/rdf-schema#comment> "Two or more characters encounter each other."@en .
+<http://emse.fr/narn/ontology#Meeting> <http://www.w3.org/2000/01/rdf-schema#label> "Meeting"@en .
+# 
+# http://emse.fr/narn/ontology#MilitaryEvent
+<http://emse.fr/narn/ontology#MilitaryEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#MilitaryEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#MilitaryEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An event involving armed conflict.\r\n        Examples: battles, sieges, wars.\r\n    "@en .
+<http://emse.fr/narn/ontology#MilitaryEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Military Event"@en .
+# 
+# http://emse.fr/narn/ontology#NaturalEvent
+<http://emse.fr/narn/ontology#NaturalEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#NaturalEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#NaturalEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An event caused by nature or supernatural forces.\r\n        Examples: destruction of a city, flood, curse.\r\n    "@en .
+<http://emse.fr/narn/ontology#NaturalEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Natural Event"@en .
+# 
+# http://emse.fr/narn/ontology#PersonalEvent
+<http://emse.fr/narn/ontology#PersonalEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#PersonalEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#PersonalEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An event happening to specific characters personally.\r\n        Examples: birth, death, marriage, exile.\r\n    "@en .
+<http://emse.fr/narn/ontology#PersonalEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Personal Event"@en .
+# 
+# http://emse.fr/narn/ontology#Place
+# 
+# http://emse.fr/narn/ontology#PoliticalEvent
+<http://emse.fr/narn/ontology#PoliticalEvent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#PoliticalEvent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Event> .
+<http://emse.fr/narn/ontology#PoliticalEvent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An event related to power or alliances.\r\n        Examples: treaty, coronation, betrayal.\r\n    "@en .
+<http://emse.fr/narn/ontology#PoliticalEvent> <http://www.w3.org/2000/01/rdf-schema#label> "Political Event"@en .
+# 
+# http://emse.fr/narn/ontology#Quest
+<http://emse.fr/narn/ontology#Quest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Quest> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#JourneyEvent> .
+<http://emse.fr/narn/ontology#Quest> <http://www.w3.org/2000/01/rdf-schema#comment> "A purposeful journey to achieve a goal."@en .
+<http://emse.fr/narn/ontology#Quest> <http://www.w3.org/2000/01/rdf-schema#label> "Quest"@en .
+# 
+# http://emse.fr/narn/ontology#Siege
+<http://emse.fr/narn/ontology#Siege> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Siege> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MilitaryEvent> .
+<http://emse.fr/narn/ontology#Siege> <http://www.w3.org/2000/01/rdf-schema#comment> "One side surrounds a fortified place."@en .
+<http://emse.fr/narn/ontology#Siege> <http://www.w3.org/2000/01/rdf-schema#label> "Siege"@en .
+# 
+# http://emse.fr/narn/ontology#War
+<http://emse.fr/narn/ontology#War> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#War> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MilitaryEvent> .
+<http://emse.fr/narn/ontology#War> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid7 .
+_:genid7 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://emse.fr/narn/ontology#Battle> .
+_:genid7 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasSubEvent> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#War> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A prolonged armed conflict.\r\n        Axiom: must contain at least one Battle.\r\n    "@en .
+<http://emse.fr/narn/ontology#War> <http://www.w3.org/2000/01/rdf-schema#label> "War"@en .
+# 
+# http://emse.fr/narn/ontology#Weapon
+<http://emse.fr/narn/ontology#Weapon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Weapon> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Item> .
+<http://emse.fr/narn/ontology#Weapon> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An item used for fighting.\r\n        In the Narn: Gurthang (Turin's black sword).\r\n    "@en .
+<http://emse.fr/narn/ontology#Weapon> <http://www.w3.org/2000/01/rdf-schema#label> "Weapon"@en .
+# 
+# http://purl.org/NET/c4dm/event.owl#Event
+# 
+# http://schema.org/Event
+# 
+# http://www.w3.org/2006/time#Instant
+# 
+# http://www.w3.org/2006/time#Interval
+# 
+# 
+# 
+# #################################################################
+# #
+# #    General axioms
+# #
+# #################################################################
+# 
+# 
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid8 <http://www.w3.org/2002/07/owl#members> _:genid13 .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid10 .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid9 .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#PoliticalEvent> .
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#PersonalEvent> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#NaturalEvent> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#MilitaryEvent> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#JourneyEvent> .
+_:genid13 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

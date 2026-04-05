@@ -1,0 +1,844 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://emse.fr/narn/plot#"
+     xml:base="http://emse.fr/narn/plot"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://emse.fr/narn/plot">
+        <owl:imports rdf:resource="http://emse.fr/narn/events"/>
+        <owl:imports rdf:resource="http://emse.fr/narn/social"/>
+        <rdfs:comment xml:lang="en">
+        Defines the narrative and literary structure of a story.
+        Models stories, chapters, narrative elements such as
+        climax, resolution, plot twists, and foreshadowing.
+        Applied to the Narn i Chin Hurin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Plot Structure Module</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2002/07/owl#minCardinality -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2002/07/owl#minCardinality"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#gYear -->
+
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#gYear"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://emse.fr/narn/ontology#conflictInvolves -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#conflictInvolves">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Conflict"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Character"/>
+        <rdfs:comment xml:lang="en">A conflict involves one or more characters.</rdfs:comment>
+        <rdfs:label xml:lang="en">conflict involves</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#describesEvent -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#describesEvent">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:comment xml:lang="en">
+        A story part or narrative element describes
+        a specific event in the story world.
+        Example: theClimaxScene describesEvent
+        slayingOfGlaurung.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">describes event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#endsWith -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#endsWith">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:comment xml:lang="en">
+        The event that ends the story.
+        Example: Narn endsWith DeathOfTurin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">ends with</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#featuresCharacter -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#featuresCharacter">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Character"/>
+        <rdfs:comment xml:lang="en">
+        A story part or scene features a specific character.
+        Example: Chapter3 featuresCharacter Turin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">features character</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#foreshadows -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#foreshadows">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Foreshadowing"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:comment xml:lang="en">
+        A narrative element hints at a future event.
+        Example: MorgothsCurse foreshadows
+        DeathOfTurin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">foreshadows</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasAntagonist -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasAntagonist">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Character"/>
+        <rdfs:comment xml:lang="en">
+        The main opposing character of the story.
+        Example: Narn hasAntagonist Morgoth.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has antagonist</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasNarrativeElement -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasNarrativeElement">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        A story or story part contains a narrative element.
+        Example: Narn hasNarrativeElement theClimax.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has narrative element</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasNarrator -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasNarrator">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Character"/>
+        <rdfs:comment xml:lang="en">
+        The voice that tells the story.
+        Can be a character or an external narrator.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has narrator</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasNextPart -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasNextPart">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">
+        Ordering relation between story parts.
+        Example: Chapter1 hasNextPart Chapter2.
+        Asymmetric: if A hasNextPart B then B
+        cannot hasNextPart A.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has next part</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasPreviousPart -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasPreviousPart">
+        <owl:inverseOf rdf:resource="http://emse.fr/narn/ontology#hasNextPart"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">Inverse of hasNextPart.</rdfs:comment>
+        <rdfs:label xml:lang="en">has previous part</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasStoryPart -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasStoryPart">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">
+        A story is divided into parts (chapters, acts...).
+        Example: Narn hasStoryPart Chapter1.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has story part</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasprotagonist -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#hasprotagonist">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Character"/>
+        <rdfs:comment xml:lang="en">
+        The main character of the story.
+        Example: Narn hasProtagonist Turin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">has protagonist</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#isDescribedIn -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#isDescribedIn">
+        <owl:inverseOf rdf:resource="http://emse.fr/narn/ontology#describesEvent"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">An event is described in a story part.</rdfs:comment>
+        <rdfs:label xml:lang="en">is described in</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#isNarrativeElementOf -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#isNarrativeElementOf">
+        <owl:inverseOf rdf:resource="http://emse.fr/narn/ontology#hasNarrativeElement"/>
+        <rdfs:comment xml:lang="en">A narrative element belongs to a story.</rdfs:comment>
+        <rdfs:label xml:lang="en">is narrative element of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#isPartOfStory -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#isPartOfStory">
+        <owl:inverseOf rdf:resource="http://emse.fr/narn/ontology#hasStoryPart"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:comment xml:lang="en">A story part belongs to a story.</rdfs:comment>
+        <rdfs:label xml:lang="en">is part of story</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#reveals -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#reveals">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#PlotTwist"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:comment xml:lang="en">
+        A plot twist reveals a previously unknown fact.
+        Example: theTwist reveals
+        NienorIsTurinsSister.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">reveals</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#startsWith -->
+
+
+    <owl:ObjectProperty rdf:about="http://emse.fr/narn/ontology#startsWith">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://emse.fr/narn/ontology#Event"/>
+        <rdfs:comment xml:lang="en">
+        The event that starts the story.
+        Example: Narn startsWith CaptureOfHurin.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">starts with</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasChapterNumber -->
+
+
+    <owl:DatatypeProperty rdf:about="http://emse.fr/narn/ontology#hasChapterNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Chapter"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">The sequential number of a chapter.</rdfs:comment>
+        <rdfs:label xml:lang="en">has chapter number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasThemeDescription -->
+
+
+    <owl:DatatypeProperty rdf:about="http://emse.fr/narn/ontology#hasThemeDescription">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Theme"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">A textual description of a story theme.</rdfs:comment>
+        <rdfs:label xml:lang="en">has theme description</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#hasTitle -->
+
+
+    <owl:DatatypeProperty rdf:about="http://emse.fr/narn/ontology#hasTitle">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The title of the story or story part.</rdfs:comment>
+        <rdfs:label xml:lang="en">has title</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#isFiction -->
+
+
+    <owl:DatatypeProperty rdf:about="http://emse.fr/narn/ontology#isFiction">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">
+        Whether the story is fictional or
+        based on real events.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">is fiction</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#publicationYear -->
+
+
+    <owl:DatatypeProperty rdf:about="http://emse.fr/narn/ontology#publicationYear">
+        <rdfs:domain rdf:resource="http://emse.fr/narn/ontology#Story"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+        <rdfs:comment xml:lang="en">The year the story was published.</rdfs:comment>
+        <rdfs:label xml:lang="en">publication year</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Act -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Act">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">
+        A major narrative division, typically used
+        in dramatic works. Stories often have 3 or 5 acts.
+        Act 1 = Setup, Act 2 = Confrontation,
+        Act 3 = Resolution.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Act</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Chapter -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Chapter">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#hasChapterNumber"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">
+        A major named division of a story.
+        A Story is divided into Chapters.
+        Example: &apos;Of Turin Turambar&apos; is a chapter.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">Every chapter has exactly one chapter number.</rdfs:comment>
+        <rdfs:label xml:lang="en">Chapter</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Character -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Character"/>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Climax -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Climax">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        The most intense and decisive moment of the story.
+        The turning point after which the resolution begins.
+        In the Narn: Turin&apos;s slaying of Glaurung the dragon.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Climax</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Conflict -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Conflict">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        A struggle between opposing forces in the story.
+        Can be internal (character vs self) or
+        external (character vs character/world).
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Conflict</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Epilogue -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Epilogue">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">
+        The concluding section of a story after
+        the main narrative ends.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Epilogue</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Event -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Event"/>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Exposition -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Exposition">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        The part of the story that introduces the setting,
+        characters, and background information.
+        In the Narn: introduction of Hurin&apos;s family and
+        the world of Beleriand.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Exposition</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#ExternalConflict -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#ExternalConflict">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#Conflict"/>
+        <owl:disjointWith rdf:resource="http://emse.fr/narn/ontology#InternalConflict"/>
+        <rdfs:comment xml:lang="en">
+        A conflict between a character and
+        an outside force (another character, society, nature).
+        In the Narn: Turin vs Morgoth&apos;s curse.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">External Conflict</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#FallingAction -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#FallingAction">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        Events following the climax that lead
+        toward the resolution.
+        In the Narn: the death of Nienor after
+        Glaurung&apos;s spell is broken.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Falling Action</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Flashback -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Flashback">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        A narrative technique where the story
+        returns to earlier events.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Flashback</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Foreshadowing -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Foreshadowing">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#foreshadows"/>
+                <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">
+        A narrative device that hints at future events.
+        In the Narn: Morgoth&apos;s curse foreshadows
+        all the tragedies of Turin&apos;s life.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">
+        Every foreshadowing element must point
+        to at least one future event.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Foreshadowing</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#InternalConflict -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#InternalConflict">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#Conflict"/>
+        <rdfs:comment xml:lang="en">
+        A conflict within a character&apos;s own mind.
+        In the Narn: Turin&apos;s pride and refusal
+        to accept help or guidance.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Internal Conflict</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#NarrativeElement -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#NarrativeElement">
+        <rdfs:comment xml:lang="en">
+        A literary or structural element of a story
+        from the narrator&apos;s point of view.
+        Examples: climax, resolution, foreshadowing.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Narrative Element</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#PlotTwist -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#PlotTwist">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#reveals"/>
+                <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">
+        A sudden unexpected development that
+        changes the direction of the story.
+        In the Narn: the revelation that Nienor
+        is Turin&apos;s sister.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">Every plot twist must reveal at least one event.</rdfs:comment>
+        <rdfs:label xml:lang="en">Plot Twist</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Prologue -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Prologue">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:comment xml:lang="en">
+        The introductory section of a story that
+        sets the context before the main narrative begins.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Prologue</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Resolution -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Resolution">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        The final outcome of the story where
+        conflicts are resolved.
+        In the Narn: Turin&apos;s suicide with his
+        cursed sword Gurthang.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Resolution</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#RisingAction -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#RisingAction">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        A series of events that build tension and
+        lead toward the climax of the story.
+        In the Narn: Turin&apos;s various exiles and adventures
+        building toward the fall of Nargothrond.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Rising Action</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Scene -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Scene">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#StoryPart"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#describesEvent"/>
+                <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">
+        A short narrative unit within a chapter or act,
+        set at a specific time and place.
+        A Scene describes one or more events.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">Every scene must describe at least one event.</rdfs:comment>
+        <rdfs:label xml:lang="en">Scene</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Story -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Story">
+        <rdfs:subClassOf rdf:resource="http://org.semanticweb.owlapi/error#Error1"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#hasNarrativeElement"/>
+                <owl:someValuesFrom rdf:resource="http://emse.fr/narn/ontology#Climax"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#hasNarrativeElement"/>
+                <owl:someValuesFrom rdf:resource="http://emse.fr/narn/ontology#Resolution"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#endsWith"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#startsWith"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://emse.fr/narn/ontology#hasTitle"/>
+                <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">
+        A complete narrative work with a beginning, middle and end.
+        Contains narrative elements, characters, and events.
+        Example: The Narn i Chin Hurin is a Story.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">
+        Every story has exactly one starting event
+        and exactly one ending event.
+    </rdfs:comment>
+        <rdfs:comment xml:lang="en">Every story must have a resolution.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Every story must have at least one climax.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Every story must have at least one protagonist.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Every story must have at least one title.</rdfs:comment>
+        <rdfs:label xml:lang="en">Story</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#StoryPart -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#StoryPart">
+        <rdfs:comment xml:lang="en">
+        A division or segment of a story.
+        All structural parts (chapters, acts, scenes)
+        are subclasses of StoryPart.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Story Part</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://emse.fr/narn/ontology#Theme -->
+
+
+    <owl:Class rdf:about="http://emse.fr/narn/ontology#Theme">
+        <rdfs:subClassOf rdf:resource="http://emse.fr/narn/ontology#NarrativeElement"/>
+        <rdfs:comment xml:lang="en">
+        A central idea or message of the story.
+        In the Narn: fate vs free will, pride,
+        the consequences of a curse.
+    </rdfs:comment>
+        <rdfs:label xml:lang="en">Theme</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://org.semanticweb.owlapi/error#Error1 -->
+
+
+    <owl:Class rdf:about="http://org.semanticweb.owlapi/error#Error1"/>
+    <rdf:Description>
+        <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Act"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Chapter"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Epilogue"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Prologue"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Scene"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Climax"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Exposition"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#FallingAction"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#Resolution"/>
+            <rdf:Description rdf:about="http://emse.fr/narn/ontology#RisingAction"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/ -->
+
+

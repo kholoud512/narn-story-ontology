@@ -1,0 +1,524 @@
+@prefix : <http://emse.fr/narn/social#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://emse.fr/narn/social#> .
+
+<http://emse.fr/narn/social> rdf:type owl:Ontology ;
+                              owl:imports <http://emse.fr/narn/places> ;
+                              rdfs:comment """
+        Defines character types, family relations,
+        and social relations for story plot modelling.
+        Applied to the Narn i Chin Hurin.
+    """@en ;
+                              rdfs:label "Social Relations Module"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#hasAncestor
+<http://emse.fr/narn/ontology#hasAncestor> rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                           rdf:type owl:AsymmetricProperty ,
+                                                    owl:TransitiveProperty ,
+                                                    owl:IrreflexiveProperty ;
+                                           rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                           rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                           rdfs:comment """
+        Transitive closure of hasParent.
+        If A hasParent B and B hasParent C,
+        then A hasAncestor C.
+    """@en ;
+                                           rdfs:label "has ancestor"@en .
+
+
+###  http://emse.fr/narn/ontology#hasChild
+<http://emse.fr/narn/ontology#hasChild> rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                        owl:inverseOf <http://emse.fr/narn/ontology#hasParent> ;
+                                        rdf:type owl:AsymmetricProperty ,
+                                                 owl:IrreflexiveProperty ;
+                                        rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                        rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                        rdfs:comment """
+        A character has a child.
+        Example: Hurin hasChild Turin.
+    """@en ;
+                                        rdfs:label "has child"@en .
+
+
+###  http://emse.fr/narn/ontology#hasDescendant
+<http://emse.fr/narn/ontology#hasDescendant> rdf:type owl:ObjectProperty ;
+                                             rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                             owl:inverseOf <http://emse.fr/narn/ontology#hasAncestor> ;
+                                             rdf:type owl:TransitiveProperty ,
+                                                      owl:IrreflexiveProperty ;
+                                             rdfs:comment "Inverse of hasAncestor."@en ;
+                                             rdfs:label "has descendant"@en .
+
+
+###  http://emse.fr/narn/ontology#hasFamilyRelationWith
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> rdf:type owl:ObjectProperty ,
+                                                              owl:SymmetricProperty ;
+                                                     rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                                     rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                                     rdfs:comment "The most general family relation between characters."@en ;
+                                                     rdfs:label "has family relation with"@en .
+
+
+###  http://emse.fr/narn/ontology#hasFather
+<http://emse.fr/narn/ontology#hasFather> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasParent> ;
+                                         rdf:type owl:FunctionalProperty ,
+                                                  owl:IrreflexiveProperty ;
+                                         owl:propertyDisjointWith <http://emse.fr/narn/ontology#hasMother> ;
+                                         rdfs:comment "A character's father."@en ;
+                                         rdfs:label "has father"@en .
+
+
+###  http://emse.fr/narn/ontology#hasMother
+<http://emse.fr/narn/ontology#hasMother> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasParent> ;
+                                         rdf:type owl:FunctionalProperty ,
+                                                  owl:IrreflexiveProperty ;
+                                         rdfs:comment "A character's mother."@en ;
+                                         rdfs:label "has mother"@en .
+
+
+###  http://emse.fr/narn/ontology#hasParent
+<http://emse.fr/narn/ontology#hasParent> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                         rdf:type owl:AsymmetricProperty ,
+                                                  owl:IrreflexiveProperty ;
+                                         rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                         rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                         rdfs:comment """
+        A character has a parent.
+        Example: Turin hasParent Hurin.
+    """@en ;
+                                         rdfs:label "has parent"@en .
+
+
+###  http://emse.fr/narn/ontology#hasRelative
+<http://emse.fr/narn/ontology#hasRelative> rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                           rdf:type owl:SymmetricProperty ;
+                                           rdfs:comment """
+        Two characters are related by family in any way.
+        Symmetric and the most general family relation.
+    """@en ;
+                                           rdfs:label "has relative"@en .
+
+
+###  http://emse.fr/narn/ontology#hasSibling
+<http://emse.fr/narn/ontology#hasSibling> rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                          rdf:type owl:SymmetricProperty ,
+                                                   owl:IrreflexiveProperty ;
+                                          rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                          rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                          rdfs:comment """
+        Two characters are siblings if they share at least one parent.
+        Symmetric and irreflexive.
+    """@en ,
+                                                       """
+        Two characters share at least one parent.
+        Example: Turin hasSibling Nienor.
+        Symmetric: if A hasSibling B then B hasSibling A.
+    """@en ;
+                                          rdfs:label "has sibling"@en .
+
+
+###  http://emse.fr/narn/ontology#hasSocialRelationWith
+<http://emse.fr/narn/ontology#hasSocialRelationWith> rdf:type owl:ObjectProperty ;
+                                                     rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                                     rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                                     rdfs:comment """
+        The most general social relation between characters.
+        All specific social relations are subproperties.
+    """@en ;
+                                                     rdfs:label "has social relation with"@en .
+
+
+###  http://emse.fr/narn/ontology#hasSpouse
+<http://emse.fr/narn/ontology#hasSpouse> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasFamilyRelationWith> ;
+                                         rdf:type owl:SymmetricProperty ,
+                                                  owl:IrreflexiveProperty ;
+                                         rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                         rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                         rdfs:comment """
+        Two characters are married to each other.
+        Symmetric: if A hasSpouse B then B hasSpouse A.
+    """@en ;
+                                         rdfs:label "has spouse"@en .
+
+
+###  http://emse.fr/narn/ontology#isAllyOf
+<http://emse.fr/narn/ontology#isAllyOf> rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                        rdf:type owl:SymmetricProperty ,
+                                                 owl:IrreflexiveProperty ;
+                                        owl:propertyDisjointWith <http://emse.fr/narn/ontology#isEnemyOf> ;
+                                        rdfs:comment """
+        Two characters or groups cooperate together.
+        Symmetric: if A isAllyOf B then B isAllyOf A.
+        Example: Turin isAllyOf Beleg.
+    """@en ;
+                                        rdfs:label "is ally of"@en .
+
+
+###  http://emse.fr/narn/ontology#isBetrayedBy
+<http://emse.fr/narn/ontology#isBetrayedBy> rdf:type owl:ObjectProperty ;
+                                            rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                            owl:inverseOf <http://emse.fr/narn/ontology#isBetrayerOf> ;
+                                            rdfs:comment "Inverse of isBetrayerOf."@en ;
+                                            rdfs:label "is betrayed by"@en .
+
+
+###  http://emse.fr/narn/ontology#isBetrayerOf
+<http://emse.fr/narn/ontology#isBetrayerOf> rdf:type owl:ObjectProperty ;
+                                            rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                            rdf:type owl:AsymmetricProperty ,
+                                                     owl:IrreflexiveProperty ;
+                                            rdfs:comment """
+        A character has betrayed another.
+        Example: Mim isBetrayerOf Turin.
+    """@en ;
+                                            rdfs:label "is betrayer of"@en .
+
+
+###  http://emse.fr/narn/ontology#isCaptiveOf
+<http://emse.fr/narn/ontology#isCaptiveOf> rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                           owl:inverseOf <http://emse.fr/narn/ontology#isCaptorOf> ;
+                                           rdf:type owl:AsymmetricProperty ,
+                                                    owl:IrreflexiveProperty ;
+                                           rdfs:comment """
+        A character is held prisoner by another.
+        Example: Hurin isCaptiveOf Morgoth.
+    """@en ;
+                                           rdfs:label "is captive of"@en .
+
+
+###  http://emse.fr/narn/ontology#isCaptorOf
+<http://emse.fr/narn/ontology#isCaptorOf> rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                          rdf:type owl:AsymmetricProperty ,
+                                                   owl:IrreflexiveProperty ;
+                                          rdfs:comment """
+        A character holds another prisoner.
+        Example: Morgoth isCaptorOf Hurin.
+    """@en ;
+                                          rdfs:label "is captor of"@en .
+
+
+###  http://emse.fr/narn/ontology#isEnemyOf
+<http://emse.fr/narn/ontology#isEnemyOf> rdf:type owl:ObjectProperty ;
+                                         rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                         rdf:type owl:SymmetricProperty ,
+                                                  owl:IrreflexiveProperty ;
+                                         rdfs:comment """
+        Two characters are in opposition to each other.
+        Symmetric: if A isEnemyOf B then B isEnemyOf A.
+        Example: Turin isEnemyOf Morgoth.
+    """@en ;
+                                         rdfs:label "is enemy of"@en .
+
+
+###  http://emse.fr/narn/ontology#isFriendOf
+<http://emse.fr/narn/ontology#isFriendOf> rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                          rdf:type owl:SymmetricProperty ,
+                                                   owl:IrreflexiveProperty ;
+                                          rdfs:comment """
+        Two characters have a friendly relationship.
+        Symmetric.
+        Example: Turin isFriendOf Beleg.
+    """@en ;
+                                          rdfs:label "is friend of"@en .
+
+
+###  http://emse.fr/narn/ontology#isLocatedAt
+<http://emse.fr/narn/ontology#isLocatedAt> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                           rdfs:range <http://emse.fr/narn/ontology#Place> ;
+                                           rdfs:comment """
+        Where a character currently is during an event.
+        Example: Turin isLocatedAt Brethil.
+    """@en ;
+                                           rdfs:label "is located at"@en .
+
+
+###  http://emse.fr/narn/ontology#isLordOf
+<http://emse.fr/narn/ontology#isLordOf> rdf:type owl:ObjectProperty ;
+                                        rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                        rdf:type owl:AsymmetricProperty ,
+                                                 owl:IrreflexiveProperty ;
+                                        owl:propertyDisjointWith <http://emse.fr/narn/ontology#isVassalOf> ;
+                                        rdfs:comment """
+        A character holds authority over another.
+        Example: Thingol isLordOf the elves of Doriath.
+    """@en ;
+                                        rdfs:label "is lord of"@en .
+
+
+###  http://emse.fr/narn/ontology#isMentorOf
+<http://emse.fr/narn/ontology#isMentorOf> rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                          rdf:type owl:AsymmetricProperty ,
+                                                   owl:IrreflexiveProperty ;
+                                          rdfs:comment """
+        A character guides or teaches another.
+        Example: Beleg isMentorOf Turin.
+    """@en ;
+                                          rdfs:label "is mentor of"@en .
+
+
+###  http://emse.fr/narn/ontology#isStudentOf
+<http://emse.fr/narn/ontology#isStudentOf> rdf:type owl:ObjectProperty ;
+                                           rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                           owl:inverseOf <http://emse.fr/narn/ontology#isMentorOf> ;
+                                           rdf:type owl:AsymmetricProperty ,
+                                                    owl:IrreflexiveProperty ;
+                                           rdfs:comment "Inverse of isMentorOf."@en ;
+                                           rdfs:label "is student of"@en .
+
+
+###  http://emse.fr/narn/ontology#isVassalOf
+<http://emse.fr/narn/ontology#isVassalOf> rdf:type owl:ObjectProperty ;
+                                          rdfs:subPropertyOf <http://emse.fr/narn/ontology#hasSocialRelationWith> ;
+                                          owl:inverseOf <http://emse.fr/narn/ontology#isLordOf> ;
+                                          rdf:type owl:AsymmetricProperty ,
+                                                   owl:IrreflexiveProperty ;
+                                          rdfs:comment """
+        A character serves and owes loyalty to another.
+        Example: Beleg isVassalOf Thingol.
+    """@en ;
+                                          rdfs:label "is vassal of"@en .
+
+
+###  http://emse.fr/narn/ontology#livesAt
+<http://emse.fr/narn/ontology#livesAt> rdf:type owl:ObjectProperty ,
+                                                owl:FunctionalProperty ;
+                                       rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                       rdfs:range <http://emse.fr/narn/ontology#Place> ;
+                                       rdfs:comment """
+        A character has exactly one home at a time.
+    """@en ,
+                                                    """
+        A character's home or current location.
+        Example: Turin livesAt Nargothrond.
+    """@en ;
+                                       rdfs:label "lives at"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#hasAlias
+<http://emse.fr/narn/ontology#hasAlias> rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                        rdfs:range xsd:string ;
+                                        rdfs:comment """
+        An alternative name or nickname of the character.
+        Example: Turin was also called Neithan, Agarwaen,
+        Turambar, Mormegil.
+    """@en ;
+                                        rdfs:label "has alias"@en .
+
+
+###  http://emse.fr/narn/ontology#hasDescription
+<http://emse.fr/narn/ontology#hasDescription> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                              rdfs:range xsd:string ;
+                                              rdfs:comment "A textual description of the character."@en ;
+                                              rdfs:label "has description"@en .
+
+
+###  http://emse.fr/narn/ontology#hasGender
+<http://emse.fr/narn/ontology#hasGender> rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                         rdfs:range xsd:string ;
+                                         rdfs:comment "The gender of the character."@en ;
+                                         rdfs:label "has gender"@en .
+
+
+###  http://emse.fr/narn/ontology#hasName
+<http://emse.fr/narn/ontology#hasName> rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                       rdfs:range xsd:string ;
+                                       rdfs:comment "The name of the character."@en ;
+                                       rdfs:label "has name"@en .
+
+
+###  http://emse.fr/narn/ontology#isAlive
+<http://emse.fr/narn/ontology#isAlive> rdf:type owl:DatatypeProperty ;
+                                       rdfs:domain <http://emse.fr/narn/ontology#Character> ;
+                                       rdfs:range xsd:boolean ;
+                                       rdfs:comment "Whether the character is alive."@en ;
+                                       rdfs:label "is alive"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://emse.fr/narn/ontology#Ainur
+<http://emse.fr/narn/ontology#Ainur> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#ImmortalCharacter> ;
+                                     rdfs:comment """
+        An angelic/divine being of great power.
+        Divided into Valar (greater) and Maiar (lesser).
+    """@en ;
+                                     rdfs:label "Ainur"@en .
+
+
+###  http://emse.fr/narn/ontology#Character
+<http://emse.fr/narn/ontology#Character> rdf:type owl:Class ;
+                                         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                           owl:onProperty <http://emse.fr/narn/ontology#hasName> ;
+                                                           owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                         ] ;
+                                         rdfs:comment """
+        Any being who appears in the story and can
+        participate in events, have relations with others,
+        and be located at places.
+    """@en ,
+                                                      "Every character must have at least one name."@en ;
+                                         rdfs:label "Character"@en .
+
+
+###  http://emse.fr/narn/ontology#Dragon
+<http://emse.fr/narn/ontology#Dragon> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://emse.fr/narn/ontology#MortalCharacter> ,
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty <http://emse.fr/narn/ontology#isEnemyOf> ;
+                                                        owl:someValuesFrom <http://emse.fr/narn/ontology#Elf>
+                                                      ] ;
+                                      rdfs:comment """
+        A great fire-breathing creature.
+        In the Narn: Glaurung, the first dragon.
+    """@en ,
+                                                   "Every Dragon is enemy of at least one Elf."@en ;
+                                      rdfs:label "Dragon"@en .
+
+
+###  http://emse.fr/narn/ontology#Dwarf
+<http://emse.fr/narn/ontology#Dwarf> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#MortalCharacter> ;
+                                     rdfs:comment """
+        A mortal dwarf character (Naugrim in the Narn).
+        Examples: Mim the Petty-dwarf.
+    """@en ;
+                                     rdfs:label "Dwarf"@en .
+
+
+###  http://emse.fr/narn/ontology#Elf
+<http://emse.fr/narn/ontology#Elf> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://emse.fr/narn/ontology#ImmortalCharacter> ;
+                                   rdfs:comment """
+        An immortal elven character (Quendi in the Narn).
+        Examples: Thingol, Melian, Beleg, Finduilas.
+    """@en ;
+                                   rdfs:label "Elf"@en .
+
+
+###  http://emse.fr/narn/ontology#Human
+<http://emse.fr/narn/ontology#Human> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#MortalCharacter> ;
+                                     rdfs:comment """
+        A mortal human character (Atani in the Narn).
+        Examples: Turin, Hurin, Morwen, Nienor.
+    """@en ;
+                                     rdfs:label "Human"@en .
+
+
+###  http://emse.fr/narn/ontology#ImmortalCharacter
+<http://emse.fr/narn/ontology#ImmortalCharacter> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://emse.fr/narn/ontology#Character> ,
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty <http://emse.fr/narn/ontology#isAlive> ;
+                                                                   owl:hasValue "true"^^xsd:boolean
+                                                                 ] ;
+                                                 owl:disjointWith <http://emse.fr/narn/ontology#MortalCharacter> ;
+                                                 rdfs:comment """
+        A character who does not die of age.
+        In the Narn: Elves (Quendi), Ainur (Maiar, Valar).
+    """@en ,
+                                                              """
+        Immortal characters do not die of age.
+        They are always alive unless killed.
+    """@en ;
+                                                 rdfs:label "Immortal Character"@en .
+
+
+###  http://emse.fr/narn/ontology#Maiar
+<http://emse.fr/narn/ontology#Maiar> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#Ainur> ;
+                                     rdfs:comment """
+        Lesser Ainur who serve the Valar.
+        In the Narn: Melian (elf-queen), Morgoth (fallen Valar).
+    """@en ;
+                                     rdfs:label "Maiar"@en .
+
+
+###  http://emse.fr/narn/ontology#MortalCharacter
+<http://emse.fr/narn/ontology#MortalCharacter> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://emse.fr/narn/ontology#Character> ;
+                                               rdfs:comment """
+        A character who can die permanently.
+        In the Narn: Humans (Atani), Dwarves (Naugrim).
+    """@en ;
+                                               rdfs:label "Mortal Character"@en .
+
+
+###  http://emse.fr/narn/ontology#Orc
+<http://emse.fr/narn/ontology#Orc> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://emse.fr/narn/ontology#MortalCharacter> ;
+                                   rdfs:comment """
+        A corrupted creature serving Morgoth (Yrch).
+        Mortal and evil servants of the dark lord.
+    """@en ;
+                                   rdfs:label "Orc"@en .
+
+
+###  http://emse.fr/narn/ontology#Place
+<http://emse.fr/narn/ontology#Place> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#Valar
+<http://emse.fr/narn/ontology#Valar> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://emse.fr/narn/ontology#Ainur> ;
+                                     rdfs:comment """
+        The greatest of the Ainur, ruling powers of the world.
+    """@en ;
+                                     rdfs:label "Valar"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://emse.fr/narn/ontology#Dragon>
+                <http://emse.fr/narn/ontology#Dwarf>
+                <http://emse.fr/narn/ontology#Human>
+                <http://emse.fr/narn/ontology#Orc>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://emse.fr/narn/ontology#Elf>
+                <http://emse.fr/narn/ontology#Maiar>
+                <http://emse.fr/narn/ontology#Valar>
+              )
+] .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

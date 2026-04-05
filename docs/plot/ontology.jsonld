@@ -1,0 +1,860 @@
+[ {
+  "@id" : "_:genid1",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#cardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasChapterNumber"
+  } ]
+}, {
+  "@id" : "_:genid10",
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ]
+}, {
+  "@id" : "_:genid11",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "http://emse.fr/narn/ontology#Act"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Chapter"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Epilogue"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Prologue"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Scene"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid17",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AllDisjointClasses" ],
+  "http://www.w3.org/2002/07/owl#members" : [ {
+    "@list" : [ {
+      "@id" : "http://emse.fr/narn/ontology#Climax"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Exposition"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#FallingAction"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#Resolution"
+    }, {
+      "@id" : "http://emse.fr/narn/ontology#RisingAction"
+    } ]
+  } ]
+}, {
+  "@id" : "_:genid2",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#foreshadows"
+  } ]
+}, {
+  "@id" : "_:genid3",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#reveals"
+  } ]
+}, {
+  "@id" : "_:genid4",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#describesEvent"
+  } ]
+}, {
+  "@id" : "_:genid5",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasNarrativeElement"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Climax"
+  } ]
+}, {
+  "@id" : "_:genid6",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasNarrativeElement"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Resolution"
+  } ]
+}, {
+  "@id" : "_:genid7",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#cardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#endsWith"
+  } ]
+}, {
+  "@id" : "_:genid8",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#cardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#startsWith"
+  } ]
+}, {
+  "@id" : "_:genid9",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasTitle"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Act",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A major narrative division, typically used\r\n        in dramatic works. Stories often have 3 or 5 acts.\r\n        Act 1 = Setup, Act 2 = Confrontation,\r\n        Act 3 = Resolution.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Act"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Chapter",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A major named division of a story.\r\n        A Story is divided into Chapters.\r\n        Example: 'Of Turin Turambar' is a chapter.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "Every chapter has exactly one chapter number."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Chapter"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  }, {
+    "@id" : "_:genid1"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Character",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Climax",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The most intense and decisive moment of the story.\r\n        The turning point after which the resolution begins.\r\n        In the Narn: Turin's slaying of Glaurung the dragon.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Climax"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Conflict",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A struggle between opposing forces in the story.\r\n        Can be internal (character vs self) or\r\n        external (character vs character/world).\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Conflict"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Epilogue",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The concluding section of a story after\r\n        the main narrative ends.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Epilogue"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Event",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Exposition",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The part of the story that introduces the setting,\r\n        characters, and background information.\r\n        In the Narn: introduction of Hurin's family and\r\n        the world of Beleriand.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Exposition"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ExternalConflict",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A conflict between a character and\r\n        an outside force (another character, society, nature).\r\n        In the Narn: Turin vs Morgoth's curse.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "External Conflict"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Conflict"
+  } ],
+  "http://www.w3.org/2002/07/owl#disjointWith" : [ {
+    "@id" : "http://emse.fr/narn/ontology#InternalConflict"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#FallingAction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Events following the climax that lead\r\n        toward the resolution.\r\n        In the Narn: the death of Nienor after\r\n        Glaurung's spell is broken.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Falling Action"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Flashback",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A narrative technique where the story\r\n        returns to earlier events.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Flashback"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Foreshadowing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A narrative device that hints at future events.\r\n        In the Narn: Morgoth's curse foreshadows\r\n        all the tragedies of Turin's life.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "\r\n        Every foreshadowing element must point\r\n        to at least one future event.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Foreshadowing"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  }, {
+    "@id" : "_:genid2"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#InternalConflict",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A conflict within a character's own mind.\r\n        In the Narn: Turin's pride and refusal\r\n        to accept help or guidance.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Internal Conflict"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Conflict"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarrativeElement",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A literary or structural element of a story\r\n        from the narrator's point of view.\r\n        Examples: climax, resolution, foreshadowing.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Narrative Element"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#PlotTwist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A sudden unexpected development that\r\n        changes the direction of the story.\r\n        In the Narn: the revelation that Nienor\r\n        is Turin's sister.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "Every plot twist must reveal at least one event."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Plot Twist"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  }, {
+    "@id" : "_:genid3"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Prologue",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The introductory section of a story that\r\n        sets the context before the main narrative begins.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Prologue"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Resolution",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The final outcome of the story where\r\n        conflicts are resolved.\r\n        In the Narn: Turin's suicide with his\r\n        cursed sword Gurthang.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Resolution"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#RisingAction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A series of events that build tension and\r\n        lead toward the climax of the story.\r\n        In the Narn: Turin's various exiles and adventures\r\n        building toward the fall of Nargothrond.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Rising Action"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Scene",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A short narrative unit within a chapter or act,\r\n        set at a specific time and place.\r\n        A Scene describes one or more events.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "Every scene must describe at least one event."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Scene"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  }, {
+    "@id" : "_:genid4"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Story",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A complete narrative work with a beginning, middle and end.\r\n        Contains narrative elements, characters, and events.\r\n        Example: The Narn i Chin Hurin is a Story.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "\r\n        Every story has exactly one starting event\r\n        and exactly one ending event.\r\n    "
+  }, {
+    "@language" : "en",
+    "@value" : "Every story must have a resolution."
+  }, {
+    "@language" : "en",
+    "@value" : "Every story must have at least one climax."
+  }, {
+    "@language" : "en",
+    "@value" : "Every story must have at least one protagonist."
+  }, {
+    "@language" : "en",
+    "@value" : "Every story must have at least one title."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://org.semanticweb.owlapi/error#Error1"
+  }, {
+    "@id" : "_:genid5"
+  }, {
+    "@id" : "_:genid6"
+  }, {
+    "@id" : "_:genid7"
+  }, {
+    "@id" : "_:genid8"
+  }, {
+    "@id" : "_:genid9"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#StoryPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A division or segment of a story.\r\n        All structural parts (chapters, acts, scenes)\r\n        are subclasses of StoryPart.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Story Part"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Theme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A central idea or message of the story.\r\n        In the Narn: fate vs free will, pride,\r\n        the consequences of a curse.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Theme"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#conflictInvolves",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A conflict involves one or more characters."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Conflict"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "conflict involves"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Character"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#describesEvent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A story part or narrative element describes\r\n        a specific event in the story world.\r\n        Example: theClimaxScene describesEvent\r\n        slayingOfGlaurung.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "describes event"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#endsWith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The event that ends the story.\r\n        Example: Narn endsWith DeathOfTurin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "ends with"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#featuresCharacter",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A story part or scene features a specific character.\r\n        Example: Chapter3 featuresCharacter Turin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "features character"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Character"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#foreshadows",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#AsymmetricProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A narrative element hints at a future event.\r\n        Example: MorgothsCurse foreshadows\r\n        DeathOfTurin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Foreshadowing"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "foreshadows"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasAntagonist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The main opposing character of the story.\r\n        Example: Narn hasAntagonist Morgoth.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has antagonist"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Character"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasChapterNumber",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "The sequential number of a chapter."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Chapter"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has chapter number"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#integer"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasNarrativeElement",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A story or story part contains a narrative element.\r\n        Example: Narn hasNarrativeElement theClimax.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has narrative element"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasNarrator",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The voice that tells the story.\r\n        Can be a character or an external narrator.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has narrator"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Character"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasNextPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#AsymmetricProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Ordering relation between story parts.\r\n        Example: Chapter1 hasNextPart Chapter2.\r\n        Asymmetric: if A hasNextPart B then B\r\n        cannot hasNextPart A.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has next part"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasPreviousPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Inverse of hasNextPart."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has previous part"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasNextPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasStoryPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A story is divided into parts (chapters, acts...).\r\n        Example: Narn hasStoryPart Chapter1.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has story part"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasThemeDescription",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A textual description of a story theme."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Theme"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has theme description"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasTitle",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "The title of the story or story part."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has title"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasprotagonist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The main character of the story.\r\n        Example: Narn hasProtagonist Turin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has protagonist"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Character"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isDescribedIn",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "An event is described in a story part."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is described in"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#describesEvent"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isFiction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Whether the story is fictional or\r\n        based on real events.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is fiction"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#boolean"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isNarrativeElementOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A narrative element belongs to a story."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is narrative element of"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasNarrativeElement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isPartOfStory",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A story part belongs to a story."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#StoryPart"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is part of story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasStoryPart"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#publicationYear",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "The year the story was published."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "publication year"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#gYear"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#reveals",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A plot twist reveals a previously unknown fact.\r\n        Example: theTwist reveals\r\n        NienorIsTurinsSister.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#PlotTwist"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "reveals"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#startsWith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The event that starts the story.\r\n        Example: Narn startsWith CaptureOfHurin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "starts with"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Event"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/plot",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Defines the narrative and literary structure of a story.\r\n        Models stories, chapters, narrative elements such as\r\n        climax, resolution, plot twists, and foreshadowing.\r\n        Applied to the Narn i Chin Hurin.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Plot Structure Module"
+  } ],
+  "http://www.w3.org/2002/07/owl#imports" : [ {
+    "@id" : "http://emse.fr/narn/events"
+  }, {
+    "@id" : "http://emse.fr/narn/social"
+  } ]
+}, {
+  "@id" : "http://org.semanticweb.owlapi/error#Error1",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#gYear",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
+}, {
+  "@id" : "http://www.w3.org/2002/07/owl#minCardinality",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+} ]

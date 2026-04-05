@@ -1,0 +1,652 @@
+[ {
+  "@id" : "_:genid1",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NTPP"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ]
+}, {
+  "@id" : "_:genid2",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#minCardinality" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "@value" : "1"
+  } ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#hasPlaceName"
+  } ]
+}, {
+  "@id" : "_:genid3",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Axiom" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Settlement and WildArea are mutually exclusive.\r\n        A place cannot be both a Settlement and a WildArea.\r\n        This prevents modelling errors.\r\n    "
+  } ],
+  "http://www.w3.org/2002/07/owl#annotatedProperty" : [ {
+    "@id" : "http://www.w3.org/2002/07/owl#disjointWith"
+  } ],
+  "http://www.w3.org/2002/07/owl#annotatedSource" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Settlement"
+  } ],
+  "http://www.w3.org/2002/07/owl#annotatedTarget" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "_:genid4",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Restriction" ],
+  "http://www.w3.org/2002/07/owl#onProperty" : [ {
+    "@id" : "http://emse.fr/narn/ontology#isPartOf"
+  } ],
+  "http://www.w3.org/2002/07/owl#someValuesFrom" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#City",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A large permanent settlement with significant population.\r\n        Subclass of Settlement.\r\n\r\n        Usage example:\r\n            :Menegroth rdf:type :City .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "City"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Settlement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#DC",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation DC (Disconnected):\r\n        Two regions share no point at all — they are\r\n        completely separate with no connection.\r\n\r\n        Formal condition: int(x) ∩ int(y) = ∅ AND bd(x) ∩ bd(y) = ∅\r\n\r\n        Properties: Symmetric, Irreflexive.\r\n        Disjoint with: EC, PO, TPP, NTPPi, TPPi, NTPP, EQ.\r\n\r\n        Usage example:\r\n            :Angband :DC :Doriath .\r\n            — Angband and Doriath share no territory.\r\n\r\n        Reference: RCC ontology, KRR Session 4,\r\n        http://www.emse.fr/~zimmermann/Teaching/KRR/rcc.ttl\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "disconnected from"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ],
+  "http://www.w3.org/2002/07/owl#propertyDisjointWith" : [ {
+    "@id" : "http://emse.fr/narn/ontology#EC"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#EQ"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NTPP"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#PO"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#TPP"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#EC",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation EC (Externally Connected):\r\n        Two regions share only a boundary point —\r\n        their interiors do not overlap.\r\n\r\n        Formal condition: int(x) ∩ int(y) = ∅ AND bd(x) ∩ bd(y) ≠ ∅\r\n\r\n        Properties: Symmetric, Irreflexive.\r\n\r\n        Usage example:\r\n            :Anfauglith :EC :Angband .\r\n            — They share a border but no interior territory.\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "externally connected to"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#EQ",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty", "http://www.w3.org/2002/07/owl#TransitiveProperty", "http://www.w3.org/2002/07/owl#ReflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation EQ (Equal):\r\n        Two regions occupy exactly the same spatial extent.\r\n\r\n        Properties: Symmetric, Reflexive, Transitive.\r\n\r\n        Usage example:\r\n            :Hexagone :EQ :MetropolitanFrance .\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "spatially equal to"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Forest",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A large area covered primarily with trees.\r\n        Subclass of WildArea.\r\n\r\n        In the Narn:\r\n        - Forest of Brethil: where Turin lived at the end\r\n        - Forest of Doriath: surrounding the hidden kingdom\r\n\r\n        Usage example:\r\n            :Brethil rdf:type :Forest ;\r\n                     :NTPP :Beleriand .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Forest"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Fortress",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A fortified settlement built primarily for defence.\r\n        Subclass of Settlement.\r\n\r\n        In the Narn:\r\n        - Nargothrond: underground fortress of the Elves\r\n        - Angband: underground fortress of Morgoth\r\n\r\n        Usage example:\r\n            :Nargothrond rdf:type :Fortress, :Underground .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Fortress"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Settlement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#HiddenRealm",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A settlement that is actively concealed from enemies\r\n        through magic or geography. Subclass of Settlement.\r\n\r\n        Axiom: Every HiddenRealm must be NTPP (fully inside,\r\n        no shared boundary) some other containing Place.\r\n        This models the geographical concealment.\r\n\r\n        In the Narn:\r\n        - Doriath: hidden by the Girdle of Melian\r\n        - Gondolin: hidden in a mountain basin\r\n\r\n        Usage example:\r\n            :Doriath rdf:type :HiddenRealm ;\r\n                     :NTPP :Beleriand .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Hidden Realm"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Settlement"
+  }, {
+    "@id" : "_:genid1"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Mountain",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A high elevated landmass.\r\n        Subclass of WildArea.\r\n\r\n        In the Narn:\r\n        - Ered Wethrin: mountains bordering Hithlum\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Mountain"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NTPP",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation NTPP (Non-Tangential Proper Part):\r\n        Region X is strictly inside Y and their\r\n        boundaries do NOT touch.\r\n\r\n        Formal condition: x ⊊ y AND bd(x) ∩ bd(y) = ∅\r\n\r\n        Properties: Irreflexive.\r\n        Inverse: NTPPi.\r\n\r\n        Usage example:\r\n            :Nargothrond :NTPP :Beleriand .\r\n            :CabedEnAras :NTPP :Brethil .\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "non-tangential proper part of"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NTPPi",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation NTPPi (Non-Tangential Proper Part Inverse):\r\n        Inverse of NTPP. Y non-tangentially contains X.\r\n\r\n        Usage example:\r\n            :Beleriand :NTPPi :Nargothrond .\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "non-tangentially contains"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NTPP"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#PO",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation PO (Partially Overlapping):\r\n        Two regions have overlapping interiors but\r\n        neither contains the other.\r\n\r\n        Properties: Symmetric, Irreflexive.\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "partially overlaps"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Place",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The most general class for any location that can\r\n        be referenced in a story. All specific place types\r\n        are subclasses of Place.\r\n\r\n        Usage example:\r\n            :Beleriand rdf:type :Place .\r\n            :Doriath rdf:type :HiddenRealm .\r\n\r\n        Design choice: Place is kept abstract and general\r\n        so it can apply to any story, not just the Narn.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Place"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Plain",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A large flat open area of land.\r\n        Subclass of WildArea.\r\n\r\n        In the Narn:\r\n        - Anfauglith: the plain of ash, burned by Morgoth,\r\n          site of the Battle of Unnumbered Tears.\r\n\r\n        Usage example:\r\n            :Anfauglith rdf:type :Plain ;\r\n                        :EC :Angband .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Plain"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#River",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A flowing body of water.\r\n        Subclass of WildArea.\r\n\r\n        In the Narn:\r\n        - River Teiglin: where Turin slew Glaurung\r\n        - River Sirion: major river of Beleriand\r\n\r\n        Usage example:\r\n            :Teiglin rdf:type :River ;\r\n                     :EC :Brethil .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "River"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Settlement",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A place where characters live or gather permanently\r\n        or semi-permanently. Settlements are disjoint from\r\n        WildAreas — a place cannot be both at the same time.\r\n\r\n        Axiom: Every Settlement must have at least one name\r\n        (hasPlaceName minCardinality 1).\r\n\r\n        Usage example:\r\n            :Nargothrond rdf:type :Fortress .\r\n            :Doriath rdf:type :HiddenRealm .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Settlement"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  }, {
+    "@id" : "_:genid2"
+  } ],
+  "http://www.w3.org/2002/07/owl#disjointWith" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#TPP",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation TPP (Tangential Proper Part):\r\n        Region X is strictly inside Y and their\r\n        boundaries touch at least at one point.\r\n\r\n        Formal condition: x ⊊ y AND bd(x) ∩ bd(y) ≠ ∅\r\n\r\n        Properties: Irreflexive.\r\n        Inverse: TPPi.\r\n\r\n        Usage example:\r\n            :Brethil :TPP :Beleriand .\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "tangential proper part of"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#TPPi",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        RCC8 relation TPPi (Tangential Proper Part Inverse):\r\n        Inverse of TPP. Y tangentially contains X.\r\n\r\n        Usage example:\r\n            :Beleriand :TPPi :Brethil .\r\n\r\n        Reference: RCC ontology, KRR Session 4.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "tangentially contains"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#TPP"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Underground",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A place located below the surface of the earth.\r\n        Can be combined with Settlement (e.g., Angband\r\n        is both a Fortress and Underground).\r\n\r\n        Axiom: Every Underground place must be isPartOf\r\n        some other Place (it is always under something).\r\n\r\n        Usage example:\r\n            :Angband rdf:type :Fortress, :Underground .\r\n            :Nargothrond rdf:type :Fortress, :Underground .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Underground Place"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  }, {
+    "@id" : "_:genid4"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Village",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A small permanent settlement.\r\n        Subclass of Settlement.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Village"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Settlement"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#WildArea",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A place that is not inhabited permanently by characters.\r\n        Disjoint from Settlement.\r\n\r\n        Usage example:\r\n            :Brethil rdf:type :Forest .\r\n            :Anfauglith rdf:type :Plain .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Wild Area"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasDescription",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A textual description of the place,\r\n        providing background information for human readers.\r\n\r\n        Usage example:\r\n            :Nargothrond :hasDescription\r\n                'Underground fortress of the Elves,\r\n                 built by Finrod Felagund.'^^xsd:string .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has description"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#TransitiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Inverse of isPartOf.\r\n        If A isPartOf B, then B hasPart A.\r\n        Transitive (inherited from isPartOf inverse).\r\n\r\n        Usage example:\r\n            :Beleriand :hasPart :Brethil .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has part"
+  } ],
+  "http://www.w3.org/2002/07/owl#inverseOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#isPartOf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasPlaceName",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The name or label of a place.\r\n        A Settlement must have at least one name\r\n        (minCardinality 1 axiom).\r\n\r\n        Usage example:\r\n            :Doriath :hasPlaceName \"Doriath\"^^xsd:string .\r\n            :Doriath :hasPlaceName \"Eglador\"^^xsd:string .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has place name"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#string"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isAdjacentTo",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Two places share a border but neither contains the other.\r\n        Symmetric: if A isAdjacentTo B then B isAdjacentTo A.\r\n        Irreflexive: no place is adjacent to itself.\r\n\r\n        Usage example:\r\n            :Anfauglith :isAdjacentTo :Angband .\r\n            :Doriath :isAdjacentTo :Brethil .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is adjacent to"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isLocatedIn",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#TransitiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        A place is physically contained within another place.\r\n        More specific than isPartOf — implies physical location.\r\n        Transitive subproperty of isPartOf.\r\n\r\n        Usage example:\r\n            :Nargothrond :isLocatedIn :Beleriand .\r\n            :CabedEnAras :isLocatedIn :Brethil .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is located in"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#isPartOf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isPartOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#TransitiveProperty", "http://www.w3.org/2002/07/owl#IrreflexiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Region X is a spatial part of region Y.\r\n        Transitive: if A isPartOf B and B isPartOf C,\r\n        then A isPartOf C.\r\n        Irreflexive: no place is part of itself.\r\n\r\n        Usage example:\r\n            :Brethil :isPartOf :Beleriand .\r\n            :Nargothrond :isPartOf :Beleriand .\r\n\r\n        SPARQL query — find everything in Beleriand:\r\n            SELECT ?place WHERE {\r\n                ?place :isPartOf :Beleriand .\r\n            }\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is part of"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isRuined",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Boolean indicating whether the place\r\n        has been destroyed during the story.\r\n\r\n        Usage example:\r\n            :Nargothrond :isRuined \"true\"^^xsd:boolean .\r\n            :Doriath :isRuined \"false\"^^xsd:boolean .\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "is ruined"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#boolean"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#spatiallyRelatedTo",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#SymmetricProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        The most general spatial relation between two places.\r\n        All specific spatial relations (isPartOf, isAdjacentTo,\r\n        RCC8 relations) are subproperties of this.\r\n        Symmetric: if A spatiallyRelatedTo B then B spatiallyRelatedTo A.\r\n\r\n        Design choice: this top-level property allows querying\r\n        all spatial relations at once using SPARQL property paths.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#isDefinedBy" : [ {
+    "@id" : "http://emse.fr/narn/places"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "spatially related to"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/places",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "http://purl.org/dc/elements/1.1/contributor" : [ {
+    "@value" : "Antoine Zimmermann (KRR Course, EMSE)"
+  } ],
+  "http://purl.org/dc/elements/1.1/creator" : [ {
+    "@value" : "Kholoud"
+  } ],
+  "http://purl.org/dc/elements/1.1/date" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value" : "2026"
+  } ],
+  "http://purl.org/dc/elements/1.1/description" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        This module defines spatial classes and relations\r\n        for modelling places in story plots.\r\n        Applied to the Narn i Chin Hurin (Tale of the Children\r\n        of Hurin) by J.R.R. Tolkien (published 2007).\r\n    "
+  } ],
+  "http://purl.org/dc/elements/1.1/rights" : [ {
+    "@value" : "CC BY 4.0 — Free to use with attribution"
+  } ],
+  "http://purl.org/dc/elements/1.1/title" : [ {
+    "@language" : "en",
+    "@value" : "Places Module for Story Plot Ontology"
+  } ],
+  "http://purl.org/dc/terms/created" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#date",
+    "@value" : "2026-01-01"
+  } ],
+  "http://purl.org/dc/terms/license" : [ {
+    "@id" : "https://creativecommons.org/licenses/by/4.0/"
+  } ],
+  "http://purl.org/dc/terms/modified" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#date",
+    "@value" : "2026-04-05"
+  } ],
+  "http://purl.org/vocab/vann/preferredNamespacePrefix" : [ {
+    "@value" : "narn"
+  } ],
+  "http://purl.org/vocab/vann/preferredNamespaceUri" : [ {
+    "@value" : "http://emse.fr/narn/ontology#"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Spatial relations are based on the Region Connection\r\n        Calculus (RCC8) from KRR Session 4.\r\n        Place hierarchy inspired by OpenStreetMap and\r\n        GeoNames ontologies.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Narn Places Module"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#seeAlso" : [ {
+    "@id" : "http://www.emse.fr/~zimmermann/Teaching/KRR/rcc.ttl"
+  }, {
+    "@id" : "http://www.geonames.org/ontology"
+  } ],
+  "http://www.w3.org/2002/07/owl#versionInfo" : [ {
+    "@value" : "1.0.0"
+  } ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/contributor",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/creator",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/date",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/description",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/rights",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/elements/1.1/title",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/created",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/license",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/dc/terms/modified",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/vocab/vann/preferredNamespacePrefix",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://purl.org/vocab/vann/preferredNamespaceUri",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#date",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#gYear",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
+} ]

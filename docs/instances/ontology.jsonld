@@ -1,0 +1,1526 @@
+[ {
+  "@id" : "http://emse.fr/narn/instances",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "\r\n        Concrete instances from the Narn i Chin Hurin\r\n        illustrating all classes and properties defined\r\n        in the ontology modules.\r\n    "
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "Narn Instances File"
+  } ],
+  "http://www.w3.org/2002/07/owl#imports" : [ {
+    "@id" : "http://emse.fr/narn/actions"
+  }, {
+    "@id" : "http://emse.fr/narn/events"
+  }, {
+    "@id" : "http://emse.fr/narn/places"
+  }, {
+    "@id" : "http://emse.fr/narn/plot"
+  }, {
+    "@id" : "http://emse.fr/narn/social"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#AchievedGoal",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionBelegFollows",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Beleg follows Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleg"
+  } ],
+  "http://emse.fr/narn/ontology#hasInstrument" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BelegsBow"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        Out of friendship and loyalty to Turin,\r\n        to help and protect him in the wilderness.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPatient" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Brethil"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Following"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionGlaurungDeceives",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Glaurung deceives Nienor"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        To cause maximum suffering to Hurin's\r\n        family as an instrument of Morgoth's curse.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPatient" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  } ],
+  "http://emse.fr/narn/ontology#isActionInEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nargothrond"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Deceiving"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionKillGlaurung",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Turin kills Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasGoal" : [ {
+    "@id" : "http://emse.fr/narn/ontology#GoalKillGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasInstrument" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Gurthang"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        To free Brethil from the dragon's terror\r\n        and avenge the fall of Nargothrond.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPatient" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasResult" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#isActionInEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CabedEnAras"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Killing"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionMimBetrays",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Mim betrays Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Mim"
+  } ],
+  "http://emse.fr/narn/ontology#hasGoal" : [ {
+    "@id" : "http://emse.fr/narn/ontology#GoalBetrayTurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        To save his own life and gain gold\r\n        from the Orcs.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPatient" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isActionInEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BetrayalByMim"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Brethil"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Betraying"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionMorgothCurses",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#causesEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Morgoth curses Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        To punish Hurin for his defiance and\r\n        use his children as instruments of despair.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPatient" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isActionInEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CurseOfMorgoth"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Cursing"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ActionTurinFlees",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasActionName" : [ {
+    "@value" : "Turin flees Doriath"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasMotivation" : [ {
+    "@value" : "\r\n        To escape Thingol's judgement after\r\n        killing Saeros in anger.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isActionInEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExileOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#isPerformedAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Fleeing"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Anfauglith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#EC" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The plain of ash, formerly Ard-galen,\r\n        burned by Morgoth. Site of the Battle\r\n        of Unnumbered Tears.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Anfauglith"
+  } ],
+  "http://emse.fr/narn/ontology#isAdjacentTo" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Plain"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Angband",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The underground fortress of Morgoth,\r\n        the dark enemy of the world.\r\n        Hurin was imprisoned here for 28 years.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Angband"
+  } ],
+  "http://emse.fr/narn/ontology#isRuined" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Fortress"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Underground"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Artefact",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Battle",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#BattleOfUnnumberedTears",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAgressor" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Nirnaeth Arnoediad — a catastrophic battle\r\n        where the forces of Men and Elves were\r\n        utterly defeated by Morgoth.\r\n        Hurin was captured here after fighting alone.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Battle of Unnumbered Tears"
+  } ],
+  "http://emse.fr/narn/ontology#hasParticipant" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CaptureOfHurin"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Anfauglith"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Battle"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Beleg",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Beleg Strongbow"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Turin's closest friend and companion.\r\n        A great archer of Doriath who followed Turin\r\n        into the wilderness and was accidentally\r\n        killed by Turin who mistook him for an enemy.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Beleg Cuthalion"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://emse.fr/narn/ontology#isFriendOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isVassalOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Thingol"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Elf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#BelegsBow",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The great bow of Beleg Strongbow,\r\n        one of the finest archers in Middle-earth.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Beleg's Bow"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Weapon"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Beleriand",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The great land of the First Age where\r\n        the Narn takes place. Contains Doriath,\r\n        Nargothrond, Brethil and many other regions.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Beleriand"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Place"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Betrayal",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#BetrayalByMim",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAgressor" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Mim"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Mim betrayed Turin's hideout at Amon Rudh\r\n        to the Orcs in exchange for his life and gold.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Betrayal by Mim"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExileOfTurin"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Betrayal"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Betraying",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Birth",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#BirthOfTurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "Turin is born to Hurin and Morwen."
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Birth of Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BattleOfUnnumberedTears"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Birth"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Brethil",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#NTPP" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleriand"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        A forest inhabited by the Haladin people.\r\n        Turin came here at the end of his life\r\n        and lived as Turambar.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Forest of Brethil"
+  } ],
+  "http://emse.fr/narn/ontology#isLocatedIn" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleriand"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Forest"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#CabedEnAras",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#NTPP" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Brethil"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        A deep gorge on the river Teiglin.\r\n        Site of Turin's final battle with Glaurung\r\n        and where Turin later died.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Cabed-en-Aras"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#WildArea"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Capture",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#CaptureOfHurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAgressor" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        After the Battle of Unnumbered Tears,\r\n        Hurin was captured by Morgoth and imprisoned\r\n        in Angband for 28 years.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Capture of Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#isAfter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BattleOfUnnumberedTears"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExileOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Capture"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Chapter",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Chapter1",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#describesEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BattleOfUnnumberedTears"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#CaptureOfHurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#CurseOfMorgoth"
+  } ],
+  "http://emse.fr/narn/ontology#featuresCharacter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasChapterNumber" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+    "@value" : "1"
+  } ],
+  "http://emse.fr/narn/ontology#hasTitle" : [ {
+    "@value" : "Of Hurin and Morgoth"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Chapter"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Chapter2",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#describesEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExileOfTurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg"
+  } ],
+  "http://emse.fr/narn/ontology#featuresCharacter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleg"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Thingol"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasChapterNumber" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+    "@value" : "2"
+  } ],
+  "http://emse.fr/narn/ontology#hasTitle" : [ {
+    "@value" : "Of Turin in Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Chapter"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Chapter3",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#describesEvent" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfNienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#featuresCharacter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasChapterNumber" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#integer",
+    "@value" : "3"
+  } ],
+  "http://emse.fr/narn/ontology#hasTitle" : [ {
+    "@value" : "The Fall of Nargothrond and Death of Turin"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Chapter"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Climax",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Curse",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#CurseOfMorgoth",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#causes" : [ {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#hasAgressor" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Morgoth placed a terrible curse on Hurin\r\n        and all his descendants, dooming them to\r\n        suffering and tragedy.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Curse of Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isDuring" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CaptureOfHurin"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Curse"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Cursing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Death",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#DeathOfNienor",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        After Glaurung's spell was broken,\r\n        Nienor remembered the truth and threw\r\n        herself into the gorge of Teiglin.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Death of Nienor"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#isCausedBy" : [ {
+    "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CabedEnAras"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Death"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#DeathOfTurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Turin asked his black sword Gurthang to slay\r\n        him, and the sword agreed. Turin died by his\r\n        own cursed blade, ending the curse of Morgoth.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Death of Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isAfter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CabedEnAras"
+  } ],
+  "http://emse.fr/narn/ontology#usesItem" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Gurthang"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Death"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Deceiving",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Destruction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Doriath",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The hidden kingdom of King Thingol and\r\n        Queen Melian, protected by the Girdle of Melian.\r\n        Turin lived here as a ward of Thingol.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Doriath"
+  } ],
+  "http://emse.fr/narn/ontology#isLocatedIn" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleriand"
+  } ],
+  "http://emse.fr/narn/ontology#isRuined" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#HiddenRealm"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Dragon",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Dwarf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#EC",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Elf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Exile",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ExileOfTurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Turin was banished from Doriath by Thingol\r\n        after killing Saeros in a fight.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Exile of Turin from Doriath"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Exile"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#ExternalConflict",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#FailedGoal",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAgressor" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Glaurung led Morgoth's forces to destroy\r\n        Nargothrond after Turin's strategy exposed it.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Fall of Nargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Finduilas"
+  } ],
+  "http://emse.fr/narn/ontology#isAfter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BattleOfUnnumberedTears"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nargothrond"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Destruction"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Finduilas",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Elven princess of Nargothrond who loved Turin.\r\n        Killed by Orcs after the fall of Nargothrond,\r\n        calling for Turin as she died.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "female"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Finduilas"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nargothrond"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Elf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Fleeing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Following",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Foreshadowing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Forest",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Fortress",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#GirleOfMelian",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        A magical barrier created by Melian\r\n        that protected Doriath from enemies.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Girdle of Melian"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Artefact"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Glaurung",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Father of Dragons"
+  }, {
+    "@value" : "The Great Worm"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The first and greatest of the dragons, servant\r\n        of Morgoth. Destroyed Nargothrond and enslaved\r\n        its people. Put a dragon-spell on Nienor.\r\n        Finally slain by Turin at Cabed-en-Aras.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://emse.fr/narn/ontology#isEnemyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleg"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isVassalOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Dragon"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#GoalBetrayTurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasGoalDescription" : [ {
+    "@value" : "\r\n        Mim's goal to save his own life by\r\n        betraying Turin to the Orcs.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isGoalAchieved" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#AchievedGoal"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#GoalFreePeople",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasGoalDescription" : [ {
+    "@value" : "\r\n        Turin's goal to free his people from\r\n        Morgoth's oppression.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isGoalAchieved" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#FailedGoal"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#GoalKillGlaurung",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasGoalDescription" : [ {
+    "@value" : "\r\n        Turin's specific goal to kill Glaurung\r\n        the dragon.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isGoalAchieved" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#AchievedGoal"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Gurthang",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The black iron sword of Turin, also called\r\n        Mormegil (Black Sword). A cursed weapon that\r\n        spoke at the end and agreed to kill Turin.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Gurthang"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Weapon"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#HiddenRealm",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Human",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Hurin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Hurin the Steadfast"
+  } ],
+  "http://emse.fr/narn/ontology#hasChild" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Father of Turin and Nienor. A great warrior\r\n        who defied Morgoth at the Battle of Unnumbered\r\n        Tears. Captured and cursed by Morgoth, forced\r\n        to watch his family's doom from Angband.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Hurin Thalion"
+  } ],
+  "http://emse.fr/narn/ontology#hasSpouse" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morwen"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Human"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Killing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Maiar",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Meeting",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#MeetingOfTurinAndBeleg",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Turin and Beleg met and became close friends\r\n        while Turin lived in Doriath.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Meeting of Turin and Beleg"
+  } ],
+  "http://emse.fr/narn/ontology#hasParticipant" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleg"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExileOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Meeting"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Melian",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        A Maia (angelic being) who married Thingol.\r\n        Protected Doriath with the Girdle of Melian,\r\n        a magical barrier. Deeply wise and prophetic.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "female"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Melian"
+  } ],
+  "http://emse.fr/narn/ontology#hasSpouse" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Thingol"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Maiar"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Mim",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        A petty-dwarf who sheltered Turin and his\r\n        outlaw band in Amon Rudh. Later betrayed\r\n        Turin to the Orcs for gold and his life.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Mim the Petty-dwarf"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Dwarf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Morgoth",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Melkor"
+  }, {
+    "@value" : "The Black Enemy"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The first and greatest of the dark lords.\r\n        A fallen Valar who cursed Hurin and his\r\n        children. The ultimate antagonist of the Narn.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://emse.fr/narn/ontology#isEnemyOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isLordOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Angband"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Valar"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#MorgothsForeshadowing",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#foreshadows" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfNienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Morgoth's curse on Hurin foreshadows\r\n        all the tragedies that befall Turin\r\n        and Nienor throughout the story.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Foreshadowing"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Morwen",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Eledhwen"
+  } ],
+  "http://emse.fr/narn/ontology#hasChild" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Wife of Hurin, mother of Turin and Nienor.\r\n        A proud and strong woman who sent Turin\r\n        to Doriath for his safety.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "female"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Morwen Eledhwen"
+  } ],
+  "http://emse.fr/narn/ontology#hasSpouse" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Human"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NTPP",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Nargothrond",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#NTPP" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleriand"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The great underground fortress of the Elves,\r\n        built by Finrod Felagund beside the river Narog.\r\n        Turin came here and changed its strategy,\r\n        leading to its destruction by Glaurung.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "Nargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#isLocatedIn" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Beleriand"
+  } ],
+  "http://emse.fr/narn/ontology#isRuined" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Fortress"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Underground"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnClimax",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The climax of the Narn is Turin's slaying\r\n        of Glaurung at Cabed-en-Aras, breaking\r\n        the dragon's spell on Nienor.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Climax"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnConflict",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#conflictInvolves" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The central external conflict of the Narn:\r\n        Turin and his family against Morgoth's curse.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#ExternalConflict"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnPlotTwist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The devastating revelation that Nienor,\r\n        Turin's wife, is actually his own sister —\r\n        revealed by the dying Glaurung.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://emse.fr/narn/ontology#reveals" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfNienor"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#PlotTwist"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnResolution",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The resolution is Turin's death by his own\r\n        sword Gurthang, ending the curse of Morgoth\r\n        on Hurin's children.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Resolution"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnStory",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#endsWith" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasAntagonist" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morgoth"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The Tale of the Children of Hurin,\r\n        a tragic story set in Middle-earth's First Age.\r\n        Published as a standalone book in 2007.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasNarrativeElement" : [ {
+    "@id" : "http://emse.fr/narn/ontology#MorgothsForeshadowing"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NarnClimax"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NarnConflict"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NarnPlotTwist"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NarnResolution"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#NarnTheme"
+  } ],
+  "http://emse.fr/narn/ontology#hasProtagonist" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasStoryPart" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Chapter1"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Chapter2"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#Chapter3"
+  } ],
+  "http://emse.fr/narn/ontology#hasTitle" : [ {
+    "@value" : "Narn i Chin Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#isFiction" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://emse.fr/narn/ontology#publicationYear" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#gYear",
+    "@value" : "2007"
+  } ],
+  "http://emse.fr/narn/ontology#startsWith" : [ {
+    "@id" : "http://emse.fr/narn/ontology#BirthOfTurin"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Story"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#NarnTheme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasThemeDescription" : [ {
+    "@value" : "\r\n        The main themes of the Narn are:\r\n        fate versus free will — are Turin's\r\n        disasters caused by Morgoth's curse\r\n        or by his own proud choices?\r\n        Also: the burden of a cursed lineage,\r\n        the tragedy of unrecognised family bonds.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#isNarrativeElementOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#NarnStory"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Theme"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Nienor",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Niniel"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Daughter of Hurin and Morwen, sister of Turin.\r\n        Fell under Glaurung's dragon-spell, lost her\r\n        memory, and unknowingly married her own brother.\r\n        Killed herself when Glaurung broke the spell\r\n        and she remembered the truth.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasFather" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "female"
+  } ],
+  "http://emse.fr/narn/ontology#hasMother" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morwen"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Nienor Niniel"
+  } ],
+  "http://emse.fr/narn/ontology#hasSibling" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Human"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Place",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Plain",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#PlotTwist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Resolution",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#River",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#SlayingOfGlaurung",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        Turin stabbed Glaurung from beneath at\r\n        Cabed-en-Aras, slaying the great dragon.\r\n        This broke the spell on Nienor who then\r\n        remembered who she was.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasEventName" : [ {
+    "@value" : "Slaying of Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#hasParticipant" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#hasVictim" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Glaurung"
+  } ],
+  "http://emse.fr/narn/ontology#isAfter" : [ {
+    "@id" : "http://emse.fr/narn/ontology#FallOfNargothrond"
+  } ],
+  "http://emse.fr/narn/ontology#isBefore" : [ {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfNienor"
+  }, {
+    "@id" : "http://emse.fr/narn/ontology#DeathOfTurin"
+  } ],
+  "http://emse.fr/narn/ontology#occursAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#CabedEnAras"
+  } ],
+  "http://emse.fr/narn/ontology#usesItem" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Gurthang"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Battle"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Story",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Teiglin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#EC" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Brethil"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "A river flowing through Brethil."
+  } ],
+  "http://emse.fr/narn/ontology#hasPlaceName" : [ {
+    "@value" : "River Teiglin"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#River"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Theme",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Thingol",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Elu Thingol"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        King of Doriath, husband of Melian.\r\n        Took Turin as his ward after Hurin's\r\n        capture. Later banished Turin from Doriath\r\n        after an incident with Saeros.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Thingol"
+  } ],
+  "http://emse.fr/narn/ontology#hasSpouse" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Melian"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "true"
+  } ],
+  "http://emse.fr/narn/ontology#isLordOf" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Turin"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Doriath"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Elf"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Turin",
+  "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
+  "http://emse.fr/narn/ontology#hasAlias" : [ {
+    "@value" : "Agarwaen"
+  }, {
+    "@value" : "Mormegil"
+  }, {
+    "@value" : "Neithan"
+  }, {
+    "@value" : "Turambar"
+  } ],
+  "http://emse.fr/narn/ontology#hasDescription" : [ {
+    "@value" : "\r\n        The tragic hero of the Narn. Son of Hurin,\r\n        cursed by Morgoth. A great warrior but also\r\n        proud and often making fatal decisions.\r\n        Killed the dragon Glaurung and then died\r\n        by his own cursed sword Gurthang.\r\n    "
+  } ],
+  "http://emse.fr/narn/ontology#hasFather" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Hurin"
+  } ],
+  "http://emse.fr/narn/ontology#hasGender" : [ {
+    "@value" : "male"
+  } ],
+  "http://emse.fr/narn/ontology#hasMother" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Morwen"
+  } ],
+  "http://emse.fr/narn/ontology#hasName" : [ {
+    "@value" : "Turin Turambar"
+  } ],
+  "http://emse.fr/narn/ontology#hasSibling" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Nienor"
+  } ],
+  "http://emse.fr/narn/ontology#isAlive" : [ {
+    "@type" : "http://www.w3.org/2001/XMLSchema#boolean",
+    "@value" : "false"
+  } ],
+  "http://emse.fr/narn/ontology#livesAt" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Brethil"
+  } ],
+  "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
+    "@id" : "http://emse.fr/narn/ontology#Human"
+  } ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Underground",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Valar",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#Weapon",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#WildArea",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#causes",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#causesEvent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#conflictInvolves",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#describesEvent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#endsWith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#featuresCharacter",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#foreshadows",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasActionName",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasAgent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasAgressor",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasAlias",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasAntagonist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasChapterNumber",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasChild",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasDescription",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasEventName",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasFather",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasGender",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasGoal",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasGoalDescription",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasInstrument",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasMother",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasMotivation",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasName",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasNarrativeElement",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasParticipant",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasPatient",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasPlaceName",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasProtagonist",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasResult",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasSibling",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasSpouse",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasStoryPart",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasThemeDescription",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasTitle",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#hasVictim",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isActionInEvent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isAdjacentTo",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isAfter",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isAlive",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isBefore",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isCausedBy",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isDuring",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isEnemyOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isFiction",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isFriendOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isGoalAchieved",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isLocatedIn",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isLordOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isNarrativeElementOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isPerformedAt",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isRuined",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#isVassalOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#livesAt",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#occursAt",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#publicationYear",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#reveals",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#startsWith",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://emse.fr/narn/ontology#usesItem",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
+  "@id" : "http://www.w3.org/2001/XMLSchema#gYear",
+  "@type" : [ "http://www.w3.org/2000/01/rdf-schema#Datatype" ]
+} ]

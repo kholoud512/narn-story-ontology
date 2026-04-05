@@ -1,0 +1,396 @@
+<http://emse.fr/narn/social> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<http://emse.fr/narn/social> <http://www.w3.org/2002/07/owl#imports> <http://emse.fr/narn/places> .
+<http://emse.fr/narn/social> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Defines character types, family relations,\r\n        and social relations for story plot modelling.\r\n        Applied to the Narn i Chin Hurin.\r\n    "@en .
+<http://emse.fr/narn/social> <http://www.w3.org/2000/01/rdf-schema#label> "Social Relations Module"@en .
+# 
+# 
+# #################################################################
+# #
+# #    Object Properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#hasAncestor
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Transitive closure of hasParent.\r\n        If A hasParent B and B hasParent C,\r\n        then A hasAncestor C.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasAncestor> <http://www.w3.org/2000/01/rdf-schema#label> "has ancestor"@en .
+# 
+# http://emse.fr/narn/ontology#hasChild
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#hasParent> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character has a child.\r\n        Example: Hurin hasChild Turin.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasChild> <http://www.w3.org/2000/01/rdf-schema#label> "has child"@en .
+# 
+# http://emse.fr/narn/ontology#hasDescendant
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#hasAncestor> .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty> .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse of hasAncestor."@en .
+<http://emse.fr/narn/ontology#hasDescendant> <http://www.w3.org/2000/01/rdf-schema#label> "has descendant"@en .
+# 
+# http://emse.fr/narn/ontology#hasFamilyRelationWith
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/2000/01/rdf-schema#comment> "The most general family relation between characters."@en .
+<http://emse.fr/narn/ontology#hasFamilyRelationWith> <http://www.w3.org/2000/01/rdf-schema#label> "has family relation with"@en .
+# 
+# http://emse.fr/narn/ontology#hasFather
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasParent> .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/2002/07/owl#propertyDisjointWith> <http://emse.fr/narn/ontology#hasMother> .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/2000/01/rdf-schema#comment> "A character's father."@en .
+<http://emse.fr/narn/ontology#hasFather> <http://www.w3.org/2000/01/rdf-schema#label> "has father"@en .
+# 
+# http://emse.fr/narn/ontology#hasMother
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasParent> .
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/2000/01/rdf-schema#comment> "A character's mother."@en .
+<http://emse.fr/narn/ontology#hasMother> <http://www.w3.org/2000/01/rdf-schema#label> "has mother"@en .
+# 
+# http://emse.fr/narn/ontology#hasParent
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character has a parent.\r\n        Example: Turin hasParent Hurin.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasParent> <http://www.w3.org/2000/01/rdf-schema#label> "has parent"@en .
+# 
+# http://emse.fr/narn/ontology#hasRelative
+<http://emse.fr/narn/ontology#hasRelative> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasRelative> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasRelative> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#hasRelative> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters are related by family in any way.\r\n        Symmetric and the most general family relation.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasRelative> <http://www.w3.org/2000/01/rdf-schema#label> "has relative"@en .
+# 
+# http://emse.fr/narn/ontology#hasSibling
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters are siblings if they share at least one parent.\r\n        Symmetric and irreflexive.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters share at least one parent.\r\n        Example: Turin hasSibling Nienor.\r\n        Symmetric: if A hasSibling B then B hasSibling A.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasSibling> <http://www.w3.org/2000/01/rdf-schema#label> "has sibling"@en .
+# 
+# http://emse.fr/narn/ontology#hasSocialRelationWith
+<http://emse.fr/narn/ontology#hasSocialRelationWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasSocialRelationWith> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSocialRelationWith> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSocialRelationWith> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The most general social relation between characters.\r\n        All specific social relations are subproperties.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasSocialRelationWith> <http://www.w3.org/2000/01/rdf-schema#label> "has social relation with"@en .
+# 
+# http://emse.fr/narn/ontology#hasSpouse
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasFamilyRelationWith> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters are married to each other.\r\n        Symmetric: if A hasSpouse B then B hasSpouse A.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasSpouse> <http://www.w3.org/2000/01/rdf-schema#label> "has spouse"@en .
+# 
+# http://emse.fr/narn/ontology#isAllyOf
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/2002/07/owl#propertyDisjointWith> <http://emse.fr/narn/ontology#isEnemyOf> .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters or groups cooperate together.\r\n        Symmetric: if A isAllyOf B then B isAllyOf A.\r\n        Example: Turin isAllyOf Beleg.\r\n    "@en .
+<http://emse.fr/narn/ontology#isAllyOf> <http://www.w3.org/2000/01/rdf-schema#label> "is ally of"@en .
+# 
+# http://emse.fr/narn/ontology#isBetrayedBy
+<http://emse.fr/narn/ontology#isBetrayedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isBetrayedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isBetrayedBy> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isBetrayerOf> .
+<http://emse.fr/narn/ontology#isBetrayedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse of isBetrayerOf."@en .
+<http://emse.fr/narn/ontology#isBetrayedBy> <http://www.w3.org/2000/01/rdf-schema#label> "is betrayed by"@en .
+# 
+# http://emse.fr/narn/ontology#isBetrayerOf
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character has betrayed another.\r\n        Example: Mim isBetrayerOf Turin.\r\n    "@en .
+<http://emse.fr/narn/ontology#isBetrayerOf> <http://www.w3.org/2000/01/rdf-schema#label> "is betrayer of"@en .
+# 
+# http://emse.fr/narn/ontology#isCaptiveOf
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isCaptorOf> .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character is held prisoner by another.\r\n        Example: Hurin isCaptiveOf Morgoth.\r\n    "@en .
+<http://emse.fr/narn/ontology#isCaptiveOf> <http://www.w3.org/2000/01/rdf-schema#label> "is captive of"@en .
+# 
+# http://emse.fr/narn/ontology#isCaptorOf
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character holds another prisoner.\r\n        Example: Morgoth isCaptorOf Hurin.\r\n    "@en .
+<http://emse.fr/narn/ontology#isCaptorOf> <http://www.w3.org/2000/01/rdf-schema#label> "is captor of"@en .
+# 
+# http://emse.fr/narn/ontology#isEnemyOf
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters are in opposition to each other.\r\n        Symmetric: if A isEnemyOf B then B isEnemyOf A.\r\n        Example: Turin isEnemyOf Morgoth.\r\n    "@en .
+<http://emse.fr/narn/ontology#isEnemyOf> <http://www.w3.org/2000/01/rdf-schema#label> "is enemy of"@en .
+# 
+# http://emse.fr/narn/ontology#isFriendOf
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty> .
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Two characters have a friendly relationship.\r\n        Symmetric.\r\n        Example: Turin isFriendOf Beleg.\r\n    "@en .
+<http://emse.fr/narn/ontology#isFriendOf> <http://www.w3.org/2000/01/rdf-schema#label> "is friend of"@en .
+# 
+# http://emse.fr/narn/ontology#isLocatedAt
+<http://emse.fr/narn/ontology#isLocatedAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isLocatedAt> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#isLocatedAt> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Place> .
+<http://emse.fr/narn/ontology#Place> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#isLocatedAt> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Where a character currently is during an event.\r\n        Example: Turin isLocatedAt Brethil.\r\n    "@en .
+<http://emse.fr/narn/ontology#isLocatedAt> <http://www.w3.org/2000/01/rdf-schema#label> "is located at"@en .
+# 
+# http://emse.fr/narn/ontology#isLordOf
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/2002/07/owl#propertyDisjointWith> <http://emse.fr/narn/ontology#isVassalOf> .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character holds authority over another.\r\n        Example: Thingol isLordOf the elves of Doriath.\r\n    "@en .
+<http://emse.fr/narn/ontology#isLordOf> <http://www.w3.org/2000/01/rdf-schema#label> "is lord of"@en .
+# 
+# http://emse.fr/narn/ontology#isMentorOf
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character guides or teaches another.\r\n        Example: Beleg isMentorOf Turin.\r\n    "@en .
+<http://emse.fr/narn/ontology#isMentorOf> <http://www.w3.org/2000/01/rdf-schema#label> "is mentor of"@en .
+# 
+# http://emse.fr/narn/ontology#isStudentOf
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isMentorOf> .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse of isMentorOf."@en .
+<http://emse.fr/narn/ontology#isStudentOf> <http://www.w3.org/2000/01/rdf-schema#label> "is student of"@en .
+# 
+# http://emse.fr/narn/ontology#isVassalOf
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://emse.fr/narn/ontology#hasSocialRelationWith> .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://emse.fr/narn/ontology#isLordOf> .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AsymmetricProperty> .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#IrreflexiveProperty> .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character serves and owes loyalty to another.\r\n        Example: Beleg isVassalOf Thingol.\r\n    "@en .
+<http://emse.fr/narn/ontology#isVassalOf> <http://www.w3.org/2000/01/rdf-schema#label> "is vassal of"@en .
+# 
+# http://emse.fr/narn/ontology#livesAt
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/2000/01/rdf-schema#range> <http://emse.fr/narn/ontology#Place> .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character has exactly one home at a time.\r\n    "@en .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character's home or current location.\r\n        Example: Turin livesAt Nargothrond.\r\n    "@en .
+<http://emse.fr/narn/ontology#livesAt> <http://www.w3.org/2000/01/rdf-schema#label> "lives at"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Data properties
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#hasAlias
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An alternative name or nickname of the character.\r\n        Example: Turin was also called Neithan, Agarwaen,\r\n        Turambar, Mormegil.\r\n    "@en .
+<http://emse.fr/narn/ontology#hasAlias> <http://www.w3.org/2000/01/rdf-schema#label> "has alias"@en .
+# 
+# http://emse.fr/narn/ontology#hasDescription
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#comment> "A textual description of the character."@en .
+<http://emse.fr/narn/ontology#hasDescription> <http://www.w3.org/2000/01/rdf-schema#label> "has description"@en .
+# 
+# http://emse.fr/narn/ontology#hasGender
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/2000/01/rdf-schema#comment> "The gender of the character."@en .
+<http://emse.fr/narn/ontology#hasGender> <http://www.w3.org/2000/01/rdf-schema#label> "has gender"@en .
+# 
+# http://emse.fr/narn/ontology#hasName
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/2000/01/rdf-schema#comment> "The name of the character."@en .
+<http://emse.fr/narn/ontology#hasName> <http://www.w3.org/2000/01/rdf-schema#label> "has name"@en .
+# 
+# http://emse.fr/narn/ontology#isAlive
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/2000/01/rdf-schema#domain> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/2000/01/rdf-schema#comment> "Whether the character is alive."@en .
+<http://emse.fr/narn/ontology#isAlive> <http://www.w3.org/2000/01/rdf-schema#label> "is alive"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    Classes
+# #
+# #################################################################
+# 
+# 
+# http://emse.fr/narn/ontology#Ainur
+<http://emse.fr/narn/ontology#Ainur> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Ainur> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#ImmortalCharacter> .
+<http://emse.fr/narn/ontology#Ainur> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An angelic/divine being of great power.\r\n        Divided into Valar (greater) and Maiar (lesser).\r\n    "@en .
+<http://emse.fr/narn/ontology#Ainur> <http://www.w3.org/2000/01/rdf-schema#label> "Ainur"@en .
+# 
+# http://emse.fr/narn/ontology#Character
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid1 .
+_:genid1 <http://www.w3.org/2002/07/owl#minCardinality> "1"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+_:genid1 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#hasName> .
+_:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Any being who appears in the story and can\r\n        participate in events, have relations with others,\r\n        and be located at places.\r\n    "@en .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#comment> "Every character must have at least one name."@en .
+<http://emse.fr/narn/ontology#Character> <http://www.w3.org/2000/01/rdf-schema#label> "Character"@en .
+# 
+# http://emse.fr/narn/ontology#Dragon
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MortalCharacter> .
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid2 .
+_:genid2 <http://www.w3.org/2002/07/owl#someValuesFrom> <http://emse.fr/narn/ontology#Elf> .
+_:genid2 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#isEnemyOf> .
+_:genid2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A great fire-breathing creature.\r\n        In the Narn: Glaurung, the first dragon.\r\n    "@en .
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/2000/01/rdf-schema#comment> "Every Dragon is enemy of at least one Elf."@en .
+<http://emse.fr/narn/ontology#Dragon> <http://www.w3.org/2000/01/rdf-schema#label> "Dragon"@en .
+# 
+# http://emse.fr/narn/ontology#Dwarf
+<http://emse.fr/narn/ontology#Dwarf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Dwarf> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MortalCharacter> .
+<http://emse.fr/narn/ontology#Dwarf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A mortal dwarf character (Naugrim in the Narn).\r\n        Examples: Mim the Petty-dwarf.\r\n    "@en .
+<http://emse.fr/narn/ontology#Dwarf> <http://www.w3.org/2000/01/rdf-schema#label> "Dwarf"@en .
+# 
+# http://emse.fr/narn/ontology#Elf
+<http://emse.fr/narn/ontology#Elf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Elf> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#ImmortalCharacter> .
+<http://emse.fr/narn/ontology#Elf> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        An immortal elven character (Quendi in the Narn).\r\n        Examples: Thingol, Melian, Beleg, Finduilas.\r\n    "@en .
+<http://emse.fr/narn/ontology#Elf> <http://www.w3.org/2000/01/rdf-schema#label> "Elf"@en .
+# 
+# http://emse.fr/narn/ontology#Human
+<http://emse.fr/narn/ontology#Human> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Human> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MortalCharacter> .
+<http://emse.fr/narn/ontology#Human> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A mortal human character (Atani in the Narn).\r\n        Examples: Turin, Hurin, Morwen, Nienor.\r\n    "@en .
+<http://emse.fr/narn/ontology#Human> <http://www.w3.org/2000/01/rdf-schema#label> "Human"@en .
+# 
+# http://emse.fr/narn/ontology#ImmortalCharacter
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> _:genid3 .
+_:genid3 <http://www.w3.org/2002/07/owl#hasValue> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid3 <http://www.w3.org/2002/07/owl#onProperty> <http://emse.fr/narn/ontology#isAlive> .
+_:genid3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Restriction> .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2002/07/owl#disjointWith> <http://emse.fr/narn/ontology#MortalCharacter> .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character who does not die of age.\r\n        In the Narn: Elves (Quendi), Ainur (Maiar, Valar).\r\n    "@en .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Immortal characters do not die of age.\r\n        They are always alive unless killed.\r\n    "@en .
+<http://emse.fr/narn/ontology#ImmortalCharacter> <http://www.w3.org/2000/01/rdf-schema#label> "Immortal Character"@en .
+# 
+# http://emse.fr/narn/ontology#Maiar
+<http://emse.fr/narn/ontology#Maiar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Maiar> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Ainur> .
+<http://emse.fr/narn/ontology#Maiar> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        Lesser Ainur who serve the Valar.\r\n        In the Narn: Melian (elf-queen), Morgoth (fallen Valar).\r\n    "@en .
+<http://emse.fr/narn/ontology#Maiar> <http://www.w3.org/2000/01/rdf-schema#label> "Maiar"@en .
+# 
+# http://emse.fr/narn/ontology#MortalCharacter
+<http://emse.fr/narn/ontology#MortalCharacter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#MortalCharacter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Character> .
+<http://emse.fr/narn/ontology#MortalCharacter> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A character who can die permanently.\r\n        In the Narn: Humans (Atani), Dwarves (Naugrim).\r\n    "@en .
+<http://emse.fr/narn/ontology#MortalCharacter> <http://www.w3.org/2000/01/rdf-schema#label> "Mortal Character"@en .
+# 
+# http://emse.fr/narn/ontology#Orc
+<http://emse.fr/narn/ontology#Orc> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Orc> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#MortalCharacter> .
+<http://emse.fr/narn/ontology#Orc> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        A corrupted creature serving Morgoth (Yrch).\r\n        Mortal and evil servants of the dark lord.\r\n    "@en .
+<http://emse.fr/narn/ontology#Orc> <http://www.w3.org/2000/01/rdf-schema#label> "Orc"@en .
+# 
+# http://emse.fr/narn/ontology#Place
+# 
+# http://emse.fr/narn/ontology#Valar
+<http://emse.fr/narn/ontology#Valar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://emse.fr/narn/ontology#Valar> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://emse.fr/narn/ontology#Ainur> .
+<http://emse.fr/narn/ontology#Valar> <http://www.w3.org/2000/01/rdf-schema#comment> "\r\n        The greatest of the Ainur, ruling powers of the world.\r\n    "@en .
+<http://emse.fr/narn/ontology#Valar> <http://www.w3.org/2000/01/rdf-schema#label> "Valar"@en .
+# 
+# 
+# 
+# #################################################################
+# #
+# #    General axioms
+# #
+# #################################################################
+# 
+# 
+_:genid4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid4 <http://www.w3.org/2002/07/owl#members> _:genid8 .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid7 .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid6 .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid5 .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Orc> .
+_:genid5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Human> .
+_:genid6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Dwarf> .
+_:genid7 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Dragon> .
+_:genid8 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+_:genid9 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AllDisjointClasses> .
+_:genid9 <http://www.w3.org/2002/07/owl#members> _:genid12 .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid11 .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:genid10 .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Valar> .
+_:genid10 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Maiar> .
+_:genid11 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <http://emse.fr/narn/ontology#Elf> .
+_:genid12 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> .
+# 
+# Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

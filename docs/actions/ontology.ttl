@@ -1,0 +1,596 @@
+@prefix : <http://emse.fr/narn/actions#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://emse.fr/narn/actions#> .
+
+<http://emse.fr/narn/actions> rdf:type owl:Ontology ;
+                               owl:imports <http://emse.fr/narn/events> ,
+                                           <http://emse.fr/narn/social> ;
+                               rdfs:comment """
+        Defines intentional actions performed by characters.
+        Actions differ from Events in that they require
+        an intentional agent who performs them deliberately.
+        Applied to the Narn i Chin Hurin.
+    """@en ;
+                               rdfs:label "Actions Module"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#actionFollows
+<http://emse.fr/narn/ontology#actionFollows> rdf:type owl:ObjectProperty ;
+                                             owl:inverseOf <http://emse.fr/narn/ontology#actionPrecedes> ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:comment "Inverse of actionPrecedes."@en ;
+                                             rdfs:label "action follows"@en .
+
+
+###  http://emse.fr/narn/ontology#actionPrecedes
+<http://emse.fr/narn/ontology#actionPrecedes> rdf:type owl:ObjectProperty ,
+                                                       owl:AsymmetricProperty ,
+                                                       owl:TransitiveProperty ,
+                                                       owl:IrreflexiveProperty ;
+                                              rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                              rdfs:range <http://emse.fr/narn/ontology#Action> ;
+                                              rdfs:comment """
+        One action happens before another.
+        Asymmetric and irreflexive.
+    """@en ;
+                                              rdfs:label "action precedes"@en .
+
+
+###  http://emse.fr/narn/ontology#causesEvent
+<http://emse.fr/narn/ontology#causesEvent> rdf:type owl:ObjectProperty ,
+                                                    owl:IrreflexiveProperty ;
+                                           rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                           rdfs:range <http://emse.fr/narn/ontology#Event> ;
+                                           rdfs:comment """
+        An action directly causes an event to occur.
+        Example: Morgoth's Cursing action
+        causes the Curse event.
+    """@en ,
+                                                        "An action cannot cause itself."@en ;
+                                           rdfs:label "causes event"@en .
+
+
+###  http://emse.fr/narn/ontology#hasAgent
+<http://emse.fr/narn/ontology#hasAgent> rdf:type owl:ObjectProperty ;
+                                        rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                        rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                        owl:propertyDisjointWith <http://emse.fr/narn/ontology#hasPatient> ;
+                                        rdfs:comment """
+        The character who intentionally performs
+        the action. Every action must have an agent.
+        Example: Turin hasAgent of the killing.
+    """@en ;
+                                        rdfs:label "has agent"@en .
+
+
+###  http://emse.fr/narn/ontology#hasGoal
+<http://emse.fr/narn/ontology#hasGoal> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                       rdfs:range <http://emse.fr/narn/ontology#Goal> ;
+                                       rdfs:comment """
+        The intended outcome or purpose of the action.
+        Example: Turin's goal is to free his
+        people from Glaurung's tyranny.
+    """@en ;
+                                       rdfs:label "has goal"@en .
+
+
+###  http://emse.fr/narn/ontology#hasInstrument
+<http://emse.fr/narn/ontology#hasInstrument> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range <http://emse.fr/narn/ontology#Item> ;
+                                             rdfs:comment """
+        The item used by the agent to perform
+        the action.
+        Example: Turin uses Gurthang (sword)
+        as instrument of the killing.
+    """@en ;
+                                             rdfs:label "has instrument"@en .
+
+
+###  http://emse.fr/narn/ontology#hasPatient
+<http://emse.fr/narn/ontology#hasPatient> rdf:type owl:ObjectProperty ;
+                                          rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                          rdfs:range <http://emse.fr/narn/ontology#Character> ;
+                                          rdfs:comment """
+        The character or thing that is affected
+        by the action.
+        Example: Glaurung is the patient of
+        Turin's killing action.
+    """@en ;
+                                          rdfs:label "has patient"@en .
+
+
+###  http://emse.fr/narn/ontology#hasResult
+<http://emse.fr/narn/ontology#hasResult> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                         rdfs:range <http://emse.fr/narn/ontology#Event> ;
+                                         rdfs:comment """
+        The actual outcome of the action,
+        which may differ from the goal.
+        Example: The result of Turin's killing
+        of Glaurung is Nienor's death.
+    """@en ;
+                                         rdfs:label "has result"@en .
+
+
+###  http://emse.fr/narn/ontology#isActionInEvent
+<http://emse.fr/narn/ontology#isActionInEvent> rdf:type owl:ObjectProperty ;
+                                               rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                               rdfs:range <http://emse.fr/narn/ontology#Event> ;
+                                               rdfs:comment """
+        An action takes place within a larger event.
+        Example: the Killing action is part of
+        the Battle event.
+    """@en ;
+                                               rdfs:label "is action in event"@en .
+
+
+###  http://emse.fr/narn/ontology#isPerformedAt
+<http://emse.fr/narn/ontology#isPerformedAt> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range <http://emse.fr/narn/ontology#Place> ;
+                                             rdfs:comment """
+        The place where the action is performed.
+        Example: Turin's killing of Glaurung
+        is performed at Cabed-en-Aras.
+    """@en ;
+                                             rdfs:label "is performed at"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://emse.fr/narn/ontology#hasActionName
+<http://emse.fr/narn/ontology#hasActionName> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range xsd:string ;
+                                             rdfs:comment "The name of the action."@en ;
+                                             rdfs:label "has action name"@en .
+
+
+###  http://emse.fr/narn/ontology#hasGoalDescription
+<http://emse.fr/narn/ontology#hasGoalDescription> rdf:type owl:DatatypeProperty ;
+                                                  rdfs:domain <http://emse.fr/narn/ontology#Goal> ;
+                                                  rdfs:range xsd:string ;
+                                                  rdfs:comment "A textual description of the goal."@en ;
+                                                  rdfs:label "has goal description"@en .
+
+
+###  http://emse.fr/narn/ontology#hasMotivation
+<http://emse.fr/narn/ontology#hasMotivation> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range xsd:string ;
+                                             rdfs:comment """
+        A textual description of why the agent
+        performed the action.
+    """@en ;
+                                             rdfs:label "has motivation"@en .
+
+
+###  http://emse.fr/narn/ontology#isGoalAchieved
+<http://emse.fr/narn/ontology#isGoalAchieved> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <http://emse.fr/narn/ontology#Goal> ;
+                                              rdfs:range xsd:boolean ;
+                                              rdfs:comment "Whether the goal was achieved."@en ;
+                                              rdfs:label "is goal achieved"@en .
+
+
+###  http://emse.fr/narn/ontology#isIntentional
+<http://emse.fr/narn/ontology#isIntentional> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <http://emse.fr/narn/ontology#Action> ;
+                                             rdfs:range xsd:boolean ;
+                                             rdfs:comment """
+        Whether the action was deliberate.
+        All Actions are intentional by definition,
+        but this can be made explicit.
+    """@en ;
+                                             rdfs:label "is intentional"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://emse.fr/narn/ontology#AchievedGoal
+<http://emse.fr/narn/ontology#AchievedGoal> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#Goal> ;
+                                            owl:disjointWith <http://emse.fr/narn/ontology#FailedGoal> ;
+                                            rdfs:comment """
+        A goal that was successfully accomplished
+        by the agent.
+    """@en ;
+                                            rdfs:label "Achieved Goal"@en .
+
+
+###  http://emse.fr/narn/ontology#Action
+<http://emse.fr/narn/ontology#Action> rdf:type owl:Class ;
+                                      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                        owl:onProperty <http://emse.fr/narn/ontology#hasAgent> ;
+                                                        owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                      ] ,
+                                                      [ rdf:type owl:Restriction ;
+                                                        owl:onProperty <http://emse.fr/narn/ontology#isPerformedAt> ;
+                                                        owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                      ] ;
+                                      rdfs:comment """
+        An intentional act performed by a character (agent).
+        Unlike an Event (which just happens), an Action
+        requires a deliberate agent who chooses to do it.
+        Actions can be part of Events.
+        Example: Turin CHOOSES to kill Glaurung = Action.
+                 Glaurung dying = Event (Death).
+    """@en ,
+                                                   """
+        Every action must have at least one agent
+        who performs it intentionally.
+    """@en ,
+                                                   "Every action must be performed somewhere."@en ;
+                                      rdfs:label "Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Ainur
+<http://emse.fr/narn/ontology#Ainur> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#Allying
+<http://emse.fr/narn/ontology#Allying> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#SocialAction> ;
+                                       rdfs:comment """
+        A social action of forming an alliance.
+    """@en ;
+                                       rdfs:label "Allying"@en .
+
+
+###  http://emse.fr/narn/ontology#Attacking
+<http://emse.fr/narn/ontology#Attacking> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#CombatAction> ;
+                                         rdfs:comment """
+        An action where an agent strikes another.
+        Does not necessarily result in death.
+    """@en ;
+                                         rdfs:label "Attacking"@en .
+
+
+###  http://emse.fr/narn/ontology#Betraying
+<http://emse.fr/narn/ontology#Betraying> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#SocialAction> ,
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty <http://emse.fr/narn/ontology#hasPatient> ;
+                                                           owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                         ] ;
+                                         rdfs:comment """
+        A social action of breaking trust
+        or loyalty with another.
+        In the Narn: Mim betrays Turin
+        to the orcs for gold.
+    """@en ,
+                                                      "A betrayal must have at least one victim."@en ;
+                                         rdfs:label "Betraying"@en .
+
+
+###  http://emse.fr/narn/ontology#Character
+<http://emse.fr/narn/ontology#Character> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#CombatAction
+<http://emse.fr/narn/ontology#CombatAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#PhysicalAction> ;
+                                            rdfs:comment """
+        A physical action involving fighting.
+        Examples: attacking, defending, killing.
+    """@en ;
+                                            rdfs:label "Combat Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Commanding
+<http://emse.fr/narn/ontology#Commanding> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ;
+                                          rdfs:comment """
+        A verbal action where an agent orders
+        another to do something.
+        Example: Morgoth commands his orcs.
+    """@en ;
+                                          rdfs:label "Commanding"@en .
+
+
+###  http://emse.fr/narn/ontology#Cursing
+<http://emse.fr/narn/ontology#Cursing> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <http://emse.fr/narn/ontology#hasAgent> ;
+                                                         owl:someValuesFrom <http://emse.fr/narn/ontology#Ainur>
+                                                       ] ;
+                                       rdfs:comment """
+        A verbal action of placing a curse on
+        someone using supernatural power.
+        In the Narn: Morgoth curses Hurin
+        and his descendants.
+    """@en ,
+                                                    """
+        Only Ainur (divine beings) can perform
+        a Cursing action with supernatural power.
+    """@en ;
+                                       rdfs:label "Cursing"@en .
+
+
+###  http://emse.fr/narn/ontology#Deceiving
+<http://emse.fr/narn/ontology#Deceiving> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ,
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty <http://emse.fr/narn/ontology#hasPatient> ;
+                                                           owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                         ] ;
+                                         rdfs:comment """
+        A verbal action of deliberately misleading another.
+        In the Narn: Glaurung deceives Nienor
+        with his dragon-spell.
+    """@en ,
+                                                      "Deceiving must affect at least one patient."@en ;
+                                         rdfs:label "Deceiving"@en .
+
+
+###  http://emse.fr/narn/ontology#Deciding
+<http://emse.fr/narn/ontology#Deciding> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#MentalAction> ;
+                                        rdfs:comment """
+        A mental action of making a choice.
+        In the Narn: Turin decides to go to
+        Nargothrond against advice.
+    """@en ;
+                                        rdfs:label "Deciding"@en .
+
+
+###  http://emse.fr/narn/ontology#Defending
+<http://emse.fr/narn/ontology#Defending> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#CombatAction> ;
+                                         rdfs:comment """
+        An action where an agent protects
+        themselves or another.
+        In the Narn: Beleg defends Turin.
+    """@en ;
+                                         rdfs:label "Defending"@en .
+
+
+###  http://emse.fr/narn/ontology#Event
+<http://emse.fr/narn/ontology#Event> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#FailedGoal
+<http://emse.fr/narn/ontology#FailedGoal> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://emse.fr/narn/ontology#Goal> ;
+                                          rdfs:comment """
+        A goal that the agent intended but
+        did not accomplish.
+        In the Narn: Turin's goal to save
+        his family ultimately fails.
+    """@en ;
+                                          rdfs:label "Failed Goal"@en .
+
+
+###  http://emse.fr/narn/ontology#Fleeing
+<http://emse.fr/narn/ontology#Fleeing> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#TravelAction> ;
+                                       rdfs:comment """
+        An action of running away from danger.
+        In the Narn: Turin flees from Doriath.
+    """@en ;
+                                       rdfs:label "Fleeing"@en .
+
+
+###  http://emse.fr/narn/ontology#Following
+<http://emse.fr/narn/ontology#Following> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#TravelAction> ;
+                                         rdfs:comment """
+        An action of going after someone.
+        In the Narn: Beleg follows Turin
+        into the wilderness.
+    """@en ;
+                                         rdfs:label "Following"@en .
+
+
+###  http://emse.fr/narn/ontology#GivingAction
+<http://emse.fr/narn/ontology#GivingAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#PhysicalAction> ;
+                                            rdfs:comment """
+        An action of transferring an item to another.
+        Example: giving a sword, giving shelter.
+    """@en ;
+                                            rdfs:label "Giving Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Goal
+<http://emse.fr/narn/ontology#Goal> rdf:type owl:Class ;
+                                    rdfs:comment """
+        The intended outcome that an agent wants
+        to achieve through an action.
+        Goals may or may not be achieved.
+    """@en ;
+                                    rdfs:label "Goal"@en .
+
+
+###  http://emse.fr/narn/ontology#Item
+<http://emse.fr/narn/ontology#Item> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#Killing
+<http://emse.fr/narn/ontology#Killing> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#CombatAction> ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <http://emse.fr/narn/ontology#hasInstrument> ;
+                                                         owl:someValuesFrom <http://emse.fr/narn/ontology#Weapon>
+                                                       ] ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <http://emse.fr/narn/ontology#hasPatient> ;
+                                                         owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                       ] ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <http://emse.fr/narn/ontology#hasAgent> ;
+                                                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                       ] ;
+                                       rdfs:comment """
+        A Killing has exactly one agent (the killer)
+        and at least one patient (the killed).
+    """@en ,
+                                                    """
+        A Killing must use at least one weapon
+        as instrument.
+    """@en ,
+                                                    """
+        An action where an agent causes the death
+        of another character.
+        In the Narn: Turin kills Glaurung,
+        Turin kills Brandir.
+    """@en ;
+                                       rdfs:label "Killing"@en .
+
+
+###  http://emse.fr/narn/ontology#MentalAction
+<http://emse.fr/narn/ontology#MentalAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#Action> ;
+                                            rdfs:comment """
+        An action performed in the mind.
+        Examples: deciding, planning, believing,
+        remembering, intending.
+    """@en ;
+                                            rdfs:label "Mental Action"@en .
+
+
+###  http://emse.fr/narn/ontology#PhysicalAction
+<http://emse.fr/narn/ontology#PhysicalAction> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://emse.fr/narn/ontology#Action> ;
+                                              rdfs:comment """
+        An action involving bodily movement or
+        physical force. Examples: fighting,
+        travelling, building, killing.
+    """@en ;
+                                              rdfs:label "Physical Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Place
+<http://emse.fr/narn/ontology#Place> rdf:type owl:Class .
+
+
+###  http://emse.fr/narn/ontology#Planning
+<http://emse.fr/narn/ontology#Planning> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#MentalAction> ;
+                                        rdfs:comment """
+        A mental action of forming a strategy
+        or course of action.
+    """@en ;
+                                        rdfs:label "Planning"@en .
+
+
+###  http://emse.fr/narn/ontology#Promising
+<http://emse.fr/narn/ontology#Promising> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ;
+                                         rdfs:comment """
+        A verbal action of committing to do something.
+        Example: Turin promises to return.
+    """@en ;
+                                         rdfs:label "Promising"@en .
+
+
+###  http://emse.fr/narn/ontology#Rescuing
+<http://emse.fr/narn/ontology#Rescuing> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#SocialAction> ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://emse.fr/narn/ontology#hasAgent> ;
+                                                          owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://emse.fr/narn/ontology#hasPatient> ;
+                                                          owl:minCardinality "1"^^xsd:nonNegativeInteger
+                                                        ] ;
+                                        rdfs:comment """
+        A rescue must have a rescuer (agent)
+        and a rescued character (patient).
+    """@en ,
+                                                     """
+        A social action of saving another
+        from danger.
+        In the Narn: Beleg rescues Turin
+        from the orcs.
+    """@en ;
+                                        rdfs:label "Rescuing"@en .
+
+
+###  http://emse.fr/narn/ontology#SocialAction
+<http://emse.fr/narn/ontology#SocialAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#Action> ;
+                                            rdfs:comment """
+        An action that creates or changes a
+        social relation. Examples: allying,
+        betraying, commanding, swearing loyalty.
+    """@en ;
+                                            rdfs:label "Social Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Swearing
+<http://emse.fr/narn/ontology#Swearing> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ;
+                                        rdfs:comment """
+        A solemn verbal commitment or oath.
+        Example: swearing loyalty to a lord.
+    """@en ;
+                                        rdfs:label "Swearing"@en .
+
+
+###  http://emse.fr/narn/ontology#TravelAction
+<http://emse.fr/narn/ontology#TravelAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#PhysicalAction> ;
+                                            rdfs:comment """
+        An action of moving from one place to another.
+        Examples: fleeing, journeying, following.
+    """@en ;
+                                            rdfs:label "Travel Action"@en .
+
+
+###  http://emse.fr/narn/ontology#VerbalAction
+<http://emse.fr/narn/ontology#VerbalAction> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://emse.fr/narn/ontology#Action> ;
+                                            rdfs:comment """
+        An action performed through speech or
+        language. Examples: commanding, promising,
+        cursing, lying, warning.
+    """@en ;
+                                            rdfs:label "Verbal Action"@en .
+
+
+###  http://emse.fr/narn/ontology#Warning
+<http://emse.fr/narn/ontology#Warning> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://emse.fr/narn/ontology#VerbalAction> ;
+                                       rdfs:comment """
+        A verbal action of alerting someone to danger.
+        Example: Ulmo warns Turin about Nargothrond.
+    """@en ;
+                                       rdfs:label "Warning"@en .
+
+
+###  http://emse.fr/narn/ontology#Weapon
+<http://emse.fr/narn/ontology#Weapon> rdf:type owl:Class .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://emse.fr/narn/ontology#MentalAction>
+                <http://emse.fr/narn/ontology#PhysicalAction>
+                <http://emse.fr/narn/ontology#SocialAction>
+                <http://emse.fr/narn/ontology#VerbalAction>
+              )
+] .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
