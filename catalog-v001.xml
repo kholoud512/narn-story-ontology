@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-    <uri
-        name="http://emse.fr/narn/places"
-        uri="places.ttl"/>
-    <uri
-        name="http://emse.fr/narn/events"
-        uri="events.ttl"/>
-    <uri
-        name="http://emse.fr/narn/social"
-        uri="social.ttl"/>
-    <uri
-        name="http://emse.fr/narn/plot"
-        uri="plot.ttl"/>
-    <uri
-        name="http://emse.fr/narn/actions"
-        uri="actions.ttl"/>
+<catalog prefer="public"
+  xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
 
-    <uri name="http://emse.fr/narn/instances"
-         uri="instances.ttl"/>
+    <!-- My modules -->
+    <uri name="http://emse.fr/narn/places"    uri="places.ttl"/>
+    <uri name="http://emse.fr/narn/events"    uri="events.ttl"/>
+    <uri name="http://emse.fr/narn/social"    uri="social.ttl"/>
+    <uri name="http://emse.fr/narn/plot"      uri="plot.ttl"/>
+    <uri name="http://emse.fr/narn/actions"   uri="actions.ttl"/>
+    <uri name="http://emse.fr/narn/instances" uri="instances.ttl"/>
+
+    <!-- Teacher's files (downloaded from homework page) -->
+    <uri name="http://purl.org/family/"       uri="fo.ttl"/>
+    <uri name="http://purl.org/meo/"          uri="meo.ttl"/>
+    <uri name="https://purl.org/region/rcc8/" uri="rcc.ttl"/>
+
 </catalog>

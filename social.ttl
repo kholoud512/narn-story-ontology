@@ -3,329 +3,110 @@
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+@prefix fo:    <http://purl.org/family/> .
+@prefix meo:   <http://purl.org/meo/> .
 
+# ─────────────────────────────────────────────
 # Ontology Declaration
+# ─────────────────────────────────────────────
 <http://emse.fr/narn/social>
     rdf:type owl:Ontology ;
     rdfs:label "Social Relations Module"@en ;
+    dc:title "Social Relations for Story Plot Ontology"@en ;
+    dc:creator "Kholoud" ;
     rdfs:comment """
-        Defines character types, family relations,
-        and social relations for story plot modelling.
-        Applied to the Narn i Chin Hurin.
+        Defines social relations between characters.
+        Imports the teacher's provided ontologies:
+        - Family Ontology (fo.ttl):
+          https://www.emse.fr/~zimmermann/Teaching/KRR/Homework/fo.ttl
+        - Middle-earth Ontology (meo.ttl):
+          https://www.emse.fr/~zimmermann/Teaching/KRR/Homework/meo.ttl
+
+        The meo.ttl already imports fo.ttl, so importing meo
+        gives us both fo and meo automatically.
+
+        This module ADDS:
+        - :Character as umbrella class linking to meo classes
+        - Social relations (lord/vassal, ally/enemy, etc.)
+        - Location relation for characters
+        - Rich axioms constraining social relations
     """@en ;
-    owl:imports <http://emse.fr/narn/places> .
+    owl:imports <http://purl.org/meo/> ;
+    owl:imports <http://emse.fr/narn/places> ;
+    rdfs:seeAlso
+        <https://www.emse.fr/~zimmermann/Teaching/KRR/Homework/fo.ttl> ;
+    rdfs:seeAlso
+        <https://www.emse.fr/~zimmermann/Teaching/KRR/Homework/meo.ttl> .
 
 
-# SECTION 1 — CHARACTER HIERARCHY
+# ═════════════════════════════════════════════
+# SECTION 1 — CHARACTER CLASS
+# (linking our ontology to meo.ttl classes)
+# ═════════════════════════════════════════════
 
-# Top-level Character class 
 :Character
     rdf:type owl:Class ;
     rdfs:label "Character"@en ;
     rdfs:comment """
-        Any being who appears in the story and can
-        participate in events, have relations with others,
-        and be located at places.
-    """@en .
+        A being who participates in events in the story.
+        In Middle-earth, characters include:
+        - Elves (meo:Quendë / meo:Elda)
+        - Men/Humans (meo:Atan)
+        - Dwarves (meo:Casar)
+        - Ainur: Valar (meo:Vala) and Maiar (meo:Maia)
+        - Dragons (meo:Lócë)
+        - Trolls (meo:Torog)
 
-# Two main branches: Mortal / Immortal 
-:MortalCharacter
-    rdf:type owl:Class ;
-    rdfs:subClassOf :Character ;
-    rdfs:label "Mortal Character"@en ;
-    rdfs:comment """
-        A character who can die permanently.
-        In the Narn: Humans (Atani), Dwarves (Naugrim).
-    """@en .
-
-:ImmortalCharacter
-    rdf:type owl:Class ;
-    rdfs:subClassOf :Character ;
-    rdfs:label "Immortal Character"@en ;
-    rdfs:comment """
-        A character who does not die of age.
-        In the Narn: Elves (Quendi), Ainur (Maiar, Valar).
-    """@en .
-
-# Mortals and Immortals are disjoint 
-[]  rdf:type owl:AllDisjointClasses ;
-    owl:members ( :MortalCharacter :ImmortalCharacter ) .
-
-
-# Mortal subtypes 
-:Human
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MortalCharacter ;
-    rdfs:label "Human"@en ;
-    rdfs:comment """
-        A mortal human character (Atani in the Narn).
-        Examples: Turin, Hurin, Morwen, Nienor.
-    """@en .
-
-:Dwarf
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MortalCharacter ;
-    rdfs:label "Dwarf"@en ;
-    rdfs:comment """
-        A mortal dwarf character (Naugrim in the Narn).
-        Examples: Mim the Petty-dwarf.
-    """@en .
-
-:Dragon
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MortalCharacter ;
-    rdfs:label "Dragon"@en ;
-    rdfs:comment """
-        A great fire-breathing creature.
-        In the Narn: Glaurung, the first dragon.
-    """@en .
-
-:Orc
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MortalCharacter ;
-    rdfs:label "Orc"@en ;
-    rdfs:comment """
-        A corrupted creature serving Morgoth (Yrch).
-        Mortal and evil servants of the dark lord.
-    """@en .
-
-
-# Immortal subtypes 
-:Elf
-    rdf:type owl:Class ;
-    rdfs:subClassOf :ImmortalCharacter ;
-    rdfs:label "Elf"@en ;
-    rdfs:comment """
-        An immortal elven character (Quendi in the Narn).
-        Examples: Thingol, Melian, Beleg, Finduilas.
-    """@en .
-
-:Ainur
-    rdf:type owl:Class ;
-    rdfs:subClassOf :ImmortalCharacter ;
-    rdfs:label "Ainur"@en ;
-    rdfs:comment """
-        An angelic/divine being of great power.
-        Divided into Valar (greater) and Maiar (lesser).
-    """@en .
-
-:Valar
-    rdf:type owl:Class ;
-    rdfs:subClassOf :Ainur ;
-    rdfs:label "Valar"@en ;
-    rdfs:comment """
-        The greatest of the Ainur, ruling powers of the world.
-    """@en .
-
-:Maiar
-    rdf:type owl:Class ;
-    rdfs:subClassOf :Ainur ;
-    rdfs:label "Maiar"@en ;
-    rdfs:comment """
-        Lesser Ainur who serve the Valar.
-        In the Narn: Melian (elf-queen), Morgoth (fallen Valar).
-    """@en .
-
-# All mortal races are disjoint 
-[]  rdf:type owl:AllDisjointClasses ;
-    owl:members ( :Human :Dwarf :Dragon :Orc ) .
-
-# All immortal races are disjoint 
-[]  rdf:type owl:AllDisjointClasses ;
-    owl:members ( :Elf :Valar :Maiar ) .
-
-
-# SECTION 2 — CHARACTER DATA PROPERTIES
-
-:hasName
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has name"@en ;
-    rdfs:comment "The name of the character."@en ;
-    rdfs:domain :Character ;
-    rdfs:range  xsd:string .
-
-:hasAlias
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has alias"@en ;
-    rdfs:comment """
-        An alternative name or nickname of the character.
-        Example: Turin was also called Neithan, Agarwaen,
-        Turambar, Mormegil.
+        All these meo classes are subclasses of :Character.
+        Usage: :Turin rdf:type meo:Atan, :Character .
     """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  xsd:string .
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-:hasGender
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has gender"@en ;
-    rdfs:comment "The gender of the character."@en ;
-    rdfs:domain :Character ;
-    rdfs:range  xsd:string .
-
-:isAlive
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "is alive"@en ;
-    rdfs:comment "Whether the character is alive."@en ;
-    rdfs:domain :Character ;
-    rdfs:range  xsd:boolean .
-
-:hasDescription
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has description"@en ;
-    rdfs:comment "A textual description of the character."@en ;
-    rdfs:domain :Character ;
-    rdfs:range  xsd:string .
+# ── Link meo classes to :Character ────────────
+meo:Ainu     rdfs:subClassOf :Character .
+meo:Eruhin   rdfs:subClassOf :Character .
+meo:Atan     rdfs:subClassOf :Character .
+meo:Casar    rdfs:subClassOf :Character .
+meo:Lócë     rdfs:subClassOf :Character .
+meo:Torog    rdfs:subClassOf :Character .
+meo:EvilBeing rdfs:subClassOf :Character .
 
 
-# SECTION 3 — FAMILY RELATIONS
+# ═════════════════════════════════════════════
+# SECTION 2 — SOCIAL RELATIONS
+# (the assignment says: add social relations
+#  using prefix loc: as exemplified in the Narn)
+# ═════════════════════════════════════════════
 
-# Top family property 
-:hasFamilyRelationWith
-    rdf:type owl:ObjectProperty ;
-    rdfs:label "has family relation with"@en ;
-    rdfs:comment "The most general family relation between characters."@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:SymmetricProperty .
-
-# hasParent / hasChild 
-:hasParent
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    rdfs:label "has parent"@en ;
-    rdfs:comment """
-        A character has a parent.
-        Example: Turin hasParent Hurin.
-    """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:IrreflexiveProperty ;
-    rdf:type owl:AsymmetricProperty .
-
-:hasChild
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    owl:inverseOf :hasParent ;
-    rdfs:label "has child"@en ;
-    rdfs:comment """
-        A character has a child.
-        Example: Hurin hasChild Turin.
-    """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:IrreflexiveProperty ;
-    rdf:type owl:AsymmetricProperty .
-
-# hasMother / hasFather 
-:hasMother
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasParent ;
-    rdfs:label "has mother"@en ;
-    rdfs:comment "A character's mother."@en ;
-    rdf:type owl:FunctionalProperty ;
-    rdf:type owl:IrreflexiveProperty .
-
-:hasFather
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasParent ;
-    rdfs:label "has father"@en ;
-    rdfs:comment "A character's father."@en ;
-    rdf:type owl:FunctionalProperty ;
-    rdf:type owl:IrreflexiveProperty .
-
-# hasMother and hasFather are disjoint 
-:hasMother owl:propertyDisjointWith :hasFather .
-
-# hasSibling 
-:hasSibling
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    rdfs:label "has sibling"@en ;
-    rdfs:comment """
-        Two characters share at least one parent.
-        Example: Turin hasSibling Nienor.
-        Symmetric: if A hasSibling B then B hasSibling A.
-    """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:SymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
-
-# hasSpouse 
-:hasSpouse
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    rdfs:label "has spouse"@en ;
-    rdfs:comment """
-        Two characters are married to each other.
-        Symmetric: if A hasSpouse B then B hasSpouse A.
-    """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:SymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
-
-# hasAncestor 
-:hasAncestor
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    rdfs:label "has ancestor"@en ;
-    rdfs:comment """
-        Transitive closure of hasParent.
-        If A hasParent B and B hasParent C,
-        then A hasAncestor C.
-    """@en ;
-    rdfs:domain :Character ;
-    rdfs:range  :Character ;
-    rdf:type owl:TransitiveProperty ;
-    rdf:type owl:IrreflexiveProperty ;
-    rdf:type owl:AsymmetricProperty .
-
-:hasDescendant
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    owl:inverseOf :hasAncestor ;
-    rdfs:label "has descendant"@en ;
-    rdfs:comment "Inverse of hasAncestor."@en ;
-    rdf:type owl:TransitiveProperty ;
-    rdf:type owl:IrreflexiveProperty .
-
-# hasRelative 
-:hasRelative
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasFamilyRelationWith ;
-    rdfs:label "has relative"@en ;
-    rdfs:comment """
-        Two characters are related by family in any way.
-        Symmetric and the most general family relation.
-    """@en ;
-    rdf:type owl:SymmetricProperty .
-
-
-# SECTION 4 — SOCIAL RELATIONS
-
-# Top social property 
 :hasSocialRelationWith
     rdf:type owl:ObjectProperty ;
     rdfs:label "has social relation with"@en ;
     rdfs:comment """
-        The most general social relation between characters.
+        Top-level social relation between characters.
         All specific social relations are subproperties.
     """@en ;
     rdfs:domain :Character ;
-    rdfs:range  :Character .
+    rdfs:range  :Character ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isLordOf / isVassalOf 
+# ── Lord / Vassal ─────────────────────────────
 :isLordOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is lord of"@en ;
     rdfs:comment """
-        A character holds authority over another.
-        Example: Thingol isLordOf the elves of Doriath.
+        A character holds authority over another character.
+        Asymmetric: if A isLordOf B, B cannot isLordOf A.
+        Inverse of isVassalOf.
+        In the Narn:
+            Thingol isLordOf Turin (during Turin's stay in Doriath)
+            Morgoth isLordOf Glaurung
+        Usage: :Thingol :isLordOf :Turin .
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 :isVassalOf
     rdf:type owl:ObjectProperty ;
@@ -333,62 +114,78 @@
     owl:inverseOf :isLordOf ;
     rdfs:label "is vassal of"@en ;
     rdfs:comment """
-        A character serves and owes loyalty to another.
-        Example: Beleg isVassalOf Thingol.
+        Inverse of isLordOf. A serves B.
+        Asymmetric and Irreflexive.
+        In the Narn: Turin isVassalOf Thingol.
+        Usage: :Beleg :isVassalOf :Thingol .
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isAllyOf 
+# ── Ally / Enemy ──────────────────────────────
 :isAllyOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is ally of"@en ;
     rdfs:comment """
-        Two characters or groups cooperate together.
+        Two characters cooperate together.
         Symmetric: if A isAllyOf B then B isAllyOf A.
-        Example: Turin isAllyOf Beleg.
+        Irreflexive: no one is ally of themselves.
+        DISJOINT with isEnemyOf (cannot be both).
+        In the Narn: Turin isAllyOf Beleg.
+        Usage: :Turin :isAllyOf :Beleg .
     """@en ;
     rdf:type owl:SymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isEnemyOf 
 :isEnemyOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is enemy of"@en ;
     rdfs:comment """
-        Two characters are in opposition to each other.
+        Two characters are in opposition.
         Symmetric: if A isEnemyOf B then B isEnemyOf A.
-        Example: Turin isEnemyOf Morgoth.
+        Irreflexive: no one is enemy of themselves.
+        DISJOINT with isAllyOf.
+        In the Narn: Turin isEnemyOf Morgoth.
+        Usage: :Turin :isEnemyOf :Morgoth .
     """@en ;
     rdf:type owl:SymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isFriendOf 
+# Ally and Enemy are disjoint properties
+:isAllyOf owl:propertyDisjointWith :isEnemyOf .
+
+# ── Friend ────────────────────────────────────
 :isFriendOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is friend of"@en ;
     rdfs:comment """
         Two characters have a friendly relationship.
-        Symmetric.
-        Example: Turin isFriendOf Beleg.
+        Symmetric and Irreflexive.
+        In the Narn: Turin isFriendOf Beleg.
     """@en ;
     rdf:type owl:SymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isMentorOf / isStudentOf 
+# ── Mentor / Student ──────────────────────────
 :isMentorOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is mentor of"@en ;
     rdfs:comment """
         A character guides or teaches another.
-        Example: Beleg isMentorOf Turin.
+        Asymmetric: teaching is one-directional.
+        In the Narn: Beleg isMentorOf Turin.
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 :isStudentOf
     rdf:type owl:ObjectProperty ;
@@ -397,19 +194,23 @@
     rdfs:label "is student of"@en ;
     rdfs:comment "Inverse of isMentorOf."@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isCaptorOf / isCaptiveOf 
+# ── Captor / Captive ──────────────────────────
 :isCaptorOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is captor of"@en ;
     rdfs:comment """
         A character holds another prisoner.
-        Example: Morgoth isCaptorOf Hurin.
+        Asymmetric and Irreflexive.
+        In the Narn: Morgoth isCaptorOf Hurin.
+        Usage: :Morgoth :isCaptorOf :Hurin .
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 :isCaptiveOf
     rdf:type owl:ObjectProperty ;
@@ -417,120 +218,136 @@
     owl:inverseOf :isCaptorOf ;
     rdfs:label "is captive of"@en ;
     rdfs:comment """
-        A character is held prisoner by another.
-        Example: Hurin isCaptiveOf Morgoth.
+        Inverse of isCaptorOf.
+        In the Narn: Hurin isCaptiveOf Morgoth.
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isBetrayerOf / isBetrayedBy 
+# ── Betrayer / Betrayed ───────────────────────
 :isBetrayerOf
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :hasSocialRelationWith ;
     rdfs:label "is betrayer of"@en ;
     rdfs:comment """
         A character has betrayed another.
-        Example: Mim isBetrayerOf Turin.
+        Asymmetric and Irreflexive.
+        In the Narn: Mim isBetrayerOf Turin.
     """@en ;
     rdf:type owl:AsymmetricProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 :isBetrayedBy
     rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf :hasSocialRelationWith ;
     owl:inverseOf :isBetrayerOf ;
     rdfs:label "is betrayed by"@en ;
-    rdfs:comment "Inverse of isBetrayerOf."@en .
+    rdfs:comment "Inverse of isBetrayerOf."@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# livesAt 
+# ── Location ──────────────────────────────────
 :livesAt
     rdf:type owl:ObjectProperty ;
     rdfs:label "lives at"@en ;
     rdfs:comment """
-        A character's home or current location.
-        Example: Turin livesAt Nargothrond.
+        The home or current base of a character.
+        Functional: a character has at most ONE home at a time.
+        This prevents a character being in 2 places (competency Q6).
+        Usage: :Turin :livesAt :Brethil .
     """@en ;
     rdfs:domain :Character ;
-    rdfs:range  :Place .
+    rdfs:range  :Place ;
+    rdf:type owl:FunctionalProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# isLocatedAt 
 :isLocatedAt
     rdf:type owl:ObjectProperty ;
     rdfs:label "is located at"@en ;
     rdfs:comment """
-        Where a character currently is during an event.
-        Example: Turin isLocatedAt Brethil.
+        Where a character is during an event.
+        Not necessarily their home (livesAt).
+        Usage: :Turin :isLocatedAt :CabedEnAras .
     """@en ;
     rdfs:domain :Character ;
-    rdfs:range  :Place .
+    rdfs:range  :Place ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 
-# SECTION 5 — RICH AXIOMS
+# ═════════════════════════════════════════════
+# SECTION 3 — DATA PROPERTIES FOR CHARACTERS
+# ═════════════════════════════════════════════
 
-# Axiom 1: Every Character has a name 
-:Character
-    rdfs:subClassOf [
-        rdf:type owl:Restriction ;
-        owl:onProperty :hasName ;
-        owl:minCardinality "1"^^xsd:nonNegativeInteger
-    ] ;
-    rdfs:comment "Every character must have at least one name."@en .
+:hasCharacterName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has character name"@en ;
+    rdfs:comment """
+        The primary name of a character.
+        Characters can have multiple names/aliases.
+        Usage: :Turin :hasCharacterName "Turin Turambar"^^xsd:string .
+    """@en ;
+    rdfs:domain :Character ;
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# Axiom 2: hasMother is functional 
-# (already declared as FunctionalProperty above)
-# A character can have at most ONE mother
+:hasAlias
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "has alias"@en ;
+    rdfs:comment """
+        An alternative name or nickname.
+        Turin had many aliases: Neithan, Agarwaen,
+        Mormegil, Turambar.
+        Usage: :Turin :hasAlias "Mormegil"^^xsd:string .
+    """@en ;
+    rdfs:domain :Character ;
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# Axiom 3: hasFather is functional 
-# A character can have at most ONE father
+:isAlive
+    rdf:type owl:DatatypeProperty ;
+    rdfs:label "is alive"@en ;
+    rdfs:comment """
+        Boolean: whether the character is currently alive.
+        Usage: :Turin :isAlive "false"^^xsd:boolean .
+    """@en ;
+    rdfs:domain :Character ;
+    rdfs:range  xsd:boolean ;
+    rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
-# Axiom 4: Ally and Enemy are disjoint 
-# Cannot be both ally and enemy of same person
-:isAllyOf owl:propertyDisjointWith :isEnemyOf .
 
-# Axiom 5: Lord/Vassal are disjoint 
-# Cannot be lord and vassal of same person
+# ═════════════════════════════════════════════
+# SECTION 4 — RICH AXIOMS
+# ═════════════════════════════════════════════
+
+# Every Character must have at least one name
+:Character rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasCharacterName ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+# livesAt is Functional — at most one home
+# (already declared above, prevents Q6 inconsistency)
+
+# Lord and Vassal are disjoint properties
 :isLordOf owl:propertyDisjointWith :isVassalOf .
 
-# Axiom 6: Immortal never has Death event 
-# (expressed as: ImmortalCharacter has no Death)
-:ImmortalCharacter
-    rdfs:subClassOf [
-        rdf:type owl:Restriction ;
-        owl:onProperty :isAlive ;
-        owl:hasValue "true"^^xsd:boolean
-    ] ;
-    rdfs:comment """
-        Immortal characters do not die of age.
-        They are always alive unless killed.
-    """@en .
+# Whoever serves Morgoth is EvilBeing
+# (already in meo.ttl — reusing the teacher's axiom!)
 
-# Axiom 7: Dragon is always enemy of Elves 
-# (modelled via class-level restriction)
-:Dragon
-    rdfs:subClassOf [
-        rdf:type owl:Restriction ;
-        owl:onProperty :isEnemyOf ;
-        owl:someValuesFrom :Elf
-    ] ;
-    rdfs:comment "Every Dragon is enemy of at least one Elf."@en .
+# Immortal characters are always alive
+meo:Immortal rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isAlive ;
+    owl:hasValue "true"^^xsd:boolean ] .
 
-# Axiom 8: Character can be at one place 
-# at a given time (modelled as functional)
-:livesAt
-    rdf:type owl:FunctionalProperty ;
-    rdfs:comment """
-        A character has exactly one home at a time.
-    """@en .
+# A Dragon is always enemy of some Elf
+meo:Lócë rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isEnemyOf ;
+    owl:someValuesFrom meo:Elda ] .
 
-# Axiom 9: hasParent is not transitive 
-# (hasAncestor is transitive, hasParent is not)
-# This is implied by NOT declaring hasParent transitive
-
-# Axiom 10: Sibling share a parent 
-# If A hasSibling B, they share a parent
-# (natural language axiom — hard to express fully in OWL)
-:hasSibling
-    rdfs:comment """
-        Two characters are siblings if they share at least one parent.
-        Symmetric and irreflexive.
-    """@en .
+# EvilBeing is enemy of Eruhin (Children of Iluvatar)
+meo:EvilBeing rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isEnemyOf ;
+    owl:someValuesFrom meo:Eruhin ] .

@@ -3,31 +3,45 @@
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
 @prefix time:  <http://www.w3.org/2006/time#> .
-@prefix schema:<http://schema.org/> .
 @prefix event: <http://purl.org/NET/c4dm/event.owl#> .
+@prefix schema:<http://schema.org/> .
 
+# ─────────────────────────────────────────────
 # Ontology Declaration
+# ─────────────────────────────────────────────
 <http://emse.fr/narn/events>
     rdf:type owl:Ontology ;
     rdfs:label "Events Module"@en ;
+    dc:title "Events Module for Story Plot Ontology"@en ;
+    dc:creator "Kholoud" ;
     rdfs:comment """
         Defines event classes and temporal relations.
-        Inspired by and aligned with:
-        - BBC Event Ontology: http://purl.org/NET/c4dm/event.owl
-        - W3C Time Ontology: http://www.w3.org/2006/time
-        - Schema.org Event: http://schema.org/Event
-        - Allen Temporal Algebra (KRR Session 5)
-        Note: external ontologies are referenced but NOT imported
-        directly because their servers restrict direct access.
-        We align our terms manually using rdfs:subClassOf
-        and owl:equivalentProperty.
+        References:
+        - Allen Temporal Algebra (KRR Session 5):
+          https://www.emse.fr/~zimmermann/Teaching/KRR/allen.html
+        - W3C Time Ontology:
+          https://www.w3.org/TR/owl-time/
+        - BBC Event Ontology (referenced, not imported):
+          https://motools.sourceforge.net/event/event.html
+        - MARIO Event Ontology:
+          https://w3id.org/MON/event.owl
+        - Schema.org Event:
+          https://schema.org/Event
     """@en ;
     owl:imports <http://emse.fr/narn/places> ;
+    owl:imports <http://emse.fr/narn/social> ;
+    rdfs:seeAlso
+        <https://www.emse.fr/~zimmermann/Teaching/KRR/allen.html> ;
+    rdfs:seeAlso <https://www.w3.org/TR/owl-time/> ;
+    rdfs:seeAlso <https://motools.sourceforge.net/event/event.html> ;
+    rdfs:seeAlso <https://schema.org/Event> .
 
 
+# ═════════════════════════════════════════════
 # SECTION 1 — EVENT CLASS
-# (extending BBC Event Ontology + Schema.org)
+# ═════════════════════════════════════════════
 
 :Event
     rdf:type owl:Class ;
@@ -35,45 +49,67 @@
     rdfs:comment """
         Something that happens at a time and place,
         possibly involving characters.
-        Extends BBC Event Ontology (event:Event)
-        and Schema.org Event (schema:Event).
-        Reference: http://purl.org/NET/c4dm/event.owl#Event
-    """@en ;
-    rdfs:subClassOf event:Event ;
-    rdfs:subClassOf schema:Event .
 
-# Time interval (W3C Time Ontology) 
+        Aligned with:
+        - BBC Event Ontology event:Event
+          (http://purl.org/NET/c4dm/event.owl#Event)
+        - Schema.org Event (http://schema.org/Event)
+        - W3C Time Ontology (events have time:Interval)
+
+        All subclasses (Battle, Death, etc.) are subtypes
+        of Event and inherit all its properties.
+
+        Usage example:
+            :BattleOfUnnumberedTears rdf:type :Battle ;
+                :occursAt :Anfauglith ;
+                :hasParticipant :Hurin ;
+                :isBefore :CaptureOfHurin .
+    """@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
+
+# ── Link to W3C Time Ontology ─────────────────
 :hasTimeInterval
     rdf:type owl:ObjectProperty ;
     rdfs:label "has time interval"@en ;
     rdfs:comment """
-        Links an event to its time interval.
-        Uses W3C Time Ontology (time:Interval).
-        Reference: http://www.w3.org/2006/time#Interval
+        Links an event to a W3C time:Interval.
+        Allows recording precise or fuzzy time periods.
+        Reference: https://www.w3.org/TR/owl-time/#time:Interval
+        Usage:
+            :BattleOfUnnumberedTears
+                :hasTimeInterval :yearFA455 .
+            :yearFA455 rdf:type time:Interval .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  time:Interval .
+    rdfs:range  time:Interval ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-:hasInstant
+:hasTimeInstant
     rdf:type owl:ObjectProperty ;
-    rdfs:label "has instant"@en ;
+    rdfs:label "has time instant"@en ;
     rdfs:comment """
-        Links an event to a specific time point.
-        Uses W3C Time Ontology (time:Instant).
-        Reference: http://www.w3.org/2006/time#Instant
+        Links an event to a specific W3C time:Instant.
+        For events that happen at a single point in time.
+        Reference: https://www.w3.org/TR/owl-time/#time:Instant
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  time:Instant .
+    rdfs:range  time:Instant ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
+# ═════════════════════════════════════════════
 # SECTION 2 — EVENT HIERARCHY
+# ═════════════════════════════════════════════
+
 :MilitaryEvent
     rdf:type owl:Class ;
     rdfs:subClassOf :Event ;
     rdfs:label "Military Event"@en ;
     rdfs:comment """
         An event involving armed conflict.
-        Examples: battles, sieges, wars.
+        Subclasses: Battle, War, Siege, Ambush.
+        Disjoint from PersonalEvent, PoliticalEvent,
+        JourneyEvent, NaturalEvent.
     """@en .
 
 :PersonalEvent
@@ -82,7 +118,7 @@
     rdfs:label "Personal Event"@en ;
     rdfs:comment """
         An event happening to specific characters personally.
-        Examples: birth, death, marriage, exile.
+        Subclasses: Birth, Death, Marriage, Exile, Capture, Curse.
     """@en .
 
 :PoliticalEvent
@@ -90,8 +126,8 @@
     rdfs:subClassOf :Event ;
     rdfs:label "Political Event"@en ;
     rdfs:comment """
-        An event related to power or alliances.
-        Examples: treaty, coronation, betrayal.
+        An event related to power or social structures.
+        Subclasses: Betrayal, Alliance, Coronation.
     """@en .
 
 :JourneyEvent
@@ -100,7 +136,7 @@
     rdfs:label "Journey Event"@en ;
     rdfs:comment """
         An event involving travel from one place to another.
-        Examples: exile, quest, escape.
+        Subclasses: Quest, Escape, Migration.
     """@en .
 
 :NaturalEvent
@@ -109,441 +145,479 @@
     rdfs:label "Natural Event"@en ;
     rdfs:comment """
         An event caused by nature or supernatural forces.
-        Examples: destruction of a city, flood, curse.
+        Subclasses: Destruction.
     """@en .
 
-# All main branches disjoint 
+# All main event types are disjoint
 []  rdf:type owl:AllDisjointClasses ;
     owl:members (
         :MilitaryEvent :PersonalEvent
         :PoliticalEvent :JourneyEvent
         :NaturalEvent ) .
 
-# Military subtypes 
-:Battle
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MilitaryEvent ;
+# ── Military subtypes ─────────────────────────
+:Battle rdf:type owl:Class ; rdfs:subClassOf :MilitaryEvent ;
     rdfs:label "Battle"@en ;
     rdfs:comment """
-        A direct armed confrontation.
-        In the Narn: Battle of Unnumbered Tears.
+        A direct armed confrontation between two sides.
         Axiom: involves at least 2 participants.
+        In the Narn: Battle of Unnumbered Tears (FA 472).
     """@en .
 
-:War
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MilitaryEvent ;
+:War rdf:type owl:Class ; rdfs:subClassOf :MilitaryEvent ;
     rdfs:label "War"@en ;
     rdfs:comment """
-        A prolonged armed conflict.
+        A prolonged armed conflict with multiple battles.
         Axiom: must contain at least one Battle.
     """@en .
 
-:Siege
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MilitaryEvent ;
+:Siege rdf:type owl:Class ; rdfs:subClassOf :MilitaryEvent ;
     rdfs:label "Siege"@en ;
-    rdfs:comment "One side surrounds a fortified place."@en .
+    rdfs:comment "Surrounding a fortified place."@en .
 
-:Ambush
-    rdf:type owl:Class ;
-    rdfs:subClassOf :MilitaryEvent ;
+:Ambush rdf:type owl:Class ; rdfs:subClassOf :MilitaryEvent ;
     rdfs:label "Ambush"@en ;
     rdfs:comment "A surprise attack."@en .
 
-# Personal subtypes 
-:Birth
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+# ── Personal subtypes ─────────────────────────
+:Birth rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Birth"@en ;
     rdfs:comment """
         A character is born.
-        Axiom: involves exactly 1 character.
+        Axiom: involves exactly 1 character (hasVictim cardinality 1).
+        In the Narn: Birth of Turin.
     """@en .
 
-:Death
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+:Death rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Death"@en ;
     rdfs:comment """
         A character dies.
-        In the Narn: death of Turin, death of Nienor.
         Axiom: involves exactly 1 character.
+        In the Narn: Death of Turin, Death of Nienor.
     """@en .
 
-:Marriage
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+:Marriage rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Marriage"@en ;
     rdfs:comment """
         Two characters marry.
         Axiom: involves exactly 2 participants.
     """@en .
 
-:Exile
-    rdf:type owl:Class ;
+:Exile rdf:type owl:Class ;
     rdfs:subClassOf :PersonalEvent ;
     rdfs:subClassOf :JourneyEvent ;
     rdfs:label "Exile"@en ;
     rdfs:comment """
         A character is forced to leave home.
-        In the Narn: exile of Turin from Doriath.
+        Subclass of BOTH PersonalEvent and JourneyEvent.
+        In the Narn: Exile of Turin from Doriath.
     """@en .
 
-:Capture
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+:Capture rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Capture"@en ;
     rdfs:comment """
         A character is taken prisoner.
-        In the Narn: capture of Hurin by Morgoth.
+        In the Narn: Capture of Hurin by Morgoth.
     """@en .
 
-:Curse
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+:Curse rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Curse"@en ;
     rdfs:comment """
-        A supernatural curse placed on a character.
-        In the Narn: Morgoth curses Hurin's family.
+        A supernatural curse placed on characters.
+        In the Narn: Morgoth's curse on Hurin's family.
     """@en .
 
-:Meeting
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PersonalEvent ;
+:Meeting rdf:type owl:Class ; rdfs:subClassOf :PersonalEvent ;
     rdfs:label "Meeting"@en ;
     rdfs:comment "Two or more characters encounter each other."@en .
 
-# Political subtypes 
-:Betrayal
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PoliticalEvent ;
+# ── Political subtypes ────────────────────────
+:Betrayal rdf:type owl:Class ; rdfs:subClassOf :PoliticalEvent ;
     rdfs:label "Betrayal"@en ;
-    rdfs:comment """
-        A character breaks trust with another.
-        In the Narn: Mim betrays Turin to the Orcs.
-    """@en .
+    rdfs:comment "A character breaks trust with another."@en .
 
-:Alliance
-    rdf:type owl:Class ;
-    rdfs:subClassOf :PoliticalEvent ;
+:Alliance rdf:type owl:Class ; rdfs:subClassOf :PoliticalEvent ;
     rdfs:label "Alliance"@en ;
-    rdfs:comment "Two or more groups agree to cooperate."@en .
+    rdfs:comment "Two groups agree to cooperate."@en .
 
-# Journey subtypes 
-:Quest
-    rdf:type owl:Class ;
-    rdfs:subClassOf :JourneyEvent ;
+# ── Journey subtypes ──────────────────────────
+:Quest rdf:type owl:Class ; rdfs:subClassOf :JourneyEvent ;
     rdfs:label "Quest"@en ;
     rdfs:comment "A purposeful journey to achieve a goal."@en .
 
-:Escape
-    rdf:type owl:Class ;
-    rdfs:subClassOf :JourneyEvent ;
+:Escape rdf:type owl:Class ; rdfs:subClassOf :JourneyEvent ;
     rdfs:label "Escape"@en ;
     rdfs:comment "A character flees from danger."@en .
 
-# Natural subtypes 
-:Destruction
-    rdf:type owl:Class ;
-    rdfs:subClassOf :NaturalEvent ;
+# ── Natural subtypes ──────────────────────────
+:Destruction rdf:type owl:Class ; rdfs:subClassOf :NaturalEvent ;
     rdfs:label "Destruction"@en ;
     rdfs:comment """
         A place is destroyed.
-        In the Narn: destruction of Nargothrond.
+        In the Narn: destruction of Nargothrond by Glaurung.
     """@en .
 
 
+# ═════════════════════════════════════════════
 # SECTION 3 — EVENT PROPERTIES
-# (extending BBC Event Ontology properties)
+# ═════════════════════════════════════════════
 
-# Extending BBC event:agent
 :involvesCharacter
     rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf event:agent ;
     rdfs:label "involves character"@en ;
     rdfs:comment """
         Links an event to a participating character.
-        Extends BBC Event Ontology event:agent property.
-        Reference: http://purl.org/NET/c4dm/event.owl#agent
+        Aligned with BBC event:agent.
+        Usage: :BattleOfUnnumberedTears
+                   :involvesCharacter :Hurin .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Character .
+    rdfs:range  :Character ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasParticipant
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :involvesCharacter ;
     rdfs:label "has participant"@en ;
-    rdfs:comment "A character actively takes part in the event."@en ;
+    rdfs:comment "A character actively takes part."@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Character .
+    rdfs:range  :Character ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasVictim
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :involvesCharacter ;
     rdfs:label "has victim"@en ;
     rdfs:comment """
-        The character harmed or affected by the event.
-        In the Narn: Hurin is victim of Morgoth's curse.
+        The character harmed or affected.
+        In Birth events: the character being born.
+        In Death events: the character dying.
+        Usage: :DeathOfTurin :hasVictim :Turin .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Character .
+    rdfs:range  :Character ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasAgressor
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :involvesCharacter ;
     rdfs:label "has aggressor"@en ;
-    rdfs:comment "The character who initiates the event."@en ;
-    rdfs:domain :Event ;
-    rdfs:range  :Character .
-
-# Extending BBC event:place
-:occursAt
-    rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf event:place ;
-    rdfs:label "occurs at"@en ;
     rdfs:comment """
-        Links an event to the place where it happens.
-        Extends BBC Event Ontology event:place property.
-        Reference: http://purl.org/NET/c4dm/event.owl#place
+        The character who initiates or causes the event.
+        Usage: :CaptureOfHurin :hasAgressor :Morgoth .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Place .
+    rdfs:range  :Character ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
+
+:occursAt
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "occurs at"@en ;
+    rdfs:comment """
+        The place where the event happens.
+        Aligned with BBC event:place.
+        Usage: :SlayingOfGlaurung :occursAt :CabedEnAras .
+    """@en ;
+    rdfs:domain :Event ;
+    rdfs:range  :Place ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isPartOfEvent
     rdf:type owl:ObjectProperty ;
     rdfs:label "is part of event"@en ;
     rdfs:comment """
         A sub-event is part of a larger event.
-        Example: Battle isPartOfEvent War.
-        Transitive and irreflexive.
+        Transitive and Irreflexive.
+        Usage: :Battle1 :isPartOfEvent :War1 .
     """@en ;
     rdfs:domain :Event ;
     rdfs:range  :Event ;
     rdf:type owl:TransitiveProperty ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasSubEvent
     rdf:type owl:ObjectProperty ;
     owl:inverseOf :isPartOfEvent ;
     rdfs:label "has sub-event"@en ;
-    rdfs:comment "A larger event contains smaller events."@en .
+    rdfs:comment "Inverse of isPartOfEvent."@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :causes
     rdf:type owl:ObjectProperty ;
     rdfs:label "causes"@en ;
     rdfs:comment """
         One event directly causes another.
-        Example: CurseOfMorgoth causes FallOfNargothrond.
         Irreflexive: an event cannot cause itself.
+        Usage: :CurseOfMorgoth :causes :FallOfNargothrond .
     """@en ;
     rdfs:domain :Event ;
     rdfs:range  :Event ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isCausedBy
     rdf:type owl:ObjectProperty ;
     owl:inverseOf :causes ;
     rdfs:label "is caused by"@en ;
-    rdfs:comment "Inverse of causes."@en .
+    rdfs:comment "Inverse of causes."@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :usesItem
     rdf:type owl:ObjectProperty ;
-    rdfs:subPropertyOf event:factor ;
     rdfs:label "uses item"@en ;
     rdfs:comment """
         An item used during the event.
-        Extends BBC Event Ontology event:factor.
-        Example: SlayingOfGlaurung usesItem Gurthang.
-        Reference: http://purl.org/NET/c4dm/event.owl#factor
+        Aligned with BBC event:factor.
+        Usage: :SlayingOfGlaurung :usesItem :Gurthang .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Item .
+    rdfs:range  :Item ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
+# ═════════════════════════════════════════════
 # SECTION 4 — ALLEN'S TEMPORAL RELATIONS
-# (KRR Session 5)
-# about Temporal Intervals
+# Reference: https://www.emse.fr/~zimmermann/Teaching/KRR/allen.html
+# All 13 relations with RICH AXIOMS added
+# ═════════════════════════════════════════════
 
 :temporallyRelatedTo
     rdf:type owl:ObjectProperty ;
     rdfs:label "temporally related to"@en ;
     rdfs:comment """
-        Most general temporal relation between events.
+        Top-level temporal relation.
         All 13 Allen relations are subproperties.
-        Reference: Allen's Temporal Algebra (KRR Session 5)
+        Reference:
+        https://www.emse.fr/~zimmermann/Teaching/KRR/allen.html
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  :Event .
+    rdfs:range  :Event ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# b — Before
+# ── Allen b — Before ──────────────────────────
 :isBefore
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "is before"@en ;
     rdfs:comment """
-        Allen b: end(X) < start(Y).
+        Allen relation b: end(X) < start(Y).
         X finishes completely before Y starts.
-        Asymmetric and irreflexive.
-        Example: BirthOfTurin isBefore BattleOfUnnumberedTears.
+        AXIOMS:
+        - Asymmetric: if X isBefore Y, Y cannot isBefore X
+        - Irreflexive: no event is before itself
+        - Transitive: X before Y, Y before Z → X before Z
+        - Inverse of isAfter
+        Usage: :BirthOfTurin :isBefore :BattleOfUnnumberedTears .
     """@en ;
+    rdf:type owl:AsymmetricProperty ;
     rdf:type owl:IrreflexiveProperty ;
-    rdf:type owl:AsymmetricProperty .
+    rdf:type owl:TransitiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isAfter
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :isBefore ;
     rdfs:label "is after"@en ;
-    rdfs:comment "Allen bi: inverse of isBefore."@en ;
+    rdfs:comment """
+        Allen relation bi: inverse of isBefore.
+        AXIOMS: Asymmetric, Irreflexive, Transitive.
+        Usage: :DeathOfTurin :isAfter :SlayingOfGlaurung .
+    """@en ;
+    rdf:type owl:AsymmetricProperty ;
     rdf:type owl:IrreflexiveProperty ;
-    rdf:type owl:AsymmetricProperty .
+    rdf:type owl:TransitiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# m — Meets 
+# ── Allen m — Meets ───────────────────────────
 :meets
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "meets"@en ;
-    rdfs:comment "Allen m: end(X) = start(Y)."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:comment """
+        Allen relation m: end(X) = start(Y).
+        X ends exactly when Y begins.
+        AXIOMS:
+        - Irreflexive: no event meets itself
+        - Inverse of isMetBy
+    """@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isMetBy
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :meets ;
     rdfs:label "is met by"@en ;
-    rdfs:comment "Allen mi: inverse of meets."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:comment "Allen relation mi: inverse of meets."@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# o — Overlaps 
+# ── Allen o — Overlaps ────────────────────────
 :overlaps
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
-    rdfs:label "overlaps"@en ;
+    rdfs:label "overlaps with"@en ;
     rdfs:comment """
-        Allen o: start(X)<start(Y), end(X)<end(Y),
-        end(X)>start(Y).
+        Allen relation o:
+        start(X) < start(Y), end(X) < end(Y), end(X) > start(Y).
+        X starts before Y and they partially overlap.
+        AXIOMS:
+        - Irreflexive
+        - Inverse of isOverlappedBy
+        Usage: WorldWar1 :overlaps :SpanishFlu
     """@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isOverlappedBy
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :overlaps ;
     rdfs:label "is overlapped by"@en ;
-    rdfs:comment "Allen oi: inverse of overlaps."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:comment "Allen relation oi: inverse of overlaps."@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# s — Starts 
+# ── Allen s — Starts ──────────────────────────
 :starts
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "starts"@en ;
     rdfs:comment """
-        Allen s: start(X)=start(Y), end(X)<end(Y).
+        Allen relation s:
+        start(X) = start(Y), end(X) < end(Y).
+        X and Y start together but X ends first.
+        AXIOMS: Irreflexive, inverse of isStartedBy.
     """@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isStartedBy
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :starts ;
     rdfs:label "is started by"@en ;
-    rdfs:comment "Allen si: inverse of starts."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:comment "Allen relation si: inverse of starts."@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# d — During
+# ── Allen d — During ──────────────────────────
 :isDuring
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "is during"@en ;
     rdfs:comment """
-        Allen d: start(Y)<start(X), end(X)<end(Y).
-        X is completely within Y's interval.
-        Example: Battle isDuring War.
+        Allen relation d:
+        start(Y) < start(X), end(X) < end(Y).
+        X is completely inside Y's time interval.
+        AXIOMS: Irreflexive, inverse of contains.
+        Usage: :CurseOfMorgoth :isDuring :CaptureOfHurin .
     """@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :contains
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :isDuring ;
-    rdfs:label "contains"@en ;
-    rdfs:comment "Allen di: inverse of isDuring."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:label "temporally contains"@en ;
+    rdfs:comment """
+        Allen relation di: inverse of isDuring.
+        Usage: :CaptureOfHurin :contains :CurseOfMorgoth .
+    """@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# f — Finishes 
+# ── Allen f — Finishes ────────────────────────
 :finishes
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "finishes"@en ;
     rdfs:comment """
-        Allen f: end(X)=end(Y), start(Y)<start(X).
+        Allen relation f:
+        end(X) = end(Y), start(Y) < start(X).
+        X and Y end at the same time but Y started earlier.
+        AXIOMS: Irreflexive, inverse of isFinishedBy.
     """@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :isFinishedBy
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     owl:inverseOf :finishes ;
     rdfs:label "is finished by"@en ;
-    rdfs:comment "Allen fi: inverse of finishes."@en ;
-    rdf:type owl:IrreflexiveProperty .
+    rdfs:comment "Allen relation fi: inverse of finishes."@en ;
+    rdf:type owl:IrreflexiveProperty ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-# eq — Equals 
+# ── Allen eq — Equals ─────────────────────────
 :temporallyEquals
     rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :temporallyRelatedTo ;
     rdfs:label "temporally equals"@en ;
     rdfs:comment """
-        Allen eq: same start and same end.
-        Symmetric, transitive, and reflexive.
+        Allen relation eq:
+        start(X) = start(Y) AND end(X) = end(Y).
+        Two events happen at exactly the same time.
+        AXIOMS:
+        - Symmetric: if X eq Y then Y eq X
+        - Reflexive: every event temporally equals itself
+        - Transitive: if X eq Y and Y eq Z then X eq Z
     """@en ;
     rdf:type owl:SymmetricProperty ;
+    rdf:type owl:ReflexiveProperty ;
     rdf:type owl:TransitiveProperty ;
-    rdf:type owl:ReflexiveProperty .
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
+# ═════════════════════════════════════════════
 # SECTION 5 — DATA PROPERTIES
+# ═════════════════════════════════════════════
 
 :hasEventName
     rdf:type owl:DatatypeProperty ;
     rdfs:label "has event name"@en ;
     rdfs:comment "The name of the event."@en ;
     rdfs:domain :Event ;
-    rdfs:range  xsd:string .
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasStartDate
     rdf:type owl:DatatypeProperty ;
-    rdfs:subPropertyOf schema:startDate ;
     rdfs:label "has start date"@en ;
     rdfs:comment """
-        The date/time when the event starts.
-        Extends schema:startDate.
+        When the event starts.
+        Aligned with schema:startDate.
+        Usage: :BattleOfUnnumberedTears
+                   :hasStartDate "FA-472"^^xsd:string .
     """@en ;
     rdfs:domain :Event ;
-    rdfs:range  xsd:string .
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :hasEndDate
     rdf:type owl:DatatypeProperty ;
-    rdfs:subPropertyOf schema:endDate ;
     rdfs:label "has end date"@en ;
-    rdfs:comment """
-        The date/time when the event ends.
-        Extends schema:endDate.
-    """@en ;
+    rdfs:comment "When the event ends."@en ;
     rdfs:domain :Event ;
-    rdfs:range  xsd:string .
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
-:hasDescription
+:hasEventDescription
     rdf:type owl:DatatypeProperty ;
-    rdfs:label "has description"@en ;
+    rdfs:label "has event description"@en ;
     rdfs:comment "A textual description of the event."@en ;
     rdfs:domain :Event ;
-    rdfs:range  xsd:string .
+    rdfs:range  xsd:string ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
+# ═════════════════════════════════════════════
 # SECTION 6 — RICH AXIOMS
+# ═════════════════════════════════════════════
 
 # Every Event occurs at a Place
 :Event rdfs:subClassOf [
@@ -557,7 +631,7 @@
     owl:onProperty :hasEventName ;
     owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
 
-# Battle involves at least 2 participants
+# Battle needs at least 2 participants
 :Battle rdfs:subClassOf [
     rdf:type owl:Restriction ;
     owl:onProperty :hasParticipant ;
@@ -565,6 +639,12 @@
 
 # Birth involves exactly 1 character
 :Birth rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasVictim ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+# Death involves exactly 1 character
+:Death rdfs:subClassOf [
     rdf:type owl:Restriction ;
     owl:onProperty :hasVictim ;
     owl:cardinality "1"^^xsd:nonNegativeInteger ] .
@@ -581,30 +661,21 @@
     owl:onProperty :hasSubEvent ;
     owl:someValuesFrom :Battle ] .
 
-# Death involves exactly 1 character
-:Death rdfs:subClassOf [
+# Destruction occurs at a Place (obviously)
+:Destruction rdfs:subClassOf [
     rdf:type owl:Restriction ;
-    owl:onProperty :hasVictim ;
-    owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+    owl:onProperty :occursAt ;
+    owl:someValuesFrom :Place ] .
 
-
-# SECTION 7 — SUPPORTING CLASSES
-
-:Character
-    rdf:type owl:Class ;
-    rdfs:label "Character"@en ;
-    rdfs:comment """
-        A being who participates in events.
-        Full definition in social module.
-    """@en .
-
+# ── Supporting classes ────────────────────────
 :Item
     rdf:type owl:Class ;
     rdfs:label "Item"@en ;
     rdfs:comment """
         An object used in events or actions.
-        Extends BBC event:factor concept.
-    """@en .
+        Examples: sword, ring, map, key.
+    """@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :Weapon
     rdf:type owl:Class ;
@@ -613,93 +684,12 @@
     rdfs:comment """
         An item used for fighting.
         In the Narn: Gurthang (Turin's black sword).
-    """@en .
+    """@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 :Artefact
     rdf:type owl:Class ;
     rdfs:subClassOf :Item ;
     rdfs:label "Artefact"@en ;
-    rdfs:comment "A significant object with special meaning."@en .
-
-    # Align with BBC Event Ontology 
-# We declare our Event as equivalent to BBC's event:Event
-# WITHOUT importing (to avoid server error)
-:Event
-    rdf:type owl:Class ;
-    rdfs:label "Event"@en ;
-    rdfs:comment """
-        Something that happens at a time and place.
-        Aligned with BBC Event Ontology event:Event
-        (http://purl.org/NET/c4dm/event.owl#Event)
-        and Schema.org Event (http://schema.org/Event).
-    """@en ;
-    owl:equivalentClass event:Event .
-
-# Align properties with BBC Event Ontology 
-:involvesCharacter
-    rdf:type owl:ObjectProperty ;
-    rdfs:label "involves character"@en ;
-    rdfs:comment """
-        Aligned with BBC event:agent property.
-        Reference: http://purl.org/NET/c4dm/event.owl#agent
-    """@en ;
-    rdfs:subPropertyOf event:agent ;
-    rdfs:domain :Event ;
-    rdfs:range  :Character .
-
-:occursAt
-    rdf:type owl:ObjectProperty ;
-    rdfs:label "occurs at"@en ;
-    rdfs:comment """
-        Aligned with BBC event:place property.
-        Reference: http://purl.org/NET/c4dm/event.owl#place
-    """@en ;
-    rdfs:subPropertyOf event:place ;
-    rdfs:domain :Event ;
-    rdfs:range  :Place .
-
-:usesItem
-    rdf:type owl:ObjectProperty ;
-    rdfs:label "uses item"@en ;
-    rdfs:comment """
-        Aligned with BBC event:factor property.
-        Reference: http://purl.org/NET/c4dm/event.owl#factor
-    """@en ;
-    rdfs:subPropertyOf event:factor ;
-    rdfs:domain :Event ;
-    rdfs:range  :Item .
-
-# Align with W3C Time Ontology 
-:hasTimeInterval
-    rdf:type owl:ObjectProperty ;
-    rdfs:label "has time interval"@en ;
-    rdfs:comment """
-        Links an event to its time interval.
-        Aligned with W3C Time Ontology time:Interval.
-        Reference: http://www.w3.org/2006/time#Interval
-    """@en ;
-    rdfs:domain :Event ;
-    rdfs:range  time:Interval .
-
-# Align with Schema.org 
-:hasStartDate
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has start date"@en ;
-    rdfs:comment """
-        Aligned with schema:startDate.
-        Reference: http://schema.org/startDate
-    """@en ;
-    owl:equivalentProperty schema:startDate ;
-    rdfs:domain :Event ;
-    rdfs:range  xsd:string .
-
-:hasEndDate
-    rdf:type owl:DatatypeProperty ;
-    rdfs:label "has end date"@en ;
-    rdfs:comment """
-        Aligned with schema:endDate.
-        Reference: http://schema.org/endDate
-    """@en ;
-    owl:equivalentProperty schema:endDate ;
-    rdfs:domain :Event ;
-    rdfs:range  xsd:string .
+    rdfs:comment "A significant object with special meaning."@en ;
+    rdfs:isDefinedBy <http://emse.fr/narn/events> .
