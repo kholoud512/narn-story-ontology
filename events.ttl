@@ -8,11 +8,11 @@
 @prefix event: <http://purl.org/NET/c4dm/event.owl#> .
 @prefix schema:<http://schema.org/> .
 
-# ─────────────────────────────────────────────
+
 # Ontology Declaration
-# ─────────────────────────────────────────────
 <http://emse.fr/narn/events>
     rdf:type owl:Ontology ;
+    owl:imports <http://www.w3.org/2006/time> ;
     rdfs:label "Events Module"@en ;
     dc:title "Events Module for Story Plot Ontology"@en ;
     dc:creator "Kholoud" ;
@@ -39,9 +39,7 @@
     rdfs:seeAlso <https://schema.org/Event> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 1 — EVENT CLASS
-# ═════════════════════════════════════════════
 
 :Event
     rdf:type owl:Class ;
@@ -97,9 +95,7 @@
     rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 2 — EVENT HIERARCHY
-# ═════════════════════════════════════════════
 
 :MilitaryEvent
     rdf:type owl:Class ;
@@ -258,9 +254,7 @@
     """@en .
 
 
-# ═════════════════════════════════════════════
 # SECTION 3 — EVENT PROPERTIES
-# ═════════════════════════════════════════════
 
 :involvesCharacter
     rdf:type owl:ObjectProperty ;
@@ -376,11 +370,10 @@
     rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
-# ═════════════════════════════════════════════
+
 # SECTION 4 — ALLEN'S TEMPORAL RELATIONS
 # Reference: https://www.emse.fr/~zimmermann/Teaching/KRR/allen.html
 # All 13 relations with RICH AXIOMS added
-# ═════════════════════════════════════════════
 
 :temporallyRelatedTo
     rdf:type owl:ObjectProperty ;
@@ -573,9 +566,7 @@
     rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 5 — DATA PROPERTIES
-# ═════════════════════════════════════════════
 
 :hasEventName
     rdf:type owl:DatatypeProperty ;
@@ -615,9 +606,8 @@
     rdfs:isDefinedBy <http://emse.fr/narn/events> .
 
 
-# ═════════════════════════════════════════════
+
 # SECTION 6 — RICH AXIOMS
-# ═════════════════════════════════════════════
 
 # Every Event occurs at a Place
 :Event rdfs:subClassOf [

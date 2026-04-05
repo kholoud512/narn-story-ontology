@@ -6,9 +6,7 @@
 @prefix dc:    <http://purl.org/dc/elements/1.1/> .
 @prefix rcc:   <https://purl.org/region/rcc8/> .
 
-# ─────────────────────────────────────────────
 # Ontology Declaration
-# ─────────────────────────────────────────────
 <http://emse.fr/narn/places>
     rdf:type owl:Ontology ;
     rdfs:label "Places Module"@en ;
@@ -30,10 +28,8 @@
         <https://www.emse.fr/~zimmermann/Teaching/KRR/rcc.html> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 1 — AXIOMS FOR RCC8
 # (The teacher's rcc.ttl says to add these!)
-# ═════════════════════════════════════════════
 
 # ── rcc:dc — Disconnected ─────────────────────
 rcc:dc
@@ -143,9 +139,7 @@ rcc:ec owl:propertyDisjointWith rcc:ntpp .
 rcc:ec owl:propertyDisjointWith rcc:ntppi .
 
 
-# ═════════════════════════════════════════════
 # SECTION 2 — PLACE CLASS HIERARCHY
-# ═════════════════════════════════════════════
 
 # Place extends rcc:Region ────────────────────
 :Place
@@ -290,10 +284,8 @@ rcc:ec owl:propertyDisjointWith rcc:ntppi .
     rdfs:isDefinedBy <http://emse.fr/narn/places> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 3 — SPATIAL PROPERTIES
 # (simpler general ones, RCC8 comes from rcc.ttl)
-# ═════════════════════════════════════════════
 
 :isPartOf
     rdf:type owl:ObjectProperty ;
@@ -347,9 +339,7 @@ rcc:ec owl:propertyDisjointWith rcc:ntppi .
     rdfs:isDefinedBy <http://emse.fr/narn/places> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 4 — RICH AXIOMS
-# ═════════════════════════════════════════════
 
 # Every Settlement has at least one name
 :Settlement rdfs:subClassOf [
@@ -373,9 +363,8 @@ rcc:ec owl:propertyDisjointWith rcc:ntppi .
 # (expressed via disjointness of DC with all containment relations)
 
 
-# ═════════════════════════════════════════════
+
 # SECTION 5 — DATA PROPERTIES
-# ═════════════════════════════════════════════
 
 :hasPlaceName
     rdf:type owl:DatatypeProperty ;

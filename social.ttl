@@ -7,9 +7,8 @@
 @prefix fo:    <http://purl.org/family/> .
 @prefix meo:   <http://purl.org/meo/> .
 
-# ─────────────────────────────────────────────
+
 # Ontology Declaration
-# ─────────────────────────────────────────────
 <http://emse.fr/narn/social>
     rdf:type owl:Ontology ;
     rdfs:label "Social Relations Module"@en ;
@@ -40,10 +39,8 @@
         <https://www.emse.fr/~zimmermann/Teaching/KRR/Homework/meo.ttl> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 1 — CHARACTER CLASS
 # (linking our ontology to meo.ttl classes)
-# ═════════════════════════════════════════════
 
 :Character
     rdf:type owl:Class ;
@@ -73,11 +70,9 @@ meo:Torog    rdfs:subClassOf :Character .
 meo:EvilBeing rdfs:subClassOf :Character .
 
 
-# ═════════════════════════════════════════════
 # SECTION 2 — SOCIAL RELATIONS
 # (the assignment says: add social relations
 #  using prefix loc: as exemplified in the Narn)
-# ═════════════════════════════════════════════
 
 :hasSocialRelationWith
     rdf:type owl:ObjectProperty ;
@@ -274,9 +269,7 @@ meo:EvilBeing rdfs:subClassOf :Character .
     rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 3 — DATA PROPERTIES FOR CHARACTERS
-# ═════════════════════════════════════════════
 
 :hasCharacterName
     rdf:type owl:DatatypeProperty ;
@@ -315,9 +308,7 @@ meo:EvilBeing rdfs:subClassOf :Character .
     rdfs:isDefinedBy <http://emse.fr/narn/social> .
 
 
-# ═════════════════════════════════════════════
 # SECTION 4 — RICH AXIOMS
-# ═════════════════════════════════════════════
 
 # Every Character must have at least one name
 :Character rdfs:subClassOf [
