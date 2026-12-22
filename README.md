@@ -92,6 +92,7 @@ narn-ontology/
 Models **WHERE** things happen in the story.
 
 #### Class Hierarchy
+```text
 Place
 ├── Settlement   (disjoint from WildArea)
 │   ├── City
@@ -106,6 +107,7 @@ Place
 │   └── River           ← Teiglin
 │
 └── Underground           ← Angband, Nargothrond
+```
 
 #### Spatial Properties
 | Property       | Type                    | Description          |
@@ -146,6 +148,7 @@ Place
 Models **WHAT** happens and **WHEN**.
 
 #### Event Hierarchy
+```text
 Event
 ├── MilitaryEvent
 │   ├── Battle       ← Battle of Unnumbered Tears
@@ -172,6 +175,7 @@ Event
 │
 └── NaturalEvent
     └── Destruction  ← Fall of Nargothrond
+```
 
 #### Allen's 13 Temporal Relations
 | Symbol | Property       | Condition                        |
@@ -209,6 +213,7 @@ Event
 Models **WHO** the characters are and how they relate.
 
 #### Character Hierarchy
+```text
 Character
 ├── MortalCharacter     (disjoint from ImmortalCharacter)
 │   ├── Human           ← Turin, Hurin, Morwen, Nienor
@@ -221,6 +226,7 @@ Character
     └── Ainur
         ├── Valar       ← Morgoth
         └── Maiar       ← Melian
+```
 
 #### Family Relations
 | Property        | Characteristics         | Example                         |
@@ -265,6 +271,7 @@ Character
 Models the **NARRATIVE STRUCTURE** from a literary view.
 
 #### Story Structure
+```text
 Story
 ├── hasStoryPart
 │   ├── Prologue
@@ -286,6 +293,7 @@ Story
     └── Conflict
         ├── InternalConflict  ← Turin's pride
         └── ExternalConflict  ← vs Morgoth's curse
+```
 
 #### Key Axioms
 ```turtle
@@ -319,6 +327,7 @@ Models **INTENTIONAL ACTIONS** performed by characters.
 | **Example**         | Death of Glaurung      | Turin stabbing Glaurung      |
 
 #### Action Hierarchy
+```text
 Action
 ├── PhysicalAction
 │   ├── CombatAction
@@ -347,6 +356,7 @@ Action
     ├── Betraying         ← Mim betrays Turin
     ├── Allying
     └── Rescuing          ← Beleg rescues Turin
+```
 
 #### Key Axioms
 ```turtle
