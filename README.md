@@ -27,9 +27,6 @@ The ontology enables:
 
 | Field            | Value                                        |
 |------------------|----------------------------------------------|
-| **Course**       | Knowledge Representation and Reasoning (KRR) |
-| **Institution**  | EMSE — École des Mines de Saint-Étienne      |
-| **Programme**    | M1 CPS²                                      |
 | **Ontology IRI** | `http://emse.fr/narn/ontology`               |
 | **Format**       | OWL 2 / Turtle (.ttl)                        |
 | **License**      | CC BY 4.0                                    |
@@ -89,7 +86,7 @@ narn-ontology/
 
 ### `places.ttl` — Places Module
 **IRI:** `http://emse.fr/narn/places`
-**References:** RCC Ontology (KRR Session 4)
+**References:** RCC Ontology 
 
 Models **WHERE** things happen in the story.
 
@@ -411,7 +408,7 @@ Measured in Protégé with HermiT reasoner:
 | BBC Event Ontology    | `http://purl.org/NET/c4dm/event.owl` | events.ttl | Extends Event, agent, place, factor |
 | W3C Time Ontology     | `http://www.w3.org/2006/time`        | events.ttl | time:Interval, time:Instant  |
 | Schema.org            | `http://schema.org`                  | events.ttl | startDate, endDate |
-| RCC Ontology          | KRR Session 4                        | places.ttl | DC, EC, PO, EQ, TPP, NTPP |
+| RCC Ontology          | KRR                                  | places.ttl | DC, EC, PO, EQ, TPP, NTPP |
 | Middle-earth Ontology | Teacher provided                     | social.ttl | Character races           |
 | Family Relations      | Teacher provided (Session 3)         | social.ttl | Family properties         |
 
