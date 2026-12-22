@@ -49,6 +49,7 @@ The *Narn i Chîn Húrin* was chosen as the use case because it:
 ---
 
 ## Repository Structure
+```text
 narn-ontology/
 │
 ├── main.ttl                  ← Master file (imports all modules)
@@ -77,7 +78,7 @@ narn-ontology/
     │   └── index-en.html     ← Actions module docs
     └── instances/
         └── index-en.html     ← Instances docs
-
+```
 ---
 
 ## Modules Description
