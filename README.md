@@ -51,32 +51,32 @@ The *Narn i Chîn Húrin* was chosen as the use case because it:
 ## Repository Structure
 narn-ontology/
 │
-├── main.ttl              ← Master file (imports all modules)
-├── places.ttl            ← Places + RCC8 spatial relations
-├── events.ttl            ← Events + Allen's temporal algebra
-├── social.ttl            ← Characters + family + social
-├── plot.ttl              ← Narrative plot structure
-├── actions.ttl           ← Intentional actions + goals
-├── instances.ttl         ← Concrete Narn story examples
+├── main.ttl                  ← Master file (imports all modules)
+├── places.ttl                ← Places + RCC8 spatial relations
+├── events.ttl                ← Events + Allen's temporal algebra
+├── social.ttl                ← Characters + family + social
+├── plot.ttl                  ← Narrative plot structure
+├── actions.ttl               ← Intentional actions + goals
+├── instances.ttl             ← Concrete Narn story examples
 │
-├── catalog-v001.xml      ← Protégé IRI → file mapping
-├── widoco.jar            ← WIDOCO documentation generator
-├── documentation.html    ← Hand-written HTML documentation
-├── README.md             ← This file
+├── catalog-v001.xml          ← Protégé IRI → file mapping
+├── widoco.jar                ← WIDOCO documentation generator
+├── documentation.html        ← Hand-written HTML documentation
+├── README.md                 ← This file
 │
-└── docs/                 ← WIDOCO auto-generated documentation
-├──  places/
-│   └── index-en.html    ← Places module docs
-├──  events/
-│   └── index-en.html    ← Events module docs
-├──  social/
-│   └── index-en.html    ← Social module docs
-├──  plot/
-│   └── index-en.html    ← Plot module docs
-├──  actions/
-│   └── index-en.html    ← Actions module docs
-└──  instances/
-└── index-en.html    ← Instances docs
+└── docs/                     ← WIDOCO auto-generated documentation
+    ├── places/
+    │   └── index-en.html     ← Places module docs
+    ├── events/
+    │   └── index-en.html     ← Events module docs
+    ├── social/
+    │   └── index-en.html     ← Social module docs
+    ├── plot/
+    │   └── index-en.html     ← Plot module docs
+    ├── actions/
+    │   └── index-en.html     ← Actions module docs
+    └── instances/
+        └── index-en.html     ← Instances docs
 
 ---
 
@@ -93,15 +93,17 @@ Models **WHERE** things happen in the story.
 #### Class Hierarchy
 Place
 ├── Settlement   (disjoint from WildArea)
-│     ├── City
-│     ├── Village
-│     ├── Fortress        ← Nargothrond, Angband
-│     └── HiddenRealm     ← Doriath, Gondolin
+│   ├── City
+│   ├── Village
+│   ├── Fortress        ← Nargothrond, Angband
+│   └── HiddenRealm     ← Doriath, Gondolin
+│
 ├── WildArea     (disjoint from Settlement)
-│     ├── Forest          ← Brethil
-│     ├── Mountain
-│     ├── Plain           ← Anfauglith
-│     └── River           ← Teiglin
+│   ├── Forest          ← Brethil
+│   ├── Mountain
+│   ├── Plain           ← Anfauglith
+│   └── River           ← Teiglin
+│
 └── Underground           ← Angband, Nargothrond
 
 #### Spatial Properties
@@ -145,26 +147,30 @@ Models **WHAT** happens and **WHEN**.
 #### Event Hierarchy
 Event
 ├── MilitaryEvent
-│     ├── Battle    ← Battle of Unnumbered Tears
-│     ├── War
-│     ├── Siege     ← Siege of Angband
-│     └── Ambush
+│   ├── Battle       ← Battle of Unnumbered Tears
+│   ├── War
+│   ├── Siege        ← Siege of Angband
+│   └── Ambush
+│
 ├── PersonalEvent
-│     ├── Birth     ← Birth of Turin
-│     ├── Death     ← Death of Turin
-│     ├── Marriage
-│     ├── Exile     ← Exile of Turin from Doriath
-│     ├── Capture   ← Capture of Hurin
-│     ├── Curse     ← Morgoth's curse
-│     └── Meeting
+│   ├── Birth        ← Birth of Turin
+│   ├── Death        ← Death of Turin
+│   ├── Marriage
+│   ├── Exile        ← Exile of Turin from Doriath
+│   ├── Capture      ← Capture of Hurin
+│   ├── Curse        ← Morgoth's curse
+│   └── Meeting
+│
 ├── PoliticalEvent
-│     ├── Betrayal  ← Mim betrays Turin
-│     └── Alliance
+│   ├── Betrayal     ← Mim betrays Turin
+│   └── Alliance
+│
 ├── JourneyEvent
-│     ├── Quest
-│     └── Escape
+│   ├── Quest
+│   └── Escape
+│
 └── NaturalEvent
-└── Destruction ← Fall of Nargothrond
+    └── Destruction  ← Fall of Nargothrond
 
 #### Allen's 13 Temporal Relations
 | Symbol | Property       | Condition                        |
@@ -204,15 +210,16 @@ Models **WHO** the characters are and how they relate.
 #### Character Hierarchy
 Character
 ├── MortalCharacter     (disjoint from ImmortalCharacter)
-│     ├── Human         ← Turin, Hurin, Morwen, Nienor
-│     ├── Dwarf         ← Mim
-│     ├── Dragon        ← Glaurung
-│     └── Orc
+│   ├── Human           ← Turin, Hurin, Morwen, Nienor
+│   ├── Dwarf           ← Mim
+│   ├── Dragon          ← Glaurung
+│   └── Orc
+│
 └── ImmortalCharacter   (disjoint from MortalCharacter)
-├── Elf           ← Thingol, Beleg, Finduilas
-└── Ainur
-├── Valar   ← Morgoth
-└── Maiar   ← Melian
+    ├── Elf             ← Thingol, Beleg, Finduilas
+    └── Ainur
+        ├── Valar       ← Morgoth
+        └── Maiar       ← Melian
 
 #### Family Relations
 | Property        | Characteristics         | Example                         |
@@ -259,24 +266,25 @@ Models the **NARRATIVE STRUCTURE** from a literary view.
 #### Story Structure
 Story
 ├── hasStoryPart
-│     ├── Prologue
-│     ├── Chapter      ← has chapter number
-│     ├── Act
-│     ├── Scene        ← must describe ≥ 1 event
-│     └── Epilogue
+│   ├── Prologue
+│   ├── Chapter          ← has chapter number
+│   ├── Act
+│   ├── Scene            ← must describe ≥ 1 event
+│   └── Epilogue
+│
 └── hasNarrativeElement
-├── Exposition
-├── RisingAction
-├── Climax       ← Turin kills Glaurung
-├── FallingAction
-├── Resolution   ← Death of Turin
-├── PlotTwist    ← Nienor is Turin's sister!
-├── Foreshadowing ← Morgoth's curse
-├── Flashback
-├── Theme        ← fate vs free will
-└── Conflict
-├── InternalConflict ← Turin's pride
-└── ExternalConflict ← vs Morgoth's curse
+    ├── Exposition
+    ├── RisingAction
+    ├── Climax            ← Turin kills Glaurung
+    ├── FallingAction
+    ├── Resolution        ← Death of Turin
+    ├── PlotTwist         ← Nienor is Turin's sister!
+    ├── Foreshadowing      ← Morgoth's curse
+    ├── Flashback
+    ├── Theme             ← fate vs free will
+    └── Conflict
+        ├── InternalConflict  ← Turin's pride
+        └── ExternalConflict  ← vs Morgoth's curse
 
 #### Key Axioms
 ```turtle
@@ -312,27 +320,32 @@ Models **INTENTIONAL ACTIONS** performed by characters.
 #### Action Hierarchy
 Action
 ├── PhysicalAction
-│     ├── CombatAction
-│     │     ├── Killing    ← Turin kills Glaurung
-│     │     ├── Attacking
-│     │     └── Defending  ← Beleg defends Turin
-│     ├── TravelAction
-│     │     ├── Fleeing    ← Turin flees Doriath
-│     │     └── Following  ← Beleg follows Turin
-│     └── GivingAction
+│   ├── CombatAction
+│   │   ├── Killing       ← Turin kills Glaurung
+│   │   ├── Attacking
+│   │   └── Defending     ← Beleg defends Turin
+│   │
+│   ├── TravelAction
+│   │   ├── Fleeing       ← Turin flees Doriath
+│   │   └── Following     ← Beleg follows Turin
+│   │
+│   └── GivingAction
+│
 ├── VerbalAction
-│     ├── Commanding
-│     ├── Cursing          ← Morgoth curses Hurin
-│     ├── Promising
-│     ├── Deceiving        ← Glaurung deceives Nienor
-│     └── Warning
+│   ├── Commanding
+│   ├── Cursing           ← Morgoth curses Hurin
+│   ├── Promising
+│   ├── Deceiving         ← Glaurung deceives Nienor
+│   └── Warning
+│
 ├── MentalAction
-│     ├── Deciding         ← Turin's fatal decisions
-│     └── Planning
+│   ├── Deciding          ← Turin's fatal decisions
+│   └── Planning
+│
 └── SocialAction
-├── Betraying        ← Mim betrays Turin
-├── Allying
-└── Rescuing         ← Beleg rescues Turin
+    ├── Betraying         ← Mim betrays Turin
+    ├── Allying
+    └── Rescuing          ← Beleg rescues Turin
 
 #### Key Axioms
 ```turtle
